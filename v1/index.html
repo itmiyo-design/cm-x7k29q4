@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="咖啡地圖 v1">
+<meta name="theme-color" content="#f6f6f6">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>咖啡地圖 Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 工作用原型，安靜、讓畫面本身說話
+   IDEA: 一支放在桌上的手機，旁邊附一張操作小抄
+   PICTURE: 402×874 的地圖畫面本身
+   COLOUR and TYPE: Acaia 綠 #3e7d66、地圖灰；Roboto + Noto Sans TC
+   LAYOUT: 桌機左小抄右手機；手機版只顯示手機畫面 */
+:root{color-scheme:light dark;--bg:light-dark(#ecebe6,#1b1c1b);--ink:light-dark(#22302b,#e6ebe8);--muted:light-dark(#6a756f,#9aa59f);--g:#3e7d66}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.wrap{min-height:100vh;display:flex;gap:48px;align-items:center;justify-content:center;padding:24px}
+.notes{width:300px;flex:none}
+.notes h1{font-size:28px;line-height:1.15;margin:0 0 6px}
+.notes p{margin:0 0 16px;color:var(--muted)}
+.notes ol{padding-left:20px;margin:0 0 20px}
+.notes li{margin-bottom:8px}
+.notes button{font:inherit;font-weight:500;border:1px solid var(--g);color:var(--g);background:transparent;border-radius:22px;padding:10px 18px;min-height:44px;cursor:pointer}
+.notes small{display:block;margin-top:14px;color:var(--muted);font-size:13px}
+.stage{flex:none;position:relative}
+.phone{position:relative;width:402px;height:874px;border-radius:52px;overflow:hidden;background:#f6f6f6;box-shadow:0 0 0 10px #111,0 30px 60px rgba(0,0,0,.25);transform-origin:top left;user-select:none;-webkit-user-select:none;touch-action:none;font-family:Roboto,"Noto Sans TC",sans-serif}
+.phone img{display:block;-webkit-user-drag:none;pointer-events:none}.phone img.tap{pointer-events:auto}
+.abs{position:absolute}
+#map{position:absolute;left:0;top:0;width:402px;height:874px;transition:transform .45s cubic-bezier(.2,.8,.2,1);cursor:grab}
+#map.drag{transition:none;cursor:grabbing}
+#map>img{position:absolute;left:0;top:0}
+/* pins */
+.pin{position:absolute;width:76px;height:108px;cursor:pointer;transition:opacity .3s}
+.pin .sh{position:absolute;border-radius:50%;background:rgba(0,0,0,.18);filter:blur(2px)}
+.pin .body{position:absolute;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.pin .tail{position:absolute;width:14px;height:14px;background:#fff;transform:rotate(45deg);border-radius:0 0 3px 0;box-shadow:2px 2px 3px rgba(0,0,0,.12)}
+.pin .ph{position:absolute;border-radius:50%;overflow:hidden}
+.pin .ph img{width:100%;height:100%;object-fit:cover}
+.pin.off .ph img{filter:grayscale(1)}
+.pin.booth.off{transform:scale(.92);transform-origin:50% 95%}
+.pin .fl{position:absolute;width:26px;height:29px;mix-blend-mode:multiply}
+.pin.pop{animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.6)}100%{transform:scale(1)}}
+.booth .body,.booth .ph{border-radius:14px}
+.booth .ph{border-radius:10px}
+#me{position:absolute;width:50px;height:50px;transition:left .9s ease,top .9s ease}
+#me::before{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(66,133,244,.2)}
+#me::after{content:"";position:absolute;left:15px;top:15px;width:20px;height:20px;border-radius:50%;background:#3478f6;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+/* zone */
+#zone{position:absolute;width:168px;height:168px;border-radius:50%;background:rgba(62,125,102,.16);border:1.5px dashed rgba(62,125,102,.7);display:none}
+#zone.in{border:2.5px solid var(--g);background:rgba(62,125,102,.2)}
+#zone.in::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:12px solid rgba(0,0,0,.08);animation:breathe 1.8s ease-in-out infinite}
+@keyframes breathe{50%{inset:-20px;opacity:.5}}
+#zlabel{position:absolute;white-space:nowrap;transform:translateX(-50%);background:#fff;color:#2f3b36;font:500 12px Roboto,sans-serif;padding:3px 10px;border-radius:11px;box-shadow:0 2px 8px rgba(0,0,0,.14);display:none}
+#zlabel.in{background:var(--g);color:#fff}
+/* overlay ui */
+.ui{transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.hideui .fadeable{opacity:0;pointer-events:none}
+.hideui #tab{transform:translateY(130px)}
+.round{border-radius:50%;box-shadow:0 3px 12px rgba(0,0,0,.14);overflow:hidden}
+.tap{cursor:pointer}
+#status{position:absolute;left:0;top:0;mix-blend-mode:multiply;pointer-events:none}
+#search{left:76px;top:62px;border-radius:24px;box-shadow:0 3px 12px rgba(0,0,0,.14);overflow:hidden}
+#avatar{left:16px;top:60px;width:52px;height:64px}
+#avatar .c{position:absolute;left:0;top:0;width:52px;height:52px}
+#avatar .l{position:absolute;left:9px;top:44px;border-radius:9px;overflow:hidden}
+#event{left:24px;top:594px;width:60px;height:80px}
+#event .c{position:absolute;left:0;top:0}
+#event .l{position:absolute;left:-6px;top:48px;border-radius:9px;overflow:hidden}
+#event .dot,#picks .dot{position:absolute;width:10px;height:10px;border-radius:50%;background:#f0484a;border:1.5px solid #fff}
+#event .dot{left:43px;top:2px}
+#picks{left:28px;top:680px;width:54px;height:70px}
+#picks .c{position:absolute;left:0;top:0;border-radius:13px;box-shadow:0 3px 12px rgba(0,0,0,.14);overflow:hidden}
+#picks .l{position:absolute;left:4px;top:42px;border-radius:8px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,.14)}
+#picks .dot{left:40px;top:-3px;display:none}
+#picks.bounce{animation:bounce .5s cubic-bezier(.2,1.8,.4,1)}
+@keyframes bounce{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+#locate{left:336px;top:684px;width:48px;height:48px}
+#tab{left:20px;top:759px;border-radius:35px;box-shadow:0 8px 30px rgba(0,0,0,.12);overflow:hidden}
+#tab .hit{position:absolute;top:0;width:72px;height:69px;cursor:pointer}
+.home-ind{position:absolute;left:129px;bottom:8px;width:144px;height:5px;border-radius:3px;background:#111;pointer-events:none;z-index:50}
+/* floating picks */
+#float{position:absolute;left:0;top:518px;width:402px;height:236px;transform-origin:55px 190px;transition:transform .35s cubic-bezier(.5,0,.2,1),opacity .35s}
+#float.fly{transform:translate(0,165px) scale(.12);opacity:0}
+#float .chip{position:absolute;left:16px;top:12px;border-radius:14px;box-shadow:0 3px 12px rgba(0,0,0,.12);overflow:hidden}
+#float .fx{position:absolute;left:356px;top:11px;box-shadow:0 3px 12px rgba(0,0,0,.14)}
+#float .cards{position:absolute;left:16px;top:48px;width:386px;height:180px;display:flex;gap:12px}
+#float .cards img{border-radius:22px;box-shadow:0 6px 18px rgba(0,0,0,.16)}
+#float .c2{border-radius:22px 0 0 22px!important}
+#float .dots{position:absolute;left:176px;top:224px;mix-blend-mode:multiply}
+/* sheets */
+#scrim{position:absolute;inset:0;background:rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .3s}
+#scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;width:402px;border-radius:24px 24px 0 0;overflow:hidden;box-shadow:0 -4px 20px rgba(0,0,0,.12);transform:translateY(110%);transition:transform .38s cubic-bezier(.2,.8,.2,1);background:#fff}
+.sheet.on{transform:none}
+.sheet .hot{position:absolute;cursor:pointer}
+#detail{position:absolute;inset:0;transform:translateX(100%);transition:transform .38s cubic-bezier(.2,.8,.2,1);background:#fff;z-index:30}
+#detail.on{transform:none}
+#detail .hot{position:absolute;cursor:pointer}
+#demo{position:absolute;right:14px;top:626px;z-index:21;display:none;font:500 13px "Noto Sans TC",Roboto,sans-serif;color:var(--g);background:#fff;border:1.5px dashed var(--g);border-radius:18px;padding:7px 12px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+/* reward modal */
+#reward{position:absolute;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(20,30,26,.45);opacity:0;pointer-events:none;transition:opacity .3s}
+#reward.on{opacity:1;pointer-events:auto}
+#reward .card{width:300px;background:#fff;border-radius:28px;padding:28px 24px 22px;text-align:center;transform:scale(.85);transition:transform .45s cubic-bezier(.2,1.5,.4,1)}
+#reward.on .card{transform:none}
+#reward .big{position:relative;width:96px;height:96px;margin:0 auto 14px}
+#reward .big .ph{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:5px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+#reward .big .ph img{width:100%;height:100%;object-fit:cover}
+#reward .big .fl{position:absolute;right:-14px;top:-18px;width:44px;height:49px;mix-blend-mode:multiply;animation:plant .6s .25s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes plant{0%{transform:translateY(-30px) scale(.4);opacity:0}100%{transform:none;opacity:1}}
+#reward h2{margin:0 0 4px;font:700 22px Roboto,sans-serif;color:#2f3b36}
+#reward p{margin:0 0 18px;color:#6b7570;font-size:14px}
+#reward button{width:100%;min-height:48px;border:0;border-radius:24px;background:var(--g);color:#fff;font:500 16px Roboto,sans-serif;cursor:pointer}
+.pin.lit .ph img{animation:litc 1s both}
+@keyframes litc{from{filter:grayscale(1)}to{filter:none}}
+.pin.lit .body,.pin.lit .ph{animation:grow .55s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes grow{from{transform:scale(.8)}}
+.pin.wait .fl{opacity:0}.pin.wait .ph img{filter:grayscale(1)}.pin.lit .fl{transform-origin:15% 100%;animation:wob .7s ease-out}
+#flyer{position:absolute;z-index:45;pointer-events:none;mix-blend-mode:multiply;transition:left .6s cubic-bezier(.3,0,.4,1),top .6s cubic-bezier(.6,-.4,.6,1),width .6s,height .6s}
+@keyframes drop{from{transform:translateY(-240px) scale(2.2);opacity:0}30%{opacity:1}to{transform:none}}
+@keyframes wob{25%{transform:rotate(-16deg)}55%{transform:rotate(9deg)}80%{transform:rotate(-3deg)}100%{transform:none}}
+.ripple{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:3px solid #ff5a4e;pointer-events:none;animation:rip .8s ease-out both}
+@keyframes rip{from{transform:scale(.3);opacity:.9}to{transform:scale(6);opacity:0}}
+.conf{position:absolute;z-index:46;width:8px;height:8px;border-radius:2px;pointer-events:none;animation:conf .8s ease-out forwards}
+@keyframes conf{to{transform:translate(var(--x),var(--y)) rotate(220deg);opacity:0}}
+#toast.big{background:#3e7d66;font-weight:700}
+#toast{position:absolute;left:50%;top:126px;transform:translate(-50%,-10px);z-index:60;background:rgba(34,48,43,.92);color:#fff;font:14px "Noto Sans TC",Roboto,sans-serif;padding:9px 16px;border-radius:18px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:860px){.notes{display:none}.wrap{padding:0;gap:0}.phone{border-radius:0;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+
+/* 手機／加入主畫面：滿版、不捲動、不回彈 */
+@media(max-width:860px){html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#f6f6f6}.wrap{min-height:100%;height:100%}}
+@media(display-mode:standalone){#status{visibility:hidden}.stage{overflow:hidden}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="notes">
+    <h1>咖啡地圖 原型</h1>
+    <p>依 Figma Working files 的遊戲化地圖畫面串成，可直接點擊。</p>
+    <ol>
+      <li>一進來先看到精選浮卡；按 ✕ 會縮進左下 Picks 按鈕</li>
+      <li>拖動地圖：導覽列和展開的精選浮卡收起，放開約 1 秒後回來</li>
+      <li>點 Picks 或浮卡 → 合輯 → 合輯詳情</li>
+      <li>點左下 WOC Tokyo 或攤位 → 活動面板</li>
+      <li>點右上灰色的 Café Five → 打卡範圍 → 按「模擬走進範圍」→ Check in，看插旗動畫</li>
+    </ol>
+    <button id="reset" type="button">重新開始</button>
+    <small>圖片取自 Figma 截圖（1x），在手機上會稍微模糊；地圖可拖動範圍有限。</small>
+  </div>
+  <div class="stage" id="stage">
+    <div class="phone" id="phone">
+      <div id="map">
+        <img src="map.png" width="402" height="874" alt="">
+        <div id="zone"></div><div id="zlabel"></div>
+        <div id="pins"></div>
+        <div id="me" style="left:84px;top:457px"></div>
+      </div>
+      <img id="status" src="status.png" width="402" height="54" alt="">
+      <div id="avatar" class="abs ui tap"><img class="c round" src="avatar.png" width="52" height="52" alt=""><img class="l" src="lv.png" width="35" height="18" alt=""></div>
+      <img id="search" class="abs tap" src="search.png" width="310" height="48" alt="">
+      <div id="event" class="abs ui tap"><img class="c round" src="eventc.png" width="52" height="52" alt=""><img class="l" src="eventl.png" width="64" height="17" alt=""><span class="dot"></span></div>
+      <div id="picks" class="abs ui tap"><img class="c" src="picksq.png" width="45" height="45" alt=""><img class="l" src="picksl.png" width="38" height="15" alt=""><span class="dot"></span></div>
+      <img id="locate" class="abs ui round tap" src="locate.png" width="48" height="48" alt="">
+      <div id="float" class="ui fadeable">
+        <img class="chip" src="chip.png" width="121" height="27" alt="">
+        <img class="fx round tap" id="fx" src="fx.png" width="30" height="30" alt="">
+        <div class="cards"><img class="tap" id="card1" src="card1.png" width="300" height="168" alt=""><img class="c2" src="card2.png" width="74" height="168" alt=""></div>
+        <img class="dots" src="dots.png" width="50" height="10" alt="">
+      </div>
+      <div id="tab" class="abs ui"><img src="tabbar.png" width="362" height="69" alt="">
+        <span class="hit" style="left:0" data-t="Home"></span><span class="hit" style="left:72px" data-t="Brews"></span><span class="hit" style="left:145px" data-t="Explore"></span><span class="hit" style="left:218px" data-t="Device"></span><span class="hit" style="left:290px" data-t="Profile"></span>
+      </div>
+      <div id="scrim"></div>
+      <div id="sEvent" class="sheet" style="top:383px"><img src="eventsheet.png" width="402" height="491" alt=""><span class="hot" id="xEvent" style="left:350px;top:22px;width:44px;height:44px"></span><span class="hot" id="evMore" style="left:20px;top:404px;width:362px;height:48px"></span></div>
+      <div id="sPicks" class="sheet" style="top:362px"><img src="pickssheet.png" width="402" height="512" alt=""><span class="hot" id="xPicks" style="left:350px;top:22px;width:44px;height:44px"></span><span class="hot" id="pCard" style="left:20px;top:90px;width:300px;height:360px"></span></div>
+      <div id="sPlace" class="sheet" style="top:678px"><img id="placeImg" src="sheet0.png" width="402" height="196" alt=""><span class="hot" id="ckBtn" style="left:20px;top:107px;width:362px;height:48px"></span></div>
+      <button id="demo" type="button">▶ Simulate walking in</button>
+      <div id="detail"><img src="picksdetail.png" width="402" height="874" alt=""><span class="hot" id="dBack" style="left:12px;top:54px;width:48px;height:48px"></span><span class="hot" id="dMap" style="left:118px;top:777px;width:166px;height:47px"></span></div>
+      <div id="reward"><div class="card"><div class="big"><div class="ph"><img src="photo.png" alt=""></div><img class="fl" src="flag.png" alt=""></div><h2>Café Five</h2><p>First visit · Collect your 1st flag</p><button id="rOk" type="button">Collect</button></div></div>
+      <div id="toast"></div>
+      <div class="home-ind"></div>
+    </div>
+  </div>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const phone=$('#phone'),map=$('#map'),pinsEl=$('#pins');
+const PINS=[
+ {id:'p1',x:210,y:364,f:1,name:'Café One'},
+ {id:'p2',x:250,y:190,f:0,name:'Café Five',target:true},
+ {id:'p3',x:89,y:621,f:0,name:'Roaster D'},
+ {id:'p4',x:298,y:678,f:0,name:'Café Two'},
+ {id:'p5',x:53,y:286,f:2,name:'Café Three'},
+ {id:'b1',x:195,y:530,f:0,booth:true},
+ {id:'b2',x:266,y:494,f:1,booth:true}
+];
+function pinHTML(p){
+  const on=p.f>0;
+  if(p.booth){
+    const s=on?{b:[6,26,58],ph:5}:{b:[10.35,37.65,49.3],ph:4.25};
+    const [bx,by,bs]=s.b,ps=bs-2*s.ph;
+    return `<div class="pin booth ${on?'':'off'}" data-id="${p.id}" style="left:${p.x}px;top:${p.y}px">
+      <div class="sh" style="left:${bx+bs/2-10}px;top:${by+bs+12}px;width:20px;height:7px"></div>
+      <div class="tail" style="left:${bx+bs/2-7}px;top:${by+bs-8}px"></div>
+      <div class="body" style="left:${bx}px;top:${by}px;width:${bs}px;height:${bs}px"></div>
+      <div class="ph" style="left:${bx+s.ph}px;top:${by+s.ph}px;width:${ps}px;height:${ps}px"><img src="photo.png" alt=""></div>
+      ${on?`<img class="fl" src="flag.png" style="left:${bx+40}px;top:${by-17}px" alt="">`:''}</div>`;
+  }
+  const s=on?{b:[4,26,65],ph:54.8}:{b:[8.88,38.04,55.25],ph:46.58};
+  const [bx,by,bs]=s.b,off=(bs-s.ph)/2;
+  let fl='';
+  if(p.f>=1) fl+=`<img class="fl" src="flag.png" style="left:${bx+45}px;top:${by-17}px" alt="">`;
+  if(p.f>=2) fl+=`<img class="fl" src="flag.png" style="left:${bx-6}px;top:${by-15}px;transform:scaleX(-1) rotate(4deg)" alt="">`;
+  return `<div class="pin ${on?'':'off'}" data-id="${p.id}" style="left:${p.x}px;top:${p.y}px">
+    <div class="sh" style="left:${bx+bs/2-10}px;top:${by+bs+12}px;width:20px;height:7px"></div>
+    <div class="tail" style="left:${bx+bs/2-7}px;top:${by+bs-9}px"></div>
+    <div class="body" style="left:${bx}px;top:${by}px;width:${bs}px;height:${bs}px"></div>
+    <div class="ph" style="left:${bx+off}px;top:${by+off}px;width:${s.ph}px;height:${s.ph}px"><img src="photo.png" alt=""></div>${fl}</div>`;
+}
+function drawPins(popId){pinsEl.innerHTML=PINS.map(pinHTML).join('');if(popId)pinsEl.querySelector(`[data-id="${popId}"]`).classList.add('pop')}
+let toastT;function toast(t,big){const e=$('#toast');e.textContent=t;e.classList.toggle('big',!!big);e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),big?2200:1600)}
+
+/* state */
+let floatOpen=true,pan={x:0,y:0},mode='map';
+function layoutFloat(){
+  $('#float').style.display=floatOpen?'block':'none';
+  $('#event').style.display=floatOpen?'none':'block';
+  $('#picks').style.display=floatOpen?'none':'block';
+  $('#locate').style.top=floatOpen?'470px':'684px';
+}
+function setPan(x,y){pan.x=Math.max(-110,Math.min(110,x));pan.y=Math.max(-150,Math.min(150,y));map.style.transform=`translate(${pan.x}px,${pan.y}px)`}
+
+/* floating picks */
+$('#fx').addEventListener('click',e=>{e.stopPropagation();const f=$('#float');f.classList.add('fly');
+  setTimeout(()=>{floatOpen=false;f.classList.remove('fly');layoutFloat();const p=$('#picks');p.classList.remove('bounce');void p.offsetWidth;p.classList.add('bounce')},350)});
+$('#card1').addEventListener('click',e=>{e.stopPropagation();openDetail()});
+
+/* sheets */
+function closeSheets(){document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'));$('#scrim').classList.remove('on');exitPlace();mode='map'}
+function openSheet(id){closeSheets();$(id).classList.add('on');$('#scrim').classList.add('on');mode='sheet'}
+$('#event').addEventListener('click',()=>openSheet('#sEvent'));
+$('#picks').addEventListener('click',()=>openSheet('#sPicks'));
+$('#scrim').addEventListener('click',closeSheets);
+$('#xEvent').addEventListener('click',closeSheets);
+$('#xPicks').addEventListener('click',closeSheets);
+$('#evMore').addEventListener('click',()=>toast('Event details: not designed yet'));
+$('#pCard').addEventListener('click',openDetail);
+function openDetail(){$('#detail').classList.add('on')}
+$('#dBack').addEventListener('click',()=>$('#detail').classList.remove('on'));
+$('#dMap').addEventListener('click',()=>{$('#detail').classList.remove('on');closeSheets()});
+
+/* place / check-in */
+const T=PINS.find(p=>p.target);
+const zc={x:T.x+38,y:T.y+104};
+let inZone=false;
+function enterPlace(){
+  closeSheets();mode='place';inZone=false;
+  setPan(0,0);
+  const z=$('#zone'),l=$('#zlabel');
+  z.style.cssText=`display:block;left:${zc.x-84}px;top:${zc.y-84}px`;z.className='';
+  l.style.cssText=`display:block;left:${zc.x}px;top:${zc.y-114}px`;l.className='';l.textContent='Check-in zone · 120 m away';
+  $('#placeImg').src='sheet0.png';$('#sPlace').classList.add('on');
+  phone.classList.add('placing');['#event','#picks','#locate','#float','#tab'].forEach(s=>$(s).style.visibility='hidden');
+  $('#demo').style.display='block';
+}
+function exitPlace(){
+  $('#sPlace').classList.remove('on');$('#zone').style.display='none';$('#zlabel').style.display='none';$('#demo').style.display='none';
+  ['#event','#picks','#locate','#float','#tab'].forEach(s=>$(s).style.visibility='');
+}
+$('#demo').addEventListener('click',()=>{
+  const me=$('#me');me.style.left=(zc.x-28-25)+'px';me.style.top=(zc.y+38-25)+'px';
+  $('#demo').style.display='none';
+  setTimeout(()=>{inZone=true;$('#zone').className='in';const l=$('#zlabel');l.className='in';l.textContent="You're in · check in now";$('#placeImg').src='sheet1.png';try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}},900);
+});
+$('#ckBtn').addEventListener('click',()=>{if(!inZone){toast('Walk 120 m closer to check in');return}plant()});
+function plant(){exitPlace();closeSheets();mode='reward';const r=$('#reward');r.querySelector('.big .fl').style.visibility='';r.classList.add('on')}
+$('#rOk').addEventListener('click',()=>{
+  const pr=phone.getBoundingClientRect(),src=$('#reward .big .fl'),sr=src.getBoundingClientRect();
+  T.f=1;drawPins();const el=pinsEl.querySelector(`[data-id="${T.id}"]`);el.classList.add('wait');
+  const tr=el.querySelector('.fl').getBoundingClientRect();
+  const fl=document.createElement('img');fl.id='flyer';fl.src='flag.png';
+  const P=r=>({l:(r.left-pr.left)/scale,t:(r.top-pr.top)/scale,w:r.width/scale,h:r.height/scale});
+  const a=P(sr),b=P(tr);
+  fl.style.cssText=`left:${a.l}px;top:${a.t}px;width:${a.w}px;height:${a.h}px`;phone.appendChild(fl);
+  src.style.visibility='hidden';$('#reward').classList.remove('on');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{fl.style.left=b.l+'px';fl.style.top=b.t+'px';fl.style.width=b.w+'px';fl.style.height=b.h+'px'}));
+  setTimeout(()=>{fl.remove();el.classList.remove('wait');el.classList.add('lit');mode='map';
+    const tip={x:T.x+38,y:T.y+100};
+    const rp=document.createElement('span');rp.className='ripple';rp.style.left=tip.x+'px';rp.style.top=tip.y+'px';map.appendChild(rp);setTimeout(()=>rp.remove(),1000);
+    confetti(tip.x+pan.x+10,tip.y-60+pan.y);
+    setTimeout(()=>toast('Café Five lit up! Your 1st flag',true),400)},620);
+});
+function confetti(x,y){const cols=['#ff5a4e','#3e7d66','#ffd166','#7cc6a4','#f4a259'];
+  for(let i=0;i<18;i++){const c=document.createElement('span');c.className='conf';const a=Math.random()*Math.PI*2,d=40+Math.random()*50;
+    c.style.cssText=`left:${x}px;top:${y}px;background:${cols[i%5]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d-20}px`;phone.appendChild(c);setTimeout(()=>c.remove(),900)}}
+
+
+/* pins click (delegated) + drag */
+let drag=null,hideT;
+map.addEventListener('pointerdown',e=>{
+  if(mode==='place'&&!e.target.closest('.pin')){closeSheets();return}
+  if(mode!=='map')return;
+  drag={sx:e.clientX,sy:e.clientY,px:pan.x,py:pan.y,moved:false,target:e.target.closest('.pin')};
+  map.setPointerCapture(e.pointerId);
+});
+map.addEventListener('pointermove',e=>{
+  if(!drag)return;const k=scale||1;const dx=(e.clientX-drag.sx)/k,dy=(e.clientY-drag.sy)/k;
+  if(!drag.moved&&Math.hypot(dx,dy)>6){drag.moved=true;map.classList.add('drag');phone.classList.add('hideui');clearTimeout(hideT)}
+  if(drag.moved)setPan(drag.px+dx,drag.py+dy);
+});
+function endDrag(){
+  if(!drag)return;map.classList.remove('drag');
+  if(drag.moved){hideT=setTimeout(()=>phone.classList.remove('hideui'),1000)}
+  else if(drag.target){const p=PINS.find(q=>q.id===drag.target.dataset.id);
+    if(p.booth)openSheet('#sEvent');else if(p.target&&p.f===0)enterPlace();else toast(`Try Café Five to check in`)}
+  else if(mode==='place'){}
+  drag=null;
+}
+map.addEventListener('pointerup',endDrag);map.addEventListener('pointercancel',endDrag);
+$('#locate').addEventListener('click',()=>setPan(0,0));
+$('#avatar').addEventListener('click',()=>toast('Coffee Passport: coming soon'));
+$('#search').addEventListener('click',()=>toast('Search: coming soon'));
+document.querySelectorAll('#tab .hit').forEach(h=>h.addEventListener('click',()=>{if(h.dataset.t!=='Explore')toast('Only the Explore tab is in this prototype')}));
+
+/* reset */
+function reset(){T.f=0;floatOpen=true;closeSheets();$('#detail').classList.remove('on');$('#reward').classList.remove('on');
+  const me=$('#me');me.style.left='84px';me.style.top='457px';setPan(0,0);phone.classList.remove('hideui');drawPins();layoutFloat()}
+$('#reset').addEventListener('click',reset);
+
+/* fit to screen */
+let scale=1;
+function fit(){const SA=matchMedia('(display-mode: standalone)').matches?54:0;
+  const small=innerWidth<=860;const vh=innerHeight-(small?0:48),vw=innerWidth-(small?0:48);
+  scale=Math.min(1,vh/(874-SA),vw/402);if(small)scale=Math.min(vw/402,vh/(874-SA));
+  phone.style.transform=`translateY(${-SA*scale}px) scale(${scale})`;$('#stage').style.width=402*scale+'px';$('#stage').style.height=(874-SA)*scale+'px';
+}
+addEventListener('resize',fit);fit();
+reset();
+}
+</script>
+</body>
+</html>
