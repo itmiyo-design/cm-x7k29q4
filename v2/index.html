@@ -123,6 +123,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 #sPlace .plc{position:absolute;left:20px;top:28px;width:64px;height:64px;border-radius:50%;background:var(--cream);display:grid;place-items:center;filter:grayscale(1);opacity:.75;transition:filter .4s,opacity .4s}
 #sPlace.in .plc{filter:none;opacity:1}
 #plCup{width:46px;height:46px}#plCup svg{display:block;width:100%;height:100%}
+#sPlace .plc.ph{overflow:hidden;box-shadow:0 2px 8px rgba(60,40,20,.15)}#sPlace .plc.ph #plCup{width:100%;height:100%}#plCup img{display:block;width:100%;height:100%;object-fit:cover}
 #plName{position:absolute;left:98px;right:16px;top:36px;font:700 20px Roboto,sans-serif;color:#2f3b36;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #plSub{position:absolute;left:98px;right:16px;top:66px;font:14px Roboto,sans-serif;color:#8d8d8d;white-space:nowrap}
 #sPlace.in #plSub{color:var(--g)}
@@ -360,6 +361,7 @@ const PINS=[
  {id:'p4',lng:121.540757,lat:24.982548,v:0,rot:-5,name:'Starbucks'},
  {id:'p5',lng:121.541214,lat:24.991769,v:2,cup:'togo',rot:7,name:'85°C · Jingwen St'},
  {id:'p6',lng:121.537663,lat:24.983365,v:0,rot:5,name:'Louisa Coffee'},
+ {id:'p7',lng:121.5417293,lat:24.9931224,v:0,rot:-6,name:'i99 Coffee · Jingmei',photo:'photos/i99-jingmei.jpg'},
  {id:'b1',lng:121.5403,lat:24.9941,v:0,booth:true,name:'WOC booth A'},
  {id:'b2',lng:121.5392,lat:24.9933,v:1,booth:true,name:'WOC booth B'}];
 const INIT=PINS.map(p=>({...p}));
@@ -444,7 +446,7 @@ let T=PINS.find(p=>p.target),inZone=false,simulated=false,gpsWatch=null,gps=null
 const HIDE=['#event','#picks','#locate','#float','#tab'];
 function enterPlace(p){closeSheets();T=p;mode='place';inZone=false;
   if(glmap)glmap.easeTo({center:[p.lng,p.lat],zoom:ZP(),offset:[0,-70*scale],duration:650});
-  $('#plName').textContent=p.name;$('#plCup').innerHTML=CUPS[p.cup||'latte'];
+  $('#plName').textContent=p.name;$('#plCup').innerHTML=p.photo?`<img src="${p.photo}" alt="">`:CUPS[p.cup||'latte'];$('#sPlace .plc').classList.toggle('ph',!!p.photo);
   showZone(true);$('#sPlace').classList.add('on');HIDE.forEach(s=>$(s).style.visibility='hidden');updateZone();
   if(!gpsAsked)startGPS(true)}
 function exitPlace(){$('#sPlace').classList.remove('on');showZone(false);$('#demo').style.display='none';HIDE.forEach(s=>$(s).style.visibility='')}
