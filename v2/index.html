@@ -32,10 +32,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 .notes button{font:inherit;font-weight:500;border:1px solid var(--g);color:var(--g);background:transparent;border-radius:22px;padding:10px 18px;min-height:44px;cursor:pointer}
 .notes small{display:block;margin-top:14px;color:var(--muted);font-size:13px}
 .stage{flex:none;position:relative}
-.phone{position:relative;width:402px;height:874px;border-radius:52px;overflow:hidden;background:#f6efe3;box-shadow:0 0 0 10px #111,0 30px 60px rgba(0,0,0,.25);transform-origin:top left;user-select:none;-webkit-user-select:none;touch-action:none;font-family:Roboto,"Noto Sans TC",sans-serif}
+.phone{position:relative;width:402px;height:var(--H,874px);--H:874px;--dy:0px;--ty:0px;border-radius:52px;overflow:hidden;background:#f6efe3;box-shadow:0 0 0 10px #111,0 30px 60px rgba(0,0,0,.25);transform-origin:top left;user-select:none;-webkit-user-select:none;touch-action:none;font-family:Roboto,"Noto Sans TC",sans-serif}
 .phone img{display:block;-webkit-user-drag:none;pointer-events:none}.phone img.tap{pointer-events:auto}
 .abs{position:absolute}.tap{cursor:pointer}
-#map{position:absolute;left:0;top:0;width:402px;height:874px;transition:transform .45s cubic-bezier(.2,.8,.2,1);cursor:grab}
+#map{position:absolute;left:0;top:calc(var(--dy) / 2);width:402px;height:874px;transition:transform .45s cubic-bezier(.2,.8,.2,1);cursor:grab}
 #map.drag{transition:none;cursor:grabbing}
 #map>img{position:absolute;left:0;top:0}
 .glow{position:absolute;width:190px;height:190px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,90,.32),rgba(255,190,120,.12) 60%,transparent);pointer-events:none;transition:opacity .8s,transform .8s}
@@ -75,25 +75,25 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 .hideui .fadeable{opacity:0;pointer-events:none}.hideui #tab{transform:translateY(130px)}
 .round{border-radius:50%;box-shadow:0 3px 12px rgba(60,40,20,.16);overflow:hidden}
 #status{position:absolute;left:0;top:0;mix-blend-mode:multiply;pointer-events:none}
-#search{left:76px;top:62px;border-radius:24px;box-shadow:0 3px 12px rgba(60,40,20,.16);overflow:hidden}
-#avatar{left:16px;top:60px;width:52px;height:64px}
+#search{left:76px;top:calc(62px + var(--ty));border-radius:24px;box-shadow:0 3px 12px rgba(60,40,20,.16);overflow:hidden}
+#avatar{left:16px;top:calc(60px + var(--ty));width:52px;height:64px}
 #avatar .c{position:absolute;left:0;top:0;width:52px;height:52px}
 #avatar .l{position:absolute;left:9px;top:44px;border-radius:9px;overflow:hidden}
 #avatar .n{position:absolute;left:38px;top:-4px;background:var(--acc);color:#fff;font:700 10px Roboto,sans-serif;padding:1px 5px;border-radius:8px;border:2px solid #fff;display:none}
-#event{left:24px;top:594px;width:60px;height:80px}
+#event{left:24px;top:calc(594px + var(--dy));width:60px;height:80px}
 #event .c{position:absolute;left:0;top:0}
 #event .l{position:absolute;left:-6px;top:48px;border-radius:9px;overflow:hidden}
 #event .dot{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--acc);border:1.5px solid #fff;left:43px;top:2px}
-#picks{left:28px;top:680px;width:54px;height:70px}
+#picks{left:28px;top:calc(680px + var(--dy));width:54px;height:70px}
 #picks .c{position:absolute;left:0;top:0;border-radius:13px;box-shadow:0 3px 12px rgba(60,40,20,.16);overflow:hidden}
 #picks .l{position:absolute;left:4px;top:42px;border-radius:8px;overflow:hidden;box-shadow:0 3px 12px rgba(60,40,20,.16)}
 #picks.bounce{animation:bounce .5s cubic-bezier(.2,1.8,.4,1)}
 @keyframes bounce{40%{transform:scale(1.18)}}
-#locate{left:336px;top:684px;width:48px;height:48px}
-#tab{left:20px;top:759px;border-radius:35px;box-shadow:0 8px 30px rgba(60,40,20,.14);overflow:hidden}
+#locate{left:336px;top:calc(684px + var(--dy));width:48px;height:48px}
+#tab{left:20px;top:calc(759px + var(--dy));border-radius:35px;box-shadow:0 8px 30px rgba(60,40,20,.14);overflow:hidden}
 #tab .hit{position:absolute;top:0;width:72px;height:69px;cursor:pointer}
 .home-ind{position:absolute;left:129px;bottom:8px;width:144px;height:5px;border-radius:3px;background:#111;pointer-events:none;z-index:80}
-#float{position:absolute;left:0;top:518px;width:402px;height:236px;transform-origin:55px 190px;transition:transform .35s cubic-bezier(.5,0,.2,1),opacity .35s}
+#float{position:absolute;left:0;top:calc(518px + var(--dy));width:402px;height:236px;transform-origin:55px 190px;transition:transform .35s cubic-bezier(.5,0,.2,1),opacity .35s}
 #float.fly{transform:translate(0,165px) scale(.12);opacity:0}
 #float .chip{position:absolute;left:16px;top:12px;border-radius:14px;box-shadow:0 3px 12px rgba(60,40,20,.14);overflow:hidden}
 #float .fx{position:absolute;left:356px;top:11px}
@@ -107,42 +107,55 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 .sheet.on{transform:none}.hot{position:absolute;cursor:pointer}
 .full{position:absolute;inset:0;transform:translateX(100%);transition:transform .38s cubic-bezier(.2,.8,.2,1);z-index:30}
 .full.on{transform:none}
-#detail{background:#fff}
-#demo{position:absolute;right:14px;top:626px;z-index:21;display:none;font:500 13px "Noto Sans TC",Roboto,sans-serif;color:var(--g);background:#fff;border:1.5px dashed var(--g);border-radius:18px;padding:7px 12px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+#detail{background:#fff;overflow-y:auto;touch-action:pan-y}
+#demo{position:absolute;right:14px;top:calc(626px + var(--dy));z-index:21;display:none;font:500 13px "Noto Sans TC",Roboto,sans-serif;color:var(--g);background:#fff;border:1.5px dashed var(--g);border-radius:18px;padding:7px 12px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.12)}
 /* camera → AI cutout */
 #cam{position:absolute;inset:0;z-index:40;background:#111;display:none;color:#fff;font-family:"Noto Sans TC",Roboto,sans-serif}
 #cam.on{display:block}
-#cam .scene{position:absolute;left:0;top:0;width:402px;height:700px;background:radial-gradient(120% 70% at 50% 30%,#d9b994,#9c7550 55%,#5b4029);transition:opacity .5s,background .5s}
+#cam .scene{position:absolute;left:0;top:0;width:402px;height:calc(700px + var(--dy));background:radial-gradient(120% 70% at 50% 30%,#d9b994,#9c7550 55%,#5b4029);transition:opacity .5s,background .5s}
 #cam .scene::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 50% at 50% 55%,transparent,rgba(0,0,0,.45))}
 #cam.cut .scene{background:var(--cream)}
 #cam.cut .scene::after{background:radial-gradient(circle,rgba(90,70,50,.12) 1.2px,transparent 1.5px) 0 0/18px 18px}
-#cam .hint{position:absolute;left:0;right:0;top:70px;text-align:center;font-size:17px;font-weight:500;transition:color .4s;z-index:2}
+#cam .hint{position:absolute;left:0;right:0;top:calc(70px + var(--ty));text-align:center;font-size:17px;font-weight:500;transition:color .4s;z-index:2}
 #cam.cut .hint{color:var(--brown)}
-#cam .frame{position:absolute;left:61px;top:180px;width:280px;height:340px;z-index:2;transition:opacity .3s}
+#cam .frame{position:absolute;left:61px;top:calc(180px + var(--ty));width:280px;height:340px;z-index:2;transition:opacity .3s}
 #cam .frame i{position:absolute;width:28px;height:28px;border:3px solid rgba(255,255,255,.9)}
 #cam .frame i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-radius:10px 0 0 0}
 #cam .frame i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-radius:0 10px 0 0}
 #cam .frame i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 10px}
 #cam .frame i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 10px 0}
 #cam.cut .frame,#cam.scan .frame{opacity:0}
-#bigcup{position:absolute;left:111px;top:220px;width:180px;height:220px;z-index:3;transition:transform .55s cubic-bezier(.2,1.6,.4,1)}
+#bigcup{position:absolute;left:111px;top:calc(220px + var(--ty));width:180px;height:220px;z-index:3;transition:transform .55s cubic-bezier(.2,1.6,.4,1)}
 #bigcup svg{width:100%;height:100%;filter:drop-shadow(0 18px 14px rgba(0,0,0,.35))}
 #cam.cut #bigcup{transform:rotate(-7deg) scale(1.05)}
 #cam.cut #bigcup svg{filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(2px 2px 0 #fff) drop-shadow(-2px -2px 0 #fff) drop-shadow(0 10px 12px rgba(60,40,20,.3))}
-#scanline{position:absolute;left:90px;width:222px;height:60px;top:200px;z-index:4;opacity:0;background:linear-gradient(180deg,transparent,rgba(255,200,140,.55),transparent);border-bottom:2px solid #ffd2a6}
-#cam.scan #scanline{opacity:1;animation:scan 1s ease-in-out}
-@keyframes scan{from{top:190px}to{top:420px}}
+#scanline{position:absolute;left:90px;width:222px;height:60px;top:calc(200px + var(--ty));z-index:4;opacity:0;background:linear-gradient(180deg,transparent,rgba(255,200,140,.55),transparent);border-bottom:2px solid #ffd2a6}
+#cam.scan #scanline{opacity:1;animation:scan 1.1s ease-in-out infinite alternate}
+@keyframes scan{from{top:calc(190px + var(--ty))}to{top:calc(420px + var(--ty))}}
+/* real camera + AI cutout */
+#camv,#snap{position:absolute;left:0;top:0;width:402px;height:calc(700px + var(--dy));object-fit:cover;z-index:1;display:none;background:#111}
+#cam.live #camv{display:block}#cam.still #snap{display:block}
+#cam.cut #camv,#cam.cut #snap{display:none}
+#cam.live .scene::after,#cam.still .scene::after{display:none}
+#cam .hint{text-shadow:0 1px 6px rgba(0,0,0,.45)}#cam.cut .hint{text-shadow:none}
+#liveTag{position:absolute;left:50%;top:calc(104px + var(--ty));transform:translateX(-50%);z-index:2;background:rgba(0,0,0,.38);color:#fff;font:500 13px Roboto,sans-serif;padding:5px 12px;border-radius:14px;white-space:nowrap;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#cam.cut #liveTag{display:none}
+#bigcup.photo{left:61px;top:calc(150px + var(--ty));width:280px;height:360px}
+#bigcup img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 16px 14px rgba(60,40,20,.32));-webkit-box-reflect:below -4px linear-gradient(transparent 72%,rgba(255,255,255,.3))}
+#stamp{position:absolute;left:236px;top:calc(118px + var(--ty));width:132px;height:132px;z-index:5;color:#c4552b;opacity:0;pointer-events:none;mix-blend-mode:multiply}
+#cam.cut #stamp{animation:stampIn .5s cubic-bezier(.2,1.6,.4,1) .45s forwards}
+@keyframes stampIn{0%{opacity:0;transform:scale(1.8) rotate(4deg)}100%{opacity:.88;transform:scale(1) rotate(-12deg)}}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9}
 #flash.go{animation:flash .35s ease-out}
 @keyframes flash{0%{opacity:.95}100%{opacity:0}}
-#cam .bar{position:absolute;left:0;right:0;top:700px;height:174px;background:#111;transition:background .4s}
+#cam .bar{position:absolute;left:0;right:0;bottom:0;height:174px;background:#111;transition:background .4s}
 #cam.cut .bar{background:var(--cream)}
-#shutter{position:absolute;left:165px;top:735px;width:72px;height:72px;border-radius:50%;border:4px solid #fff;background:transparent;cursor:pointer;padding:0}
+#shutter{position:absolute;left:165px;top:calc(735px + var(--dy));width:72px;height:72px;border-radius:50%;border:4px solid #fff;background:transparent;cursor:pointer;padding:0}
 #shutter::after{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff}
-#skip{position:absolute;left:24px;top:756px;background:none;border:0;color:#ddd;font:15px "Noto Sans TC",sans-serif;cursor:pointer;min-height:44px}
-#paste{position:absolute;left:40px;right:40px;top:742px;min-height:52px;border:0;border-radius:26px;background:var(--acc);color:#fff;font:700 17px "Noto Sans TC",Roboto,sans-serif;cursor:pointer;box-shadow:0 6px 16px rgba(255,138,61,.4);display:none}
+#skip{position:absolute;left:24px;top:calc(756px + var(--dy));background:none;border:0;color:#ddd;font:15px "Noto Sans TC",sans-serif;cursor:pointer;min-height:44px}
+#paste{position:absolute;left:40px;right:40px;top:calc(742px + var(--dy));min-height:52px;border:0;border-radius:26px;background:var(--acc);color:#fff;font:700 17px "Noto Sans TC",Roboto,sans-serif;cursor:pointer;box-shadow:0 6px 16px rgba(255,138,61,.4);display:none}
 #cam.cut #paste{display:block}#cam.cut #shutter,#cam.cut #skip,#cam.scan #shutter,#cam.scan #skip{display:none}
-#camx{position:absolute;right:16px;top:58px;width:44px;height:44px;border:0;background:none;color:#fff;font-size:26px;cursor:pointer;z-index:5}
+#camx{position:absolute;right:16px;top:calc(58px + var(--ty));width:44px;height:44px;border:0;background:none;color:#fff;font-size:26px;cursor:pointer;z-index:5}
 #cam.cut #camx{display:none}
 #flyer{position:absolute;z-index:45;pointer-events:none;transition:left .7s cubic-bezier(.5,0,.3,1),top .7s cubic-bezier(.5,0,.3,1),width .7s,height .7s,transform .7s}
 #flyer svg{width:100%;height:100%}
@@ -150,7 +163,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 @keyframes conf{to{transform:translate(var(--x),var(--y)) rotate(220deg);opacity:0}}
 /* sticker book */
 #book{background:var(--cream);overflow-y:auto;color:var(--brown)}
-#book .top{position:sticky;top:0;background:var(--cream);padding:58px 20px 10px;z-index:2}
+#book .top{position:sticky;top:0;background:var(--cream);padding:calc(58px + var(--ty)) 20px 10px;z-index:2}
 #book .bk{width:40px;height:40px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(60,40,20,.14);cursor:pointer;display:grid;place-items:center}
 #book h2{margin:14px 0 2px;font:700 26px Roboto,"Noto Sans TC",sans-serif;color:#3a2f24}
 #book .sub{font-size:14px;color:#8a7864}
@@ -199,7 +212,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 #book .jtip{text-align:center;font-size:12px;color:#a8977f;margin:6px 0 0}
 #book .cinfo{padding:0 20px}
 #jView{padding-bottom:100px}
-#toast{position:absolute;left:50%;top:126px;transform:translate(-50%,-10px);z-index:60;background:rgba(58,47,36,.94);color:#fff;font:14px "Noto Sans TC",Roboto,sans-serif;padding:9px 16px;border-radius:18px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+#toast{position:absolute;left:50%;top:calc(126px + var(--ty));transform:translate(-50%,-10px);z-index:60;background:rgba(58,47,36,.94);color:#fff;font:14px "Noto Sans TC",Roboto,sans-serif;padding:9px 16px;border-radius:18px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #toast.big{background:var(--acc);font-weight:700}
 @media(max-width:860px){.notes{display:none}.wrap{padding:0;gap:0}.phone{border-radius:0;box-shadow:none}}
@@ -207,7 +220,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 
 /* 手機／加入主畫面：滿版、不捲動、不回彈 */
 @media(max-width:860px){html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#f6efe3}.wrap{min-height:100%;height:100%}}
-@media(display-mode:standalone){#status{visibility:hidden}.stage{overflow:hidden}}
+.phone.real #status,.phone.real .home-ind{display:none}
 </style>
 </head>
 <body>
@@ -223,7 +236,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
       <li>Picks、WOC Tokyo 跟 v1 一樣可以點</li>
     </ol>
     <button id="reset" type="button">重新開始</button>
-    <small>杯子貼紙是示意插圖，正式版會是使用者自己拍的照片去背；拍照畫面也是模擬的。</small>
+    <small>拍照會開真的相機，拍到的杯子由 AI 在手機上去背（照片不會上傳）。第一次會下載約 40 MB 的模型，之後就很快。沒有相機時按快門可以改選照片；按 Skip 會用示意插圖。</small>
   </div>
   <div class="stage" id="stage">
     <div class="phone" id="phone">
@@ -250,11 +263,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
         <span class="hit" style="left:0" data-t="Home"></span><span class="hit" style="left:72px" data-t="Brews"></span><span class="hit" style="left:145px" data-t="Explore"></span><span class="hit" style="left:218px" data-t="Device"></span><span class="hit" style="left:290px" data-t="Profile"></span>
       </div>
       <div id="scrim"></div>
-      <div id="sEvent" class="sheet" style="top:383px"><img src="eventsheet.png" width="402" height="491" alt=""><span class="hot" id="xEvent" style="left:350px;top:22px;width:44px;height:44px"></span><span class="hot" id="evMore" style="left:20px;top:404px;width:362px;height:48px"></span></div>
-      <div id="sPicks" class="sheet" style="top:362px"><img src="pickssheet.png" width="402" height="512" alt=""><span class="hot" id="xPicks" style="left:350px;top:22px;width:44px;height:44px"></span><span class="hot" id="pCard" style="left:20px;top:90px;width:300px;height:360px"></span></div>
-      <div id="sPlace" class="sheet" style="top:678px"><img id="placeImg" src="sheet0.png" width="402" height="196" alt=""><span class="hot" id="ckBtn" style="left:20px;top:107px;width:362px;height:48px"></span></div>
+      <div id="sEvent" class="sheet" style="bottom:0"><img src="eventsheet.png" width="402" height="491" alt=""><span class="hot" id="xEvent" style="left:350px;top:22px;width:44px;height:44px"></span><span class="hot" id="evMore" style="left:20px;top:404px;width:362px;height:48px"></span></div>
+      <div id="sPicks" class="sheet" style="bottom:0"><img src="pickssheet.png" width="402" height="512" alt=""><span class="hot" id="xPicks" style="left:350px;top:22px;width:44px;height:44px"></span><span class="hot" id="pCard" style="left:20px;top:90px;width:300px;height:360px"></span></div>
+      <div id="sPlace" class="sheet" style="bottom:0"><img id="placeImg" src="sheet0.png" width="402" height="196" alt=""><span class="hot" id="ckBtn" style="left:20px;top:107px;width:362px;height:48px"></span></div>
       <button id="demo" type="button">▶ Simulate walking in</button>
-      <div id="detail" class="full"><img src="picksdetail.png" width="402" height="874" alt=""><span class="hot" id="dBack" style="left:12px;top:54px;width:48px;height:48px"></span><span class="hot" id="dMap" style="left:118px;top:777px;width:166px;height:47px"></span></div>
+      <div id="detail" class="full"><img src="picksdetail.png" width="402" height="874" alt=""><span class="hot" id="dBack" style="left:12px;top:calc(54px + var(--ty));width:48px;height:48px"></span><span class="hot" id="dMap" style="left:118px;top:777px;width:166px;height:47px"></span></div>
       <div id="book" class="full">
         <div class="top">
           <button class="bk" id="bBack" type="button" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3e7d66" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -283,7 +296,17 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
       </div>
       <div id="cam">
         <div class="scene"></div>
+        <video id="camv" playsinline muted autoplay></video>
+        <img id="snap" alt="">
         <div class="hint" id="camHint">Snap your cup</div>
+        <div id="liveTag"></div>
+        <svg id="stamp" viewBox="0 0 140 140" aria-hidden="true"><defs><path id="stampArc" d="M70,70 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs>
+          <circle cx="70" cy="70" r="62" fill="none" stroke="currentColor" stroke-width="3.5"/>
+          <circle cx="70" cy="70" r="36" fill="none" stroke="currentColor" stroke-width="2"/>
+          <text font-family="Roboto,sans-serif" font-weight="700" font-size="12" fill="currentColor" letter-spacing="1"><textPath id="stampRing" href="#stampArc" textLength="292" lengthAdjust="spacing">★ CAFÉ FIVE ★ TOKYO ★ CHECKED IN</textPath></text>
+          <text id="stampDay" x="70" y="68" text-anchor="middle" font-family="Roboto,sans-serif" font-weight="900" font-size="17" fill="currentColor">NOV 28</text>
+          <text id="stampYear" x="70" y="86" text-anchor="middle" font-family="Roboto,sans-serif" font-weight="700" font-size="12" letter-spacing="2" fill="currentColor">2026</text>
+        </svg>
         <div class="frame"><i></i><i></i><i></i><i></i></div>
         <div id="bigcup"></div>
         <div id="scanline"></div>
@@ -293,6 +316,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
         <button id="shutter" type="button" aria-label="Take photo"></button>
         <button id="paste" type="button">Stick it on the map</button>
         <div id="flash"></div>
+        <input type="file" id="pick" accept="image/*" capture="environment" hidden>
       </div>
       <div id="toast"></div>
       <div class="home-ind"></div>
@@ -332,8 +356,8 @@ function drawPins(popId){
   if(popId){pinsEl.querySelector(`[data-id="${popId}"]`).classList.add('pop');requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.glow.new')?.classList.remove('new')))}
 }
 let toastT;function toast(t,big){const e=$('#toast');e.textContent=t;e.classList.toggle('big',!!big);e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),big?2200:1600)}
-let floatOpen=true,pan={x:0,y:0},mode='map',scale=1;
-function layoutFloat(){$('#float').style.display=floatOpen?'block':'none';$('#event').style.display=floatOpen?'none':'block';$('#picks').style.display=floatOpen?'none':'block';$('#locate').style.top=floatOpen?'470px':'684px'}
+let floatOpen=true,pan={x:0,y:0},mode='map',scale=1;const LAY={H:874,ty:0};
+function layoutFloat(){$('#float').style.display=floatOpen?'block':'none';$('#event').style.display=floatOpen?'none':'block';$('#picks').style.display=floatOpen?'none':'block';$('#locate').style.top=floatOpen?'calc(470px + var(--dy))':'calc(684px + var(--dy))'}
 function setPan(x,y){pan.x=Math.max(-110,Math.min(110,x));pan.y=Math.max(-150,Math.min(150,y));map.style.transform=`translate(${pan.x}px,${pan.y}px)`}
 $('#fx').addEventListener('click',e=>{e.stopPropagation();const f=$('#float');f.classList.add('fly');setTimeout(()=>{floatOpen=false;f.classList.remove('fly');layoutFloat();const p=$('#picks');p.classList.remove('bounce');void p.offsetWidth;p.classList.add('bounce')},350)});
 $('#card1').addEventListener('click',e=>{e.stopPropagation();$('#detail').classList.add('on')});
@@ -359,21 +383,79 @@ $('#demo').addEventListener('click',()=>{const me=$('#me');me.style.left=(zc.x-2
   setTimeout(()=>{inZone=true;$('#zone').className='in';const l=$('#zlabel');l.className='in';l.textContent="You're in · check in now";$('#placeImg').src='sheet1.png';try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}},900)});
 $('#ckBtn').addEventListener('click',()=>{if(!inZone){toast('Walk 120 m closer to check in');return}openCam()});
 /* camera + cutout */
-const cam=$('#cam');
-function openCam(){cam.className='on';$('#camHint').textContent='Snap your cup';$('#bigcup').innerHTML=CUPS.iced}
-$('#camx').addEventListener('click',()=>{cam.className=''});
-$('#shutter').addEventListener('click',()=>{
-  const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
-  setTimeout(()=>{cam.className='on scan';$('#camHint').textContent='AI cutting out…'},250);
-  setTimeout(()=>{cam.className='on cut';$('#camHint').textContent='Your sticker is ready!'},1300)});
-$('#skip').addEventListener('click',()=>{cam.className='on cut';$('#camHint').textContent="No photo? Here's a café sticker";$('#bigcup').innerHTML=CUPS.espresso;T.cup='espresso'});
+const cam=$('#cam'),camv=$('#camv'),bigcup=$('#bigcup');
+/* in-browser AI background removal (img.ly, runs on the device; model ~40 MB, cached after first use) */
+const BG_URL='https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm';
+const BG_CFG={model:'isnet_quint8',output:{format:'image/png'}};
+let bgP=null,stream=null,busy=false;const dl={};
+const loadBG=()=>bgP||(bgP=import(BG_URL).catch(e=>{bgP=null;throw e}));
+function onProg(k,cur,tot){dl[k]=[cur,tot];if(busy){const v=Object.values(dl),c=v.reduce((a,x)=>a+x[0],0),t=v.reduce((a,x)=>a+x[1],0);
+  if(t&&c<t*.995)$('#camHint').textContent=`Downloading AI model… ${Math.min(99,Math.round(c/t*100))}%`;else $('#camHint').textContent='AI cutting out…'}}
+function warmBG(){loadBG().then(m=>m.preload&&m.preload({...BG_CFG,progress:onProg})).catch(()=>{})}
+const MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+function setStamp(){const d=new Date(),nm=(T.name||'Café Five').toUpperCase();
+  $('#stampRing').textContent=`★ ${nm} ★ TOKYO ★ CHECKED IN`;$('#stampDay').textContent=`${MON[d.getMonth()]} ${d.getDate()}`;$('#stampYear').textContent=d.getFullYear();
+  $('#liveTag').textContent=`📍 ${T.name||'Café Five'} · Tokyo · ${MON[d.getMonth()][0]+MON[d.getMonth()].slice(1).toLowerCase()} ${d.getDate()}`}
+async function startCam(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return false;
+  try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1440}},audio:false});
+    if(!cam.classList.contains('on')){st.getTracks().forEach(t=>t.stop());return false}
+    stream=st;camv.srcObject=st;await camv.play().catch(()=>{});return true}catch(e){return false}}
+function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}camv.srcObject=null}
+function closeCam(){stopCam();busy=false;cam.className='';bigcup.classList.remove('photo')}
+function openCam(){cam.className='on';busy=false;bigcup.classList.remove('photo');bigcup.innerHTML='';setStamp();
+  $('#camHint').textContent='Starting camera…';warmBG();
+  startCam().then(ok=>{if(!cam.classList.contains('on'))return;
+    if(ok){cam.classList.add('live');$('#camHint').textContent='Snap your cup'}
+    else{bigcup.innerHTML=CUPS.iced;$('#camHint').textContent='Tap the shutter to pick a photo'}})}
+$('#camx').addEventListener('click',closeCam);
+function flash(){const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
+/* crop the part of the picture that sits around the viewfinder, max 1024 px */
+function cropTo(src,sw,sh){const SH=LAY.H-174,s=Math.max(402/sw,SH/sh),ox=(sw-402/s)/2,oy=(sh-SH/s)/2;
+  const x=ox+21/s,y=oy+Math.max(0,120+LAY.ty)/s,w=360/s,h=440/s,k=Math.min(1,1024/Math.max(w,h));
+  const c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(src,x,y,w,h,0,0,c.width,c.height);return c}
+$('#shutter').addEventListener('click',()=>{if(busy)return;
+  if(stream&&camv.videoWidth){flash();camv.pause();cutout(cropTo(camv,camv.videoWidth,camv.videoHeight))}
+  else $('#pick').click()});
+$('#pick').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];e.target.value='';if(!file)return;
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{$('#snap').src=url;cam.classList.add('still');bigcup.innerHTML='';flash();cutout(cropTo(img,img.naturalWidth,img.naturalHeight))};
+  img.onerror=()=>toast('Could not open that photo');img.src=url});
+async function cutout(canvas){busy=true;setTimeout(()=>{if(busy)cam.classList.add('scan')},250);$('#camHint').textContent='AI cutting out…';
+  const t0=Date.now();
+  try{const m=await loadBG();const blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',.92));
+    const out=await m.removeBackground(blob,{...BG_CFG,progress:onProg});
+    const url=await makeSticker(out);
+    await new Promise(r=>setTimeout(r,Math.max(0,1200-(Date.now()-t0))));
+    if(!busy)return;
+    CUPS.mine=`<svg viewBox="0 0 64 64"><image href="${url}" x="0" y="0" width="64" height="64" preserveAspectRatio="xMidYMid meet"/></svg>`;
+    T.cup='mine';bigcup.innerHTML=`<img src="${url}" alt="Your cup">`;bigcup.classList.add('photo');
+    stopCam();busy=false;cam.className='on cut';$('#camHint').textContent='Your sticker is ready!'}
+  catch(e){console.warn('cutout failed',e);if(!busy)return;stopCam();busy=false;
+    T.cup='iced';bigcup.classList.remove('photo');bigcup.innerHTML=CUPS.iced;cam.className='on cut';
+    $('#camHint').textContent=e&&e.message==='empty'?"Couldn't find a cup · here's a sample":"AI cutout unavailable · here's a sample"}}
+/* trim to the cup, add a thick white die-cut border */
+async function makeSticker(blob){
+  const bm=await createImageBitmap(blob),W=bm.width,H=bm.height;
+  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(bm,0,0);
+  const d=g.getImageData(0,0,W,H).data;let x0=W,y0=H,x1=-1,y1=-1,n=0;
+  for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2)if(d[(y*W+x)*4+3]>40){n++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  if(n*4<W*H*.02)throw new Error('empty');
+  const bw=x1-x0+2,bh=y1-y0+2,S=512,R=13,pad=R+8,k=Math.min((S-2*pad)/bw,(S-2*pad)/bh),dw=bw*k,dh=bh*k,dx=(S-dw)/2,dy=(S-dh)/2;
+  const sil=document.createElement('canvas');sil.width=sil.height=S;const sg=sil.getContext('2d');
+  sg.drawImage(bm,x0,y0,bw,bh,dx,dy,dw,dh);sg.globalCompositeOperation='source-in';sg.fillStyle='#fff';sg.fillRect(0,0,S,S);
+  const o=document.createElement('canvas');o.width=o.height=S;const og=o.getContext('2d');
+  for(const r of [R,R*.6])for(let i=0;i<28;i++){const a=i/28*Math.PI*2;og.drawImage(sil,Math.cos(a)*r,Math.sin(a)*r)}
+  og.drawImage(bm,x0,y0,bw,bh,dx,dy,dw,dh);
+  return URL.createObjectURL(await new Promise(r=>o.toBlob(r,'image/png')))}
+$('#skip').addEventListener('click',()=>{stopCam();busy=false;bigcup.classList.remove('photo');cam.className='on cut';$('#camHint').textContent="No photo? Here's a café sticker";bigcup.innerHTML=CUPS.espresso;T.cup='espresso'});
 $('#paste').addEventListener('click',()=>{
   const pr=phone.getBoundingClientRect(),br=$('#bigcup').getBoundingClientRect();
   const fl=document.createElement('div');fl.id='flyer';fl.className='stk';fl.innerHTML=CUPS[T.cup];
-  fl.style.cssText=`left:${(br.left-pr.left)/scale}px;top:${(br.top-pr.top)/scale}px;width:180px;height:220px;transform:rotate(-7deg)`;
-  phone.appendChild(fl);cam.className='';closeSheets();
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{fl.style.left=(zc.x-32+pan.x)+'px';fl.style.top=(zc.y-60+pan.y)+'px';fl.style.width='64px';fl.style.height='64px';fl.style.transform=`rotate(${T.rot}deg)`}));
-  setTimeout(()=>{fl.remove();T.v=1;drawPins(T.id);confetti(zc.x+pan.x,zc.y-30+pan.y);toast('Café Five lit up! Sticker #1',true);
+  fl.style.cssText=`left:${(br.left-pr.left)/scale}px;top:${(br.top-pr.top)/scale}px;width:${br.width/scale}px;height:${br.height/scale}px;transform:rotate(-7deg)`;
+  phone.appendChild(fl);closeCam();closeSheets();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{fl.style.left=(zc.x-32+pan.x)+'px';fl.style.top=(zc.y-60+pan.y+(LAY.H-874)/2)+'px';fl.style.width='64px';fl.style.height='64px';fl.style.transform=`rotate(${T.rot}deg)`}));
+  setTimeout(()=>{fl.remove();T.v=1;drawPins(T.id);confetti(zc.x+pan.x,zc.y-30+pan.y+(LAY.H-874)/2);toast('Café Five lit up! Sticker #1',true);
     const n=$('#avatar .n');n.style.display='block'},720)});
 function confetti(x,y){const cols=['#ff8a3d','#3e7d66','#ffd166','#f27059','#7cc6a4'];
   for(let i=0;i<18;i++){const c=document.createElement('span');c.className='conf';const a=Math.random()*Math.PI*2,d=40+Math.random()*50;
@@ -463,11 +545,15 @@ map.addEventListener('pointerup',endDrag);map.addEventListener('pointercancel',e
 $('#locate').addEventListener('click',()=>setPan(0,0));
 $('#search').addEventListener('click',()=>toast('Search: coming soon'));
 document.querySelectorAll('#tab .hit').forEach(h=>h.addEventListener('click',()=>{if(h.dataset.t!=='Explore')toast('Only the Explore tab is in this prototype')}));
-function reset(){stopJar();T.v=0;T.cup='iced';floatOpen=true;closeSheets();cam.className='';document.querySelectorAll('.full').forEach(f=>f.classList.remove('on'));$('#avatar .n').style.display='none';
+function reset(){stopJar();T.v=0;T.cup='iced';floatOpen=true;closeSheets();closeCam();document.querySelectorAll('.full').forEach(f=>f.classList.remove('on'));$('#avatar .n').style.display='none';
   const me=$('#me');me.style.left='84px';me.style.top='457px';setPan(0,0);phone.classList.remove('hideui');drawPins();layoutFloat()}
 $('#reset').addEventListener('click',reset);
-function fit(){const SA=matchMedia('(display-mode: standalone)').matches?54:0;const small=innerWidth<=860,vh=innerHeight-(small?0:48),vw=innerWidth-(small?0:48);scale=Math.min(small?9:1,vh/(874-SA),vw/402);
-  phone.style.transform=`translateY(${-SA*scale}px) scale(${scale})`;$('#stage').style.width=402*scale+'px';$('#stage').style.height=(874-SA)*scale+'px'}
+function fit(){const mob=innerWidth<=500,small=innerWidth<=860;let H=874,ty=0;
+  if(mob){scale=innerWidth/402;H=Math.round(innerHeight/scale);ty=-44}
+  else{const vh=innerHeight-(small?0:48),vw=innerWidth-(small?0:48);scale=Math.min(small?9:1,vh/874,vw/402)}
+  LAY.H=H;LAY.ty=ty;phone.classList.toggle('real',mob);
+  phone.style.setProperty('--H',H+'px');phone.style.setProperty('--dy',(H-874)+'px');phone.style.setProperty('--ty',ty+'px');
+  phone.style.transform=`scale(${scale})`;$('#stage').style.width=402*scale+'px';$('#stage').style.height=H*scale+'px'}
 addEventListener('resize',fit);fit();reset();
 }
 </script>
