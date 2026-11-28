@@ -12,6 +12,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <title>咖啡地圖 Prototype v2</title>
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -35,7 +37,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 .phone{position:relative;width:402px;height:var(--H,874px);--H:874px;--dy:0px;--ty:0px;border-radius:52px;overflow:hidden;background:#f6efe3;box-shadow:0 0 0 10px #111,0 30px 60px rgba(0,0,0,.25);transform-origin:top left;user-select:none;-webkit-user-select:none;touch-action:none;font-family:Roboto,"Noto Sans TC",sans-serif}
 .phone img{display:block;-webkit-user-drag:none;pointer-events:none}.phone img.tap{pointer-events:auto}
 .abs{position:absolute}.tap{cursor:pointer}
-#map{position:absolute;left:0;top:calc(var(--dy) / 2);width:402px;height:874px;transition:transform .45s cubic-bezier(.2,.8,.2,1);cursor:grab}
+#map{position:absolute;left:0;top:0;width:402px;height:100%;overflow:hidden;background:#f3eadb}
 #map.drag{transition:none;cursor:grabbing}
 #map>img{position:absolute;left:0;top:0}
 .glow{position:absolute;width:190px;height:190px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,90,.32),rgba(255,190,120,.12) 60%,transparent);pointer-events:none;transition:opacity .8s,transform .8s}
@@ -109,6 +111,23 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 .full.on{transform:none}
 #detail{background:#fff;overflow-y:auto;touch-action:pan-y}
 #demo{position:absolute;right:14px;top:calc(626px + var(--dy));z-index:21;display:none;font:500 13px "Noto Sans TC",Roboto,sans-serif;color:var(--g);background:#fff;border:1.5px dashed var(--g);border-radius:18px;padding:7px 12px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+/* real map */
+#gl{position:absolute;left:0;top:0;width:402px;height:874px;transform-origin:0 0}
+.mk{cursor:pointer}.mki{position:absolute;left:0;top:0;transform-origin:0 0}
+.mk.zl{background:#fff;color:#2f3b36;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.14);pointer-events:none;cursor:default}
+.mk.zl.in{background:var(--g);color:#fff}
+#attr{position:absolute;left:14px;top:calc(130px + var(--ty));z-index:2;font:9px Roboto,sans-serif;color:rgba(90,70,50,.55);text-decoration:none;pointer-events:auto}
+/* check-in card (live text instead of a Figma picture) */
+#sPlace{height:196px}
+#sPlace .grab{position:absolute;left:20px;top:10px;width:36px;height:5px;border-radius:3px;background:#dedede}
+#sPlace .plc{position:absolute;left:20px;top:28px;width:64px;height:64px;border-radius:50%;background:var(--cream);display:grid;place-items:center;filter:grayscale(1);opacity:.75;transition:filter .4s,opacity .4s}
+#sPlace.in .plc{filter:none;opacity:1}
+#plCup{width:46px;height:46px}#plCup svg{display:block;width:100%;height:100%}
+#plName{position:absolute;left:98px;right:16px;top:36px;font:700 20px Roboto,sans-serif;color:#2f3b36;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#plSub{position:absolute;left:98px;right:16px;top:66px;font:14px Roboto,sans-serif;color:#8d8d8d;white-space:nowrap}
+#sPlace.in #plSub{color:var(--g)}
+#ckBtn{position:absolute;left:20px;top:107px;width:362px;height:48px;border:0;border-radius:24px;background:#ececec;color:#a3a3a3;font:500 16px Roboto,sans-serif;cursor:pointer;transition:background .3s,color .3s}
+#sPlace.in #ckBtn{background:var(--g);color:#fff}
 /* camera → AI cutout */
 #cam{position:absolute;inset:0;z-index:40;background:#111;display:none;color:#fff;font-family:"Noto Sans TC",Roboto,sans-serif}
 #cam.on{display:block}
@@ -230,7 +249,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
     <p>暖色地圖＋AI 去背貼紙的試做版。去過的店改成「你那杯咖啡」的貼紙，越走地圖越亮。</p>
     <ol>
       <li>按浮卡的 ✕，或拖動地圖看看</li>
-      <li>點右上灰色小點 Café Five → 模擬走進範圍 → Check in</li>
+      <li>地圖是真的台北景美，可以拖動、雙指縮放。點任一個灰色小點（例如 Louisa · Jingzhong St）→ 按「模擬走進範圍」，或人真的走到店家 120 m 內 → Check in</li><li>右下定位鈕：開啟真實定位（離景美太遠時會留在示範位置）</li>
       <li>拍照 → AI 去背 → 貼到地圖上</li>
       <li>點左上頭像 → 行事曆（每天的貼紙）＋咖啡罐：按 Shake、在罐子裡拖動，或用手機搖一搖</li><li>上方可切到 Sticker book 看收集進度</li>
       <li>Picks、WOC Tokyo 跟 v1 一樣可以點</li>
@@ -241,12 +260,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
   <div class="stage" id="stage">
     <div class="phone" id="phone">
       <div id="map">
-        <img src="map_warm.png" width="402" height="874" alt="">
-        <div id="glows"></div>
-        <div id="zone"></div><div id="zlabel"></div>
-        <div id="pins"></div>
-        <div id="me" style="left:84px;top:457px"></div>
+        <div id="gl"></div>
+        <div id="pins" hidden></div>
       </div>
+      <a id="attr" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap · OpenFreeMap</a>
       <img id="status" src="status.png" width="402" height="54" alt="">
       <div id="avatar" class="abs ui tap"><img class="c round" src="avatar.png" width="52" height="52" alt=""><img class="l" src="lv.png" width="35" height="18" alt=""><span class="n">+1</span></div>
       <img id="search" class="abs tap" src="search.png" width="310" height="48" alt="">
@@ -265,7 +282,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
       <div id="scrim"></div>
       <div id="sEvent" class="sheet" style="bottom:0"><img src="eventsheet.png" width="402" height="491" alt=""><span class="hot" id="xEvent" style="left:350px;top:22px;width:44px;height:44px"></span><span class="hot" id="evMore" style="left:20px;top:404px;width:362px;height:48px"></span></div>
       <div id="sPicks" class="sheet" style="bottom:0"><img src="pickssheet.png" width="402" height="512" alt=""><span class="hot" id="xPicks" style="left:350px;top:22px;width:44px;height:44px"></span><span class="hot" id="pCard" style="left:20px;top:90px;width:300px;height:360px"></span></div>
-      <div id="sPlace" class="sheet" style="bottom:0"><img id="placeImg" src="sheet0.png" width="402" height="196" alt=""><span class="hot" id="ckBtn" style="left:20px;top:107px;width:362px;height:48px"></span></div>
+      <div id="sPlace" class="sheet" style="bottom:0"><i class="grab"></i><div class="plc"><div id="plCup"></div></div><b id="plName"></b><span id="plSub"></span><button id="ckBtn" type="button">Check in</button></div>
       <button id="demo" type="button">▶ Simulate walking in</button>
       <div id="detail" class="full"><img src="picksdetail.png" width="402" height="874" alt=""><span class="hot" id="dBack" style="left:12px;top:calc(54px + var(--ty));width:48px;height:48px"></span><span class="hot" id="dMap" style="left:118px;top:777px;width:166px;height:47px"></span></div>
       <div id="book" class="full">
@@ -289,7 +306,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
         </div>
         <div id="cView" style="display:none">
           <div class="cinfo"><div class="sub" id="bSub"></div>
-          <div class="tabs"><span class="on">Tokyo</span><span>Taipei 0</span><span>Sydney 0</span></div>
+          <div class="tabs"><span class="on">Taipei</span><span>Tokyo 0</span><span>Sydney 0</span></div>
           <div class="bar2"><i id="bBar"></i></div></div>
           <div class="page" id="bPage"></div>
         </div>
@@ -334,15 +351,18 @@ iced:`<svg viewBox="0 0 64 64"><rect x="34" y="1" width="4.5" height="34" rx="2.
 drip:`<svg viewBox="0 0 64 64"><path d="M20 40h24l-2 20H22z" fill="rgba(226,238,242,.95)" stroke="#c4d8df" stroke-width="1.5"/><path d="M21.2 48h21.6l-1.2 12H22.4z" fill="#8a5a32"/><path d="M10 8h44L38 38H26z" fill="#fff" stroke="#e2d6c4" stroke-width="2"/><path d="M24 14l6 18M32 13v20M40 14l-6 18" stroke="#eee4d6" stroke-width="1.6"/><rect x="21" y="37" width="22" height="4" rx="2" fill="#3e7d66"/></svg>`,
 espresso:`<svg viewBox="0 0 64 64"><ellipse cx="31" cy="52" rx="25" ry="6" fill="#f4eee4" stroke="#ddd0bd" stroke-width="2"/><path d="M12 26h38v10a19 19 0 0 1-38 0z" fill="#fff" stroke="#e2d6c4" stroke-width="2"/><path d="M50 30a7 7 0 0 1 0 12" fill="none" stroke="#e2d6c4" stroke-width="4"/><ellipse cx="31" cy="26" rx="19" ry="4.5" fill="#b9773f"/><ellipse cx="31" cy="25.5" rx="13" ry="2.4" fill="#e2b47c"/></svg>`};
 const DOT=`<svg viewBox="0 0 24 24" fill="none" stroke="#b5a690" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h12v4a6 6 0 0 1-12 0z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3v2M11 3v2"/></svg>`;
-/* tip = where the place sits on the map */
+/* real places around Jingmei MRT, Taipei (positions from OpenStreetMap) */
+const CENTER=[121.5413,24.9915],START=[121.5398,24.9911];
 const PINS=[
- {id:'p1',tx:248,ty:468,v:1,cup:'latte',rot:-8,name:'Café One'},
- {id:'p2',tx:288,ty:294,v:0,cup:'iced',rot:-7,name:'Café Five',target:true},
- {id:'p3',tx:127,ty:725,v:0,name:'Roaster D'},
- {id:'p4',tx:300,ty:748,v:0,name:'Café Two'},
- {id:'p5',tx:91,ty:390,v:2,cup:'togo',rot:7,name:'Café Three'},
- {id:'b1',x:195,y:530,v:0,booth:true,name:'WOC booth A'},
- {id:'b2',x:266,y:494,v:1,booth:true,name:'WOC booth B'}];
+ {id:'p1',lng:121.544338,lat:24.992576,v:1,cup:'latte',rot:-8,name:'Starbucks · Jingxing Rd'},
+ {id:'p2',lng:121.541906,lat:24.993032,v:0,rot:-7,name:'Louisa · Jingzhong St',target:true},
+ {id:'p3',lng:121.540853,lat:24.995871,v:0,rot:6,name:'Louisa · Jingmei SOHO'},
+ {id:'p4',lng:121.540757,lat:24.982548,v:0,rot:-5,name:'Starbucks'},
+ {id:'p5',lng:121.541214,lat:24.991769,v:2,cup:'togo',rot:7,name:'85°C · Jingwen St'},
+ {id:'p6',lng:121.537663,lat:24.983365,v:0,rot:5,name:'Louisa Coffee'},
+ {id:'b1',lng:121.5403,lat:24.9941,v:0,booth:true,name:'WOC booth A'},
+ {id:'b2',lng:121.5392,lat:24.9933,v:1,booth:true,name:'WOC booth B'}];
+const INIT=PINS.map(p=>({...p}));
 const stk=(c,cls='')=>`<div class="stk ${cls}">${CUPS[c]}</div>`;
 function pinHTML(p){
   if(p.booth){const on=p.v>0,s=on?{b:[6,26,58],ph:5}:{b:[10.35,37.65,49.3],ph:4.25};const[bx,by,bs]=s.b,ps=bs-2*s.ph;
@@ -350,15 +370,63 @@ function pinHTML(p){
   if(p.v===0)return `<div class="pin dotp" data-id="${p.id}" style="left:${p.tx-22}px;top:${p.ty-40}px"><div class="t"></div><div class="b">${DOT}</div></div>`;
   return `<div class="pin cup" data-id="${p.id}" style="left:${p.tx-32}px;top:${p.ty-60}px;transform:rotate(${p.rot}deg)">${p.v>1?stk(p.cup,'back'):''}${stk(p.cup)}${p.v>1?`<span class="cnt" style="transform:rotate(${-p.rot}deg)">×${p.v}</span>`:''}</div>`;
 }
-function drawPins(popId){
-  pinsEl.innerHTML=PINS.map(pinHTML).join('');
-  $('#glows').innerHTML=PINS.filter(p=>!p.booth&&p.v>0).map(p=>`<div class="glow ${p.id===popId?'new':''}" style="left:${p.tx-95}px;top:${p.ty-120}px"></div>`).join('');
-  if(popId){pinsEl.querySelector(`[data-id="${popId}"]`).classList.add('pop');requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.glow.new')?.classList.remove('new')))}
+let glmap=null,mapOK=false,meMk=null,zlMk=null,ME=START.slice(),dragEndT=0;const MK=[];
+const dist=(a,b)=>{const t=Math.PI/180,x=Math.sin((b[1]-a[1])*t/2)**2+Math.cos(a[1]*t)*Math.cos(b[1]*t)*Math.sin((b[0]-a[0])*t/2)**2;return 12742000*Math.asin(Math.sqrt(x))};
+const offsetLL=(ll,e,n)=>[ll[0]+e/(111320*Math.cos(ll[1]*Math.PI/180)),ll[1]+n/110540];
+const fmt=m=>m>=1000?(m/1000).toFixed(1)+' km':Math.max(1,Math.round(m))+' m';
+const Z=()=>15.25+Math.log2(scale),ZP=()=>15.85+Math.log2(scale);
+function circle(ll,r){const c=[];for(let i=0;i<=64;i++){const a=i/64*Math.PI*2;c.push(offsetLL(ll,Math.cos(a)*r,Math.sin(a)*r))}return{type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[c]}}]}}
+/* a marker drawn at prototype size: the map runs at real pixels, its markers are scaled back up */
+function mkEl(w,h,html){const el=document.createElement('div');el.className='mk';el.style.width=w*scale+'px';el.style.height=h*scale+'px';
+  el.innerHTML=`<div class="mki" style="width:${w}px;height:${h}px;transform:scale(${scale})">${html}</div>`;return el}
+function styleMap(){
+  const name=['coalesce',['get','name:en'],''];
+  const P=(id,k,v)=>{try{glmap.setPaintProperty(id,k,v)}catch(e){}},L=(id,k,v)=>{try{glmap.setLayoutProperty(id,k,v)}catch(e){}};
+  for(const l of glmap.getStyle().layers){const id=l.id;
+    if(l.type==='background')P(id,'background-color','#f3eadb');
+    else if(l.type==='fill'){if(/water/.test(id))P(id,'fill-color','#cfe2dd');else if(/park|wood|grass|forest|green|cemetery|landcover/.test(id))P(id,'fill-color','#e4e6cc');
+      else if(/building/.test(id)){P(id,'fill-color','#ebdfcb');P(id,'fill-outline-color','#e0d2ba')}else if(/landuse|residential/.test(id))P(id,'fill-color','#efe5d3')}
+    else if(l.type==='line'){if(/water|river|stream|canal/.test(id))P(id,'line-color','#b9d4cf');else if(/casing|outline/.test(id))P(id,'line-color','#e5d6be');
+      else if(/rail|transit/.test(id))P(id,'line-color','#d8cab4');else if(/road|highway|street|path|bridge|tunnel|minor|major|motorway|trunk|primary|secondary|tertiary|service/.test(id))P(id,'line-color','#ffffff')}
+    else if(l.type==='symbol'&&l.layout&&l.layout['text-field']){if(/poi/.test(id)){L(id,'visibility','none');continue}
+      if(JSON.stringify(l.layout['text-field']).includes('name'))L(id,'text-field',name);P(id,'text-color','#8c7a64');P(id,'text-halo-color','#f6efe3')}}}
+function initMap(){
+  if(!window.maplibregl){toast('The map could not load · check your connection');return}
+  try{glmap=new maplibregl.Map({container:'gl',style:'https://tiles.openfreemap.org/styles/positron',center:CENTER,zoom:15.6,attributionControl:false,dragRotate:false,pitchWithRotate:false,touchPitch:false,keyboard:false})}
+  catch(e){console.warn(e);glmap=null;toast('The map could not load on this device');return}
+  glmap.touchZoomRotate.disableRotation();
+  glmap.once('style.load',styleMap);
+  glmap.on('load',()=>{mapOK=true;
+    glmap.addSource('zone',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+    glmap.addLayer({id:'zone-fill',type:'fill',source:'zone',paint:{'fill-color':'#3e7d66','fill-opacity':.14}});
+    glmap.addLayer({id:'zone-line',type:'line',source:'zone',paint:{'line-color':'#3e7d66','line-opacity':.8,'line-width':1.6,'line-dasharray':[3,2]}});
+    if(mode==='place'){showZone(true);updateZone()}});
+  const hide=()=>{if(mode==='map'){phone.classList.add('hideui');clearTimeout(hideT)}};
+  const later=()=>{clearTimeout(hideT);hideT=setTimeout(()=>phone.classList.remove('hideui'),1000)};
+  glmap.on('dragstart',hide);glmap.on('dragend',()=>{dragEndT=Date.now();later()});
+  glmap.on('zoomstart',e=>{if(e.originalEvent)hide()});glmap.on('zoomend',e=>{if(e.originalEvent)later()});
+  glmap.on('click',e=>{const t=e.originalEvent&&e.originalEvent.target;if(t&&t.closest&&t.closest('.mk'))return;if(mode==='place')closeSheets()});
 }
+function drawPins(popId){
+  if(!glmap)return;
+  MK.forEach(m=>m.remove());MK.length=0;
+  for(const p of PINS){let w,h,ox,oy,html;
+    if(p.booth){w=76;h=108;ox=35;oy=92;html=pinHTML({...p,x:0,y:0})}
+    else if(p.v===0){w=44;h=52;ox=22;oy=40;html=pinHTML({...p,tx:22,ty:40})}
+    else{w=64;h=64;ox=32;oy=60;html=`<div class="glow ${p.id===popId?'new':''}" style="left:-63px;top:-60px"></div>`+pinHTML({...p,tx:32,ty:60})}
+    const el=mkEl(w,h,html);
+    if(p.id===popId)el.querySelector('.pin').classList.add('pop');
+    el.addEventListener('click',ev=>{ev.stopPropagation();tapPin(p)});
+    MK.push(new maplibregl.Marker({element:el,anchor:'top-left',offset:[-ox*scale,-oy*scale]}).setLngLat([p.lng,p.lat]).addTo(glmap))}
+  if(popId)requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.glow.new')?.classList.remove('new')));
+  if(meMk)meMk.remove();
+  meMk=new maplibregl.Marker({element:mkEl(50,50,'<div id="me"></div>'),anchor:'center'}).setLngLat(ME).addTo(glmap);meMk.getElement().style.pointerEvents='none';
+}
+function tapPin(p){if(Date.now()-dragEndT<300)return;
+  if(p.booth)openSheet('#sEvent');else if(p.v===0){if(!(mode==='place'&&p===T))enterPlace(p)}else{if(mode==='place')closeSheets();toast(`${p.name}: ${p.v} visit${p.v>1?'s':''}`)}}
 let toastT;function toast(t,big){const e=$('#toast');e.textContent=t;e.classList.toggle('big',!!big);e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),big?2200:1600)}
 let floatOpen=true,pan={x:0,y:0},mode='map',scale=1;const LAY={H:874,ty:0};
 function layoutFloat(){$('#float').style.display=floatOpen?'block':'none';$('#event').style.display=floatOpen?'none':'block';$('#picks').style.display=floatOpen?'none':'block';$('#locate').style.top=floatOpen?'calc(470px + var(--dy))':'calc(684px + var(--dy))'}
-function setPan(x,y){pan.x=Math.max(-110,Math.min(110,x));pan.y=Math.max(-150,Math.min(150,y));map.style.transform=`translate(${pan.x}px,${pan.y}px)`}
 $('#fx').addEventListener('click',e=>{e.stopPropagation();const f=$('#float');f.classList.add('fly');setTimeout(()=>{floatOpen=false;f.classList.remove('fly');layoutFloat();const p=$('#picks');p.classList.remove('bounce');void p.offsetWidth;p.classList.add('bounce')},350)});
 $('#card1').addEventListener('click',e=>{e.stopPropagation();$('#detail').classList.add('on')});
 function closeSheets(){document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'));$('#scrim').classList.remove('on');exitPlace();mode='map'}
@@ -371,31 +439,60 @@ $('#evMore').addEventListener('click',()=>toast('Event details: not designed yet
 $('#pCard').addEventListener('click',()=>$('#detail').classList.add('on'));
 $('#dBack').addEventListener('click',()=>$('#detail').classList.remove('on'));
 $('#dMap').addEventListener('click',()=>{$('#detail').classList.remove('on');closeSheets()});
-/* place */
-const T=PINS.find(p=>p.target);const zc={x:T.tx,y:T.ty};let inZone=false;
+/* place: check-in zone, real location + simulate */
+let T=PINS.find(p=>p.target),inZone=false,simulated=false,gpsWatch=null,gps=null,gpsAsked=false;
 const HIDE=['#event','#picks','#locate','#float','#tab'];
-function enterPlace(){closeSheets();mode='place';inZone=false;setPan(0,0);
-  const z=$('#zone'),l=$('#zlabel');z.style.cssText=`display:block;left:${zc.x-84}px;top:${zc.y-84}px`;z.className='';
-  l.style.cssText=`display:block;left:${zc.x}px;top:${zc.y-114}px`;l.className='';l.textContent='Check-in zone · 120 m away';
-  $('#placeImg').src='sheet0.png';$('#sPlace').classList.add('on');HIDE.forEach(s=>$(s).style.visibility='hidden');$('#demo').style.display='block'}
-function exitPlace(){$('#sPlace').classList.remove('on');$('#zone').style.display='none';$('#zlabel').style.display='none';$('#demo').style.display='none';HIDE.forEach(s=>$(s).style.visibility='')}
-$('#demo').addEventListener('click',()=>{const me=$('#me');me.style.left=(zc.x-28-25)+'px';me.style.top=(zc.y+38-25)+'px';$('#demo').style.display='none';
-  setTimeout(()=>{inZone=true;$('#zone').className='in';const l=$('#zlabel');l.className='in';l.textContent="You're in · check in now";$('#placeImg').src='sheet1.png';try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}},900)});
-$('#ckBtn').addEventListener('click',()=>{if(!inZone){toast('Walk 120 m closer to check in');return}openCam()});
+function enterPlace(p){closeSheets();T=p;mode='place';inZone=false;
+  if(glmap)glmap.easeTo({center:[p.lng,p.lat],zoom:ZP(),offset:[0,-70*scale],duration:650});
+  $('#plName').textContent=p.name;$('#plCup').innerHTML=CUPS[p.cup||'latte'];
+  showZone(true);$('#sPlace').classList.add('on');HIDE.forEach(s=>$(s).style.visibility='hidden');updateZone();
+  if(!gpsAsked)startGPS(true)}
+function exitPlace(){$('#sPlace').classList.remove('on');showZone(false);$('#demo').style.display='none';HIDE.forEach(s=>$(s).style.visibility='')}
+function showZone(on){
+  if(zlMk){zlMk.remove();zlMk=null}
+  if(!mapOK)return;
+  glmap.getSource('zone').setData(on?circle([T.lng,T.lat],120):{type:'FeatureCollection',features:[]});
+  if(on){const el=document.createElement('div');el.className='mk zl';el.id='zl';
+    el.style.font=`500 ${12*scale}px Roboto,sans-serif`;el.style.padding=`${3*scale}px ${10*scale}px`;el.style.borderRadius=11*scale+'px';
+    zlMk=new maplibregl.Marker({element:el,anchor:'bottom',offset:[0,-4*scale]}).setLngLat(offsetLL([T.lng,T.lat],0,120)).addTo(glmap)}}
+function updateZone(){if(mode!=='place')return;
+  const d=dist(ME,[T.lng,T.lat]),was=inZone;inZone=d<=120;
+  $('#sPlace').classList.toggle('in',inZone);
+  $('#plSub').textContent=inZone?"You're inside the check-in zone":`Not lit up yet · ${fmt(d)} away`;
+  $('#ckBtn').textContent=inZone?'Check in':`Walk ${fmt(d-120)} closer to check in`;
+  const zl=$('#zl');if(zl){zl.classList.toggle('in',inZone);zl.textContent=inZone?"You're in · check in now":`Check-in zone · ${fmt(d)} away`}
+  if(mapOK){glmap.setPaintProperty('zone-line','line-dasharray',inZone?[1,0]:[3,2]);glmap.setPaintProperty('zone-line','line-width',inZone?2.6:1.6);glmap.setPaintProperty('zone-fill','fill-opacity',inZone?.22:.14)}
+  $('#demo').style.display=inZone?'none':'block';
+  if(inZone&&!was)try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}
+function moveMe(to,ms,done){const from=ME.slice(),t0=performance.now();
+  (function f(t){const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    ME=[from[0]+(to[0]-from[0])*e,from[1]+(to[1]-from[1])*e];meMk&&meMk.setLngLat(ME);if(k<1)requestAnimationFrame(f);else done&&done()})(t0)}
+$('#demo').addEventListener('click',()=>{$('#demo').style.display='none';simulated=true;moveMe(offsetLL([T.lng,T.lat],-45,-38),900,updateZone)});
+$('#ckBtn').addEventListener('click',()=>{if(!inZone){toast('Get within 120 m to check in');return}openCam()});
+/* real location (watchPosition). Far from Jingmei → keep the demo spot */
+function startGPS(quiet){gpsAsked=true;
+  if(!navigator.geolocation){if(!quiet)toast('Location is not available here');return}
+  if(!quiet)toast('Finding your location…');
+  gpsWatch=navigator.geolocation.watchPosition(pos=>{const ll=[pos.coords.longitude,pos.coords.latitude],far=dist(ll,CENTER)>3000,first=!gps;gps={ll,far};
+      if(far){if(first&&!quiet)toast(`You're ${fmt(dist(ll,CENTER))} from Jingmei · showing the demo spot`);return}
+      if(!simulated){ME=ll;meMk&&meMk.setLngLat(ME);if(first&&!quiet&&glmap)glmap.easeTo({center:ME,zoom:Z(),duration:700});updateZone()}},
+    err=>{if(gpsWatch!==null)navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null;
+      if(!quiet)toast(err.code===1?'Location is off · allow it in Settings':'Could not get your location')},
+    {enableHighAccuracy:true,maximumAge:5000,timeout:20000})}
 /* camera + cutout */
 const cam=$('#cam'),camv=$('#camv'),bigcup=$('#bigcup');
 /* in-browser AI background removal (img.ly, runs on the device; model ~40 MB, cached after first use) */
 const BG_URL='https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm';
 const BG_CFG={model:'isnet_quint8',output:{format:'image/png'}};
-let bgP=null,stream=null,busy=false;const dl={};
+let bgP=null,stream=null,busy=false,mineN=0;const dl={};
 const loadBG=()=>bgP||(bgP=import(BG_URL).catch(e=>{bgP=null;throw e}));
 function onProg(k,cur,tot){dl[k]=[cur,tot];if(busy){const v=Object.values(dl),c=v.reduce((a,x)=>a+x[0],0),t=v.reduce((a,x)=>a+x[1],0);
   if(t&&c<t*.995)$('#camHint').textContent=`Downloading AI model… ${Math.min(99,Math.round(c/t*100))}%`;else $('#camHint').textContent='AI cutting out…'}}
 function warmBG(){loadBG().then(m=>m.preload&&m.preload({...BG_CFG,progress:onProg})).catch(()=>{})}
 const MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-function setStamp(){const d=new Date(),nm=(T.name||'Café Five').toUpperCase();
-  $('#stampRing').textContent=`★ ${nm} ★ TOKYO ★ CHECKED IN`;$('#stampDay').textContent=`${MON[d.getMonth()]} ${d.getDate()}`;$('#stampYear').textContent=d.getFullYear();
-  $('#liveTag').textContent=`📍 ${T.name||'Café Five'} · Tokyo · ${MON[d.getMonth()][0]+MON[d.getMonth()].slice(1).toLowerCase()} ${d.getDate()}`}
+function setStamp(){const d=new Date(),[brand,branch]=T.name.toUpperCase().split(' · ');
+  $('#stampRing').textContent=`★ ${brand} ★ ${branch||'JINGMEI'} ★ TAIPEI`;$('#stampDay').textContent=`${MON[d.getMonth()]} ${d.getDate()}`;$('#stampYear').textContent=d.getFullYear();
+  $('#liveTag').textContent=`📍 ${T.name} · Taipei · ${MON[d.getMonth()][0]+MON[d.getMonth()].slice(1).toLowerCase()} ${d.getDate()}`}
 async function startCam(){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return false;
   try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1440}},audio:false});
@@ -428,8 +525,8 @@ async function cutout(canvas){busy=true;setTimeout(()=>{if(busy)cam.classList.ad
     const url=await makeSticker(out);
     await new Promise(r=>setTimeout(r,Math.max(0,1200-(Date.now()-t0))));
     if(!busy)return;
-    CUPS.mine=`<svg viewBox="0 0 64 64"><image href="${url}" x="0" y="0" width="64" height="64" preserveAspectRatio="xMidYMid meet"/></svg>`;
-    T.cup='mine';bigcup.innerHTML=`<img src="${url}" alt="Your cup">`;bigcup.classList.add('photo');
+    const key='mine'+(++mineN);CUPS[key]=`<svg viewBox="0 0 64 64"><image href="${url}" x="0" y="0" width="64" height="64" preserveAspectRatio="xMidYMid meet"/></svg>`;
+    T.cup=key;bigcup.innerHTML=`<img src="${url}" alt="Your cup">`;bigcup.classList.add('photo');
     stopCam();busy=false;cam.className='on cut';$('#camHint').textContent='Your sticker is ready!'}
   catch(e){console.warn('cutout failed',e);if(!busy)return;stopCam();busy=false;
     T.cup='iced';bigcup.classList.remove('photo');bigcup.innerHTML=CUPS.iced;cam.className='on cut';
@@ -454,16 +551,17 @@ $('#paste').addEventListener('click',()=>{
   const fl=document.createElement('div');fl.id='flyer';fl.className='stk';fl.innerHTML=CUPS[T.cup];
   fl.style.cssText=`left:${(br.left-pr.left)/scale}px;top:${(br.top-pr.top)/scale}px;width:${br.width/scale}px;height:${br.height/scale}px;transform:rotate(-7deg)`;
   phone.appendChild(fl);closeCam();closeSheets();
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{fl.style.left=(zc.x-32+pan.x)+'px';fl.style.top=(zc.y-60+pan.y+(LAY.H-874)/2)+'px';fl.style.width='64px';fl.style.height='64px';fl.style.transform=`rotate(${T.rot}deg)`}));
-  setTimeout(()=>{fl.remove();T.v=1;drawPins(T.id);confetti(zc.x+pan.x,zc.y-30+pan.y+(LAY.H-874)/2);toast('Café Five lit up! Sticker #1',true);
+  const pt=glmap?glmap.project([T.lng,T.lat]):{x:201*scale,y:LAY.H/2*scale},zx=pt.x/scale,zy=pt.y/scale;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{fl.style.left=(zx-32)+'px';fl.style.top=(zy-60)+'px';fl.style.width='64px';fl.style.height='64px';fl.style.transform=`rotate(${T.rot}deg)`}));
+  setTimeout(()=>{fl.remove();T.v=1;T.today=true;drawPins(T.id);confetti(zx,zy-30);toast(`${T.name} lit up! Sticker #${PINS.filter(p=>p.today).length}`,true);
     const n=$('#avatar .n');n.style.display='block'},720)});
 function confetti(x,y){const cols=['#ff8a3d','#3e7d66','#ffd166','#f27059','#7cc6a4'];
   for(let i=0;i<18;i++){const c=document.createElement('span');c.className='conf';const a=Math.random()*Math.PI*2,d=40+Math.random()*50;
     c.style.cssText=`left:${x}px;top:${y}px;background:${cols[i%5]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d-20}px`;phone.appendChild(c);setTimeout(()=>c.remove(),900)}}
 /* journal + sticker book */
-const LOG=[{d:3,c:'drip',t:'Home brew · V60'},{d:6,c:'drip',t:'Home brew · V60'},{d:10,c:'togo',t:'Café Three'},{d:12,c:'drip',t:'Home brew · V60'},{d:15,c:'drip',t:'Home brew · V60'},{d:18,c:'togo',t:'Café Three'},{d:21,c:'latte',t:'Café One'},{d:24,c:'drip',t:'Home brew · V60'}];
+const LOG=[{d:3,c:'drip',t:'Home brew · V60'},{d:6,c:'drip',t:'Home brew · V60'},{d:10,c:'togo',t:'85°C · Jingwen St'},{d:12,c:'drip',t:'Home brew · V60'},{d:15,c:'drip',t:'Home brew · V60'},{d:18,c:'togo',t:'85°C · Jingwen St'},{d:21,c:'latte',t:'Starbucks · Jingxing Rd'},{d:24,c:'drip',t:'Home brew · V60'}];
 const TODAY=27,ROT=[-8,6,-4,9,-6,4,-10,7,-3];
-function entries(){const l=LOG.map(x=>({...x}));if(T.v>0)l.push({d:TODAY,c:T.cup,t:'Café Five',fresh:true});return l}
+function entries(){const l=LOG.map(x=>({...x}));PINS.filter(p=>p.today).forEach(p=>l.push({d:TODAY,c:p.cup,t:p.name,fresh:true}));return l}
 function drawCal(){
   const E=entries(),by={};E.forEach(x=>by[x.d]=x);let html='';
   for(let i=0;i<6;i++)html+='<div class="day blank"></div>';
@@ -475,7 +573,7 @@ function drawCal(){
 }
 function drawBook(){
   const list=PINS.filter(p=>!p.booth),lit=list.filter(p=>p.v>0).length;
-  $('#bSub').textContent=`Tokyo · ${lit} of ${list.length} cafés lit up`;$('#bBar').style.width=(lit/list.length*100)+'%';
+  $('#bSub').textContent=`Jingmei, Taipei · ${lit} of ${list.length} cafés lit up`;$('#bBar').style.width=(lit/list.length*100)+'%';
   $('#bPage').innerHTML=list.map(p=>p.v>0?`<div class="it"><div class="art" style="transform:rotate(${p.rot}deg)">${p.v>1?stk(p.cup,'back'):''}${stk(p.cup)}</div><div class="nm">${p.name}</div><div class="meta">${p.v} visit${p.v>1?'s':''}${p.v>=2?' · 1 more to be a regular':''}</div></div>`
     :`<div class="it"><div class="art empty">?</div><div class="nm" style="color:#b3a18a">${p.name}</div><div class="meta">Not lit up yet</div></div>`).join('');
 }
@@ -527,34 +625,26 @@ function showView(v){$('#book').scrollTop=0;document.querySelectorAll('#book .se
 document.querySelectorAll('#book .seg button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.v)));
 $('#avatar').addEventListener('click',()=>{$('#book').classList.add('on');$('#avatar .n').style.display='none';$('#book').scrollTop=0;setTimeout(()=>showView('j'),120)});
 $('#bBack').addEventListener('click',()=>{$('#book').classList.remove('on');stopJar()});
-/* drag + taps */
-let drag=null,hideT;
-map.addEventListener('pointerdown',e=>{
-  if(mode==='place'&&!e.target.closest('.pin')){closeSheets();return}
-  if(mode!=='map')return;
-  drag={sx:e.clientX,sy:e.clientY,px:pan.x,py:pan.y,moved:false,target:e.target.closest('.pin')};map.setPointerCapture(e.pointerId)});
-map.addEventListener('pointermove',e=>{if(!drag)return;const dx=(e.clientX-drag.sx)/scale,dy=(e.clientY-drag.sy)/scale;
-  if(!drag.moved&&Math.hypot(dx,dy)>6){drag.moved=true;map.classList.add('drag');phone.classList.add('hideui');clearTimeout(hideT)}
-  if(drag.moved)setPan(drag.px+dx,drag.py+dy)});
-function endDrag(){if(!drag)return;map.classList.remove('drag');
-  if(drag.moved)hideT=setTimeout(()=>phone.classList.remove('hideui'),1000);
-  else if(drag.target){const p=PINS.find(q=>q.id===drag.target.dataset.id);
-    if(p.booth)openSheet('#sEvent');else if(p.target&&p.v===0)enterPlace();else toast(p.v>0?`${p.name}: ${p.v} visit${p.v>1?'s':''}`:`Try Café Five to check in`)}
-  drag=null}
-map.addEventListener('pointerup',endDrag);map.addEventListener('pointercancel',endDrag);
-$('#locate').addEventListener('click',()=>setPan(0,0));
+/* map gestures are handled by MapLibre (see initMap) */
+let hideT;
+$('#locate').addEventListener('click',()=>{
+  if(gpsWatch===null&&navigator.geolocation){startGPS(false);if(!gps)return}
+  if(gps&&!gps.far){simulated=false;ME=gps.ll;meMk&&meMk.setLngLat(ME)}else if(gps&&gps.far)toast(`You're ${fmt(dist(gps.ll,CENTER))} from Jingmei · showing the demo spot`);
+  glmap&&glmap.easeTo({center:ME,zoom:Z(),duration:600})});
 $('#search').addEventListener('click',()=>toast('Search: coming soon'));
 document.querySelectorAll('#tab .hit').forEach(h=>h.addEventListener('click',()=>{if(h.dataset.t!=='Explore')toast('Only the Explore tab is in this prototype')}));
-function reset(){stopJar();T.v=0;T.cup='iced';floatOpen=true;closeSheets();closeCam();document.querySelectorAll('.full').forEach(f=>f.classList.remove('on'));$('#avatar .n').style.display='none';
-  const me=$('#me');me.style.left='84px';me.style.top='457px';setPan(0,0);phone.classList.remove('hideui');drawPins();layoutFloat()}
+function reset(){stopJar();PINS.forEach((p,i)=>{for(const k in p)delete p[k];Object.assign(p,INIT[i])});T=PINS.find(p=>p.target);floatOpen=true;closeSheets();closeCam();document.querySelectorAll('.full').forEach(f=>f.classList.remove('on'));$('#avatar .n').style.display='none';
+  simulated=false;ME=(gps&&!gps.far)?gps.ll:START.slice();glmap&&glmap.jumpTo({center:CENTER,zoom:Z()});phone.classList.remove('hideui');drawPins();layoutFloat()}
 $('#reset').addEventListener('click',reset);
 function fit(){const mob=innerWidth<=500,small=innerWidth<=860;let H=874,ty=0;
   if(mob){scale=innerWidth/402;H=Math.round(innerHeight/scale);ty=-44}
   else{const vh=innerHeight-(small?0:48),vw=innerWidth-(small?0:48);scale=Math.min(small?9:1,vh/874,vw/402)}
   LAY.H=H;LAY.ty=ty;phone.classList.toggle('real',mob);
   phone.style.setProperty('--H',H+'px');phone.style.setProperty('--dy',(H-874)+'px');phone.style.setProperty('--ty',ty+'px');
-  phone.style.transform=`scale(${scale})`;$('#stage').style.width=402*scale+'px';$('#stage').style.height=H*scale+'px'}
-addEventListener('resize',fit);fit();reset();
+  phone.style.transform=`scale(${scale})`;$('#stage').style.width=402*scale+'px';$('#stage').style.height=H*scale+'px';
+  const g=$('#gl');g.style.width=402*scale+'px';g.style.height=H*scale+'px';g.style.transform=`scale(${1/scale})`;
+  if(glmap){glmap.resize();drawPins();if(mode==='place'){showZone(true);updateZone()}}}
+initMap();addEventListener('resize',fit);fit();reset();
 }
 </script>
 </body>
