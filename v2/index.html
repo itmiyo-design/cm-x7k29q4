@@ -302,14 +302,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 
 /* 手機／加入主畫面：滿版、不捲動、不回彈 */
 @media(max-width:860px){html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#f3eadb}}
-@media(max-width:500px){.wrap{position:fixed;inset:0;display:block;min-height:0;padding:0}.stage{position:absolute;left:0;top:0}}
+@media(max-width:500px){.wrap{display:block;min-height:0;height:100%;padding:0}.stage{position:relative}}
 .phone.real #status,.phone.real .home-ind{display:none}
-#lvh{position:fixed;left:0;top:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none}
+#fixbox{position:fixed;left:0;top:0;bottom:0;width:0;visibility:hidden;pointer-events:none}
 #sa{position:fixed;left:0;top:0;width:0;height:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none}
 </style>
 </head>
 <body>
-<div id="sa" aria-hidden="true"></div><div id="lvh" aria-hidden="true"></div>
+<div id="sa" aria-hidden="true"></div><div id="fixbox" aria-hidden="true"></div>
 <div class="wrap">
   <div class="notes">
     <h1>咖啡地圖 原型 v2</h1>
@@ -755,14 +755,16 @@ function reset(){stopJar();PINS.forEach((p,i)=>{for(const k in p)delete p[k];Obj
   simulated=false;ME=(gps&&!gps.far)?gps.ll:START.slice();glmap&&glmap.jumpTo({center:CENTER,zoom:Z()});phone.classList.remove('hideui');drawPins();layoutFloat()}
 $('#reset').addEventListener('click',reset);
 function fit(){const mob=innerWidth<=500,small=innerWidth<=860;let H=874,ty=0,bb=34,gap=46,visH=874;
-  if(mob){const wr=document.querySelector('.wrap');wr.style.height='';wr.style.bottom='';
+  if(mob){const wr=document.querySelector('.wrap'),de=document.documentElement,bd=document.body;
+    de.style.height=bd.style.height=wr.style.height='';
     const app=navigator.standalone||matchMedia('(display-mode: standalone)').matches,portrait=innerHeight>=innerWidth;
     const W=wr.clientWidth||innerWidth;
-    let vis=wr.clientHeight||innerHeight;                  /* not covered by browser bars */
-    let Hp=Math.max(vis,$('#lvh').offsetHeight||0);        /* Safari: page also runs behind its floating toolbar */
-    if(app&&portrait)Hp=Math.max(Hp,screen.height);         /* home-screen app: the whole screen */
-    if(app)vis=Hp;
-    wr.style.bottom='auto';wr.style.height=Hp+'px';
+    let Hp=innerHeight;
+    /* home-screen app with a see-through status bar: iOS reports a height that is short by the status bar → use the screen */
+    if(app&&portrait)Hp=Math.max(Hp,screen.height);
+    de.style.height=bd.style.height=wr.style.height=Hp+'px';
+    /* iOS 26 Safari: the page runs behind the floating toolbar, but fixed boxes stop above it → that difference is the toolbar */
+    const fb=$('#fixbox').offsetHeight||Hp,vis=app?Hp:Math.min(Hp,fb);
     scale=W/402;H=Math.floor(Hp/scale);visH=Math.min(H,vis/scale);
     const cs=getComputedStyle($('#sa'));let st=parseFloat(cs.paddingTop)||0,sb=parseFloat(cs.paddingBottom)||0;
     ty=(st>0?st/scale:10)-54;
