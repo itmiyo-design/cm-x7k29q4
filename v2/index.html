@@ -34,7 +34,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 .notes button{font:inherit;font-weight:500;border:1px solid var(--g);color:var(--g);background:transparent;border-radius:22px;padding:10px 18px;min-height:44px;cursor:pointer}
 .notes small{display:block;margin-top:14px;color:var(--muted);font-size:13px}
 .stage{flex:none;position:relative}
-.phone{position:relative;width:402px;height:var(--H,874px);--H:874px;--dy:0px;--ty:0px;--bb:34px;border-radius:52px;overflow:hidden;background:#f6efe3;box-shadow:0 0 0 10px #111,0 30px 60px rgba(0,0,0,.25);transform-origin:top left;user-select:none;-webkit-user-select:none;touch-action:none;font-family:Roboto,"Noto Sans TC",sans-serif}
+.phone{position:relative;width:402px;height:var(--H,874px);--H:874px;--dy:0px;--ty:0px;--bb:34px;--ob:0px;border-radius:52px;overflow:hidden;background:#f6efe3;box-shadow:0 0 0 10px #111,0 30px 60px rgba(0,0,0,.25);transform-origin:top left;user-select:none;-webkit-user-select:none;touch-action:none;font-family:Roboto,"Noto Sans TC",sans-serif}
 .phone img{display:block;-webkit-user-drag:none;pointer-events:none}.phone img.tap{pointer-events:auto}
 .abs{position:absolute}.tap{cursor:pointer}
 #map{position:absolute;left:0;top:0;width:402px;height:100%;overflow:hidden;background:#f3eadb}
@@ -110,7 +110,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 #float .dots{position:absolute;left:176px;top:224px;mix-blend-mode:multiply}
 #scrim{position:absolute;inset:0;background:rgba(40,28,16,.2);opacity:0;pointer-events:none;transition:opacity .3s}
 #scrim.on{opacity:1;pointer-events:auto}
-.sheet{position:absolute;left:0;width:402px;border-radius:24px 24px 0 0;overflow:hidden;box-shadow:0 -4px 20px rgba(60,40,20,.14);transform:translateY(110%);transition:transform .38s cubic-bezier(.2,.8,.2,1);background:#fff}
+.sheet{position:absolute;left:0;bottom:0;border-bottom:var(--ob) solid #fff;width:402px;border-radius:24px 24px 0 0;overflow:hidden;box-shadow:0 -4px 20px rgba(60,40,20,.14);transform:translateY(110%);transition:transform .38s cubic-bezier(.2,.8,.2,1);background:#fff}
 .sheet.on{transform:none}.hot{position:absolute;cursor:pointer}
 .full{position:absolute;inset:0;transform:translateX(100%);transition:transform .38s cubic-bezier(.2,.8,.2,1);z-index:30}
 .full.on{transform:none}
@@ -163,7 +163,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 .pi .tx{flex:1;min-width:0}.pi b{display:block;font:500 17px Roboto,sans-serif;color:#2f3b36}
 .pi .ds{display:block;font:14px/1.3 Roboto,sans-serif;color:#8d8d8d}
 .pi .mt{display:block;margin-top:3px;font:13px Roboto,sans-serif;color:#9a9a9a}.pi.got .mt{color:var(--g);font-weight:500}
-#detail .cta{position:sticky;bottom:calc(var(--bb) + 4px);margin:20px auto calc(var(--bb) + 16px);width:200px;box-shadow:0 6px 16px rgba(30,60,50,.3)}
+#detail .cta{position:sticky;bottom:calc(var(--ob) + var(--bb) + 4px);margin:20px auto calc(var(--bb) + 16px);width:200px;box-shadow:0 6px 16px rgba(30,60,50,.3)}
 #demo{position:absolute;right:14px;top:calc(626px + var(--dy));z-index:21;display:none;font:500 13px "Noto Sans TC",Roboto,sans-serif;color:var(--g);background:#fff;border:1.5px dashed var(--g);border-radius:18px;padding:7px 12px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.12)}
 /* landmark pin */
 .pin.lm{left:0;top:0;width:60px;height:78px}
@@ -180,7 +180,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 .mk.zl.in{background:var(--g);color:#fff}
 #attr{position:absolute;left:14px;top:calc(130px + var(--ty));z-index:2;font:9px Roboto,sans-serif;color:rgba(90,70,50,.55);text-decoration:none;pointer-events:auto}
 /* check-in card (live text instead of a Figma picture) */
-#sPlace{height:calc(162px + var(--bb))}
+#sPlace{height:calc(162px + var(--bb) + var(--ob))}
 #sPlace .grab{position:absolute;left:20px;top:10px;width:36px;height:5px;border-radius:3px;background:#dedede}
 #sPlace .plc{position:absolute;left:20px;top:28px;width:64px;height:64px;border-radius:50%;background:var(--cream);display:grid;place-items:center;filter:grayscale(1);opacity:.75;transition:filter .4s,opacity .4s}
 #sPlace.in .plc{filter:none;opacity:1}
@@ -194,7 +194,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 /* camera → AI cutout */
 #cam{position:absolute;inset:0;z-index:40;background:#111;display:none;color:#fff;font-family:"Noto Sans TC",Roboto,sans-serif}
 #cam.on{display:block}
-#cam .scene{position:absolute;left:0;top:0;width:402px;height:calc(var(--H) - 174px);background:radial-gradient(120% 70% at 50% 30%,#d9b994,#9c7550 55%,#5b4029);transition:opacity .5s,background .5s}
+#cam .scene{position:absolute;left:0;top:0;width:402px;height:calc(var(--H) - 174px - var(--ob));background:radial-gradient(120% 70% at 50% 30%,#d9b994,#9c7550 55%,#5b4029);transition:opacity .5s,background .5s}
 #cam .scene::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 50% at 50% 55%,transparent,rgba(0,0,0,.45))}
 #cam.cut .scene{background:var(--cream)}
 #cam.cut .scene::after{background:radial-gradient(circle,rgba(90,70,50,.12) 1.2px,transparent 1.5px) 0 0/18px 18px}
@@ -215,7 +215,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 #cam.scan #scanline{opacity:1;animation:scan 1.1s ease-in-out infinite alternate}
 @keyframes scan{from{top:calc(190px + var(--ty))}to{top:calc(420px + var(--ty))}}
 /* real camera + AI cutout */
-#camv,#snap{position:absolute;left:0;top:0;width:402px;height:calc(var(--H) - 174px);object-fit:cover;z-index:1;display:none;background:#111}
+#camv,#snap{position:absolute;left:0;top:0;width:402px;height:calc(var(--H) - 174px - var(--ob));object-fit:cover;z-index:1;display:none;background:#111}
 #cam.live #camv{display:block}#cam.still #snap{display:block}
 #cam.cut #camv,#cam.cut #snap{display:none}
 #cam.live .scene::after,#cam.still .scene::after{display:none}
@@ -230,7 +230,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9}
 #flash.go{animation:flash .35s ease-out}
 @keyframes flash{0%{opacity:.95}100%{opacity:0}}
-#cam .bar{position:absolute;left:0;right:0;bottom:0;height:174px;background:#111;transition:background .4s}
+#cam .bar{position:absolute;left:0;right:0;bottom:0;height:calc(174px + var(--ob));background:#111;transition:background .4s}
 #cam.cut .bar{background:var(--cream)}
 #shutter{position:absolute;left:165px;top:calc(735px + var(--dy));width:72px;height:72px;border-radius:50%;border:4px solid #fff;background:transparent;cursor:pointer;padding:0}
 #shutter::after{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff}
@@ -304,11 +304,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 @media(max-width:860px){html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#f3eadb}}
 @media(max-width:500px){.wrap{position:fixed;inset:0;display:block;min-height:0;padding:0}.stage{position:absolute;left:0;top:0}}
 .phone.real #status,.phone.real .home-ind{display:none}
+#lvh{position:fixed;left:0;top:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none}
 #sa{position:fixed;left:0;top:0;width:0;height:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none}
 </style>
 </head>
 <body>
-<div id="sa" aria-hidden="true"></div>
+<div id="sa" aria-hidden="true"></div><div id="lvh" aria-hidden="true"></div>
 <div class="wrap">
   <div class="notes">
     <h1>咖啡地圖 原型 v2</h1>
@@ -346,18 +347,18 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
         <span class="hit" style="left:0" data-t="Home"></span><span class="hit" style="left:72px" data-t="Brews"></span><span class="hit" style="left:145px" data-t="Explore"></span><span class="hit" style="left:218px" data-t="Device"></span><span class="hit" style="left:290px" data-t="Profile"></span>
       </div>
       <div id="scrim"></div>
-      <div id="sEvent" class="sheet ev" style="bottom:0"><i class="grab c"></i><button class="x" id="xEvent" type="button" aria-label="Close">×</button>
+      <div id="sEvent" class="sheet ev" ><i class="grab c"></i><button class="x" id="xEvent" type="button" aria-label="Close">×</button>
         <h3>WOC Taipei 2027</h3><p class="sub">Live now · Nangang Exhibition Center · Apr 28 – May 1</p>
         <div class="prog"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="#d7e6df" stroke-width="6"/><circle id="evArc" cx="32" cy="32" r="27" fill="none" stroke="#3e7d66" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 170" transform="rotate(-90 32 32)"/><text id="evFrac" x="32" y="37" text-anchor="middle" font-family="Roboto,sans-serif" font-weight="700" font-size="15" fill="#2f3b36"></text></svg>
           <div class="pt"><b id="evN"></b><span id="evLeft"></span></div><div class="rw">Reward</div></div>
         <div class="sec"><b>Expo booths · Hall 1</b><span id="evB"></span></div><div class="row" id="evBooths"></div>
         <div class="sec"><b>Taipei cafés</b><span id="evC"></span></div><div class="row" id="evCafes"></div>
         <button class="cta" id="evMore" type="button">View event details</button></div>
-      <div id="sPicks" class="sheet pk" style="bottom:0"><i class="grab c"></i><button class="x" id="xPicks" type="button" aria-label="Close">×</button>
+      <div id="sPicks" class="sheet pk" ><i class="grab c"></i><button class="x" id="xPicks" type="button" aria-label="Close">×</button>
         <h3>Picks</h3><p class="sub">Swipe to explore collections</p>
         <div class="pkrow"><div class="pc big tap" id="pCard"></div><div class="pc big alt"></div><div class="pc big alt2"></div></div>
         <div class="d3"><i class="on"></i><i></i><i></i></div></div>
-      <div id="sPlace" class="sheet" style="bottom:0"><i class="grab"></i><div class="plc"><div id="plCup"></div></div><b id="plName"></b><span id="plSub"></span><button id="ckBtn" type="button">Check in</button></div>
+      <div id="sPlace" class="sheet" ><i class="grab"></i><div class="plc"><div id="plCup"></div></div><b id="plName"></b><span id="plSub"></span><button id="ckBtn" type="button">Check in</button></div>
       <button id="demo" type="button">▶ Simulate walking in</button>
       <div id="detail" class="full"><div class="hero"><button class="bk" id="dBack" type="button" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3e7d66" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
           <span class="pill">EDITOR'S PICKS · TAIPEI</span><h2>Taipei coffee crawl</h2><p>Six Taipei classics plus your test spot, picked by the Acaia team.</p></div>
@@ -621,7 +622,7 @@ function openCam(){snapURL=null;cam.className='on';busy=false;bigcup.classList.r
 $('#camx').addEventListener('click',closeCam);
 function flash(){const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
 /* crop the part of the picture that sits around the viewfinder, max 1024 px */
-function cropTo(src,sw,sh){const SH=LAY.H-174,s=Math.max(402/sw,SH/sh),ox=(sw-402/s)/2,oy=(sh-SH/s)/2;
+function cropTo(src,sw,sh){const SH=LAY.H-174-(LAY.ob||0),s=Math.max(402/sw,SH/sh),ox=(sw-402/s)/2,oy=(sh-SH/s)/2;
   const x=ox+21/s,y=oy+Math.max(0,120+LAY.ty)/s,w=360/s,h=440/s,k=Math.min(1,1024/Math.max(w,h));
   const c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(src,x,y,w,h,0,0,c.width,c.height);return c}
 $('#shutter').addEventListener('click',()=>{if(busy)return;
@@ -753,21 +754,24 @@ document.querySelectorAll('#tab .hit').forEach(h=>h.addEventListener('click',()=
 function reset(){stopJar();PINS.forEach((p,i)=>{for(const k in p)delete p[k];Object.assign(p,INIT[i])});T=PINS.find(p=>p.target);floatOpen=true;closeSheets();closeCam();document.querySelectorAll('.full').forEach(f=>f.classList.remove('on'));$('#avatar .n').style.display='none';
   simulated=false;ME=(gps&&!gps.far)?gps.ll:START.slice();glmap&&glmap.jumpTo({center:CENTER,zoom:Z()});phone.classList.remove('hideui');drawPins();layoutFloat()}
 $('#reset').addEventListener('click',reset);
-function fit(){const mob=innerWidth<=500,small=innerWidth<=860;let H=874,ty=0,bb=34,gap=46;
+function fit(){const mob=innerWidth<=500,small=innerWidth<=860;let H=874,ty=0,bb=34,gap=46,visH=874;
   if(mob){const wr=document.querySelector('.wrap');wr.style.height='';wr.style.bottom='';
     const app=navigator.standalone||matchMedia('(display-mode: standalone)').matches,portrait=innerHeight>=innerWidth;
-    let W=wr.clientWidth||innerWidth,Hp=wr.clientHeight||innerHeight;
-    /* home-screen app with a see-through status bar: iOS reports a viewport that is short by the
-       status bar while the page starts at the very top → use the full screen height */
-    if(app&&portrait&&screen.height>Hp){Hp=screen.height;wr.style.bottom='auto';wr.style.height=Hp+'px'}
-    scale=W/402;H=Math.floor(Hp/scale);
+    const W=wr.clientWidth||innerWidth;
+    let vis=wr.clientHeight||innerHeight;                  /* not covered by browser bars */
+    let Hp=Math.max(vis,$('#lvh').offsetHeight||0);        /* Safari: page also runs behind its floating toolbar */
+    if(app&&portrait)Hp=Math.max(Hp,screen.height);         /* home-screen app: the whole screen */
+    if(app)vis=Hp;
+    wr.style.bottom='auto';wr.style.height=Hp+'px';
+    scale=W/402;H=Math.floor(Hp/scale);visH=Math.min(H,vis/scale);
     const cs=getComputedStyle($('#sa'));let st=parseFloat(cs.paddingTop)||0,sb=parseFloat(cs.paddingBottom)||0;
     ty=(st>0?st/scale:10)-54;
-    bb=sb>0?sb/scale:(app?34:0);
-    gap=app?34:(bb>0?bb:12)}   /* tab bar bottom edge: 34 pt above the screen bottom in the app */
-  else{const vh=innerHeight-(small?0:48),vw=innerWidth-(small?0:48);scale=Math.min(small?9:1,vh/874,vw/402)}
+    bb=sb>0&&visH>=H-1?sb/scale:(app?34:0);
+    gap=app?34:(bb>0?bb:12)}   /* tab bar: 34 pt above the screen bottom in the app, just above Safari's toolbar in the browser */
+  else{const vh=innerHeight-(small?0:48),vw=innerWidth-(small?0:48);scale=Math.min(small?9:1,vh/874,vw/402);visH=874}
+  LAY.ob=Math.max(0,H-visH);phone.style.setProperty('--ob',LAY.ob+'px');
   LAY.H=H;LAY.ty=ty;phone.classList.toggle('real',mob);
-  phone.style.setProperty('--H',H+'px');phone.style.setProperty('--dy',(H-874+(46-gap))+'px');phone.style.setProperty('--bb',bb+'px');phone.style.setProperty('--ty',ty+'px');
+  phone.style.setProperty('--H',H+'px');phone.style.setProperty('--dy',(visH-874+(46-gap))+'px');phone.style.setProperty('--bb',bb+'px');phone.style.setProperty('--ty',ty+'px');
   phone.style.transform=`scale(${scale})`;$('#stage').style.width=402*scale+'px';$('#stage').style.height=H*scale+'px';
   const g=$('#gl');g.style.width=402*scale+'px';g.style.height=H*scale+'px';g.style.transform=`scale(${1/scale})`;
   if(glmap){glmap.resize();drawPins();if(mode==='place'){showZone(true);updateZone()}}}
