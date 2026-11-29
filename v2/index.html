@@ -75,6 +75,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 /* overlay ui (from Figma) */
 .ui{transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
 .hideui .fadeable{opacity:0;pointer-events:none}.hideui #tab{transform:translateY(130px)}
+#locate{transition:top .35s cubic-bezier(.2,.8,.2,1),opacity .25s}.hideui #locate{top:calc(770px + var(--dy))!important}
 .round{border-radius:50%;box-shadow:0 3px 12px rgba(60,40,20,.16);overflow:hidden}
 #status{position:absolute;left:0;top:0;mix-blend-mode:multiply;pointer-events:none}
 #search{left:76px;top:calc(62px + var(--ty));border-radius:24px;box-shadow:0 3px 12px rgba(60,40,20,.16);overflow:hidden}
@@ -99,8 +100,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 #float.fly{transform:translate(0,165px) scale(.12);opacity:0}
 #float .chip{position:absolute;left:16px;top:12px;border-radius:14px;box-shadow:0 3px 12px rgba(60,40,20,.14);overflow:hidden}
 #float .fx{position:absolute;left:356px;top:11px}
-#float .cards{position:absolute;left:16px;top:48px;width:386px;height:180px;display:flex;gap:12px}
-#float .cards .pc{flex:none;width:300px;height:168px}#float .cards .c2{width:74px}#float .c2 .tt,#float .c2 .ts{white-space:nowrap}
+#float .cards{position:absolute;left:0;top:48px;width:402px;height:180px;display:flex;gap:12px;padding:0 16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0 16px;touch-action:pan-x;scrollbar-width:none;-webkit-overflow-scrolling:touch}#float .cards::-webkit-scrollbar{display:none}
+#float .cards .sp{flex:none;width:4px}
+.d3.fd{position:absolute;left:0;right:0;top:226px;display:flex;gap:5px;justify-content:center}.d3.fd i{width:6px;height:6px;border-radius:3px;background:rgba(90,70,50,.25);transition:width .25s}.d3.fd i.on{width:18px;background:var(--g)}
+#float .cards .pc{flex:none;width:300px;height:168px}
 #float .c2{border-radius:22px 0 0 22px!important}
 #float .dots{position:absolute;left:176px;top:224px;mix-blend-mode:multiply}
 #scrim{position:absolute;inset:0;background:rgba(40,28,16,.2);opacity:0;pointer-events:none;transition:opacity .3s}
@@ -296,7 +299,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
 
 /* 手機／加入主畫面：滿版、不捲動、不回彈 */
-@media(max-width:860px){html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#f6efe3}.wrap{min-height:100%;height:100%}}
+@media(max-width:860px){html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#f6efe3}}
+@media(max-width:500px){.wrap{position:fixed;inset:0;display:block;min-height:0;padding:0}.stage{position:absolute;left:0;top:0}}
 .phone.real #status,.phone.real .home-ind{display:none}
 #sa{position:fixed;left:0;top:0;width:0;height:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none}
 </style>
@@ -333,8 +337,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
       <div id="float" class="ui fadeable">
         <img class="chip" src="chip.png" width="121" height="27" alt="">
         <img class="fx round tap" id="fx" src="fx.png" width="30" height="30" alt="">
-        <div class="cards"><div class="pc tap" id="card1"></div><div class="pc alt c2"></div></div>
-        <img class="dots" src="dots.png" width="50" height="10" alt="">
+        <div class="cards" id="fCards"><div class="pc tap" id="card1"></div><div class="pc alt tap" id="card2"></div><div class="pc alt2 tap" id="card3"></div><i class="sp"></i></div>
+        <div class="d3 fd" id="fDots"><i class="on"></i><i></i><i></i></div>
       </div>
       <div id="tab" class="abs ui"><img src="tabbar.png" width="362" height="69" alt="">
         <span class="hit" style="left:0" data-t="Home"></span><span class="hit" style="left:72px" data-t="Brews"></span><span class="hit" style="left:145px" data-t="Explore"></span><span class="hit" style="left:218px" data-t="Device"></span><span class="hit" style="left:290px" data-t="Profile"></span>
@@ -527,7 +531,13 @@ $('#evBooths').addEventListener('click',e=>{const t=e.target.closest('.st');t&&o
 $('#evCafes').addEventListener('click',e=>{const t=e.target.closest('.st');t&&onStamp(t.dataset.n)});
 const pcHTML=(tag,tt,ts,cup)=>`<div class="art">${CUPS[cup]}</div><span class="tag">${tag}</span><div class="tt">${tt}</div><div class="ts">${ts}</div>`;
 $('#card1').innerHTML=pcHTML("EDITOR'S PICKS",'Taipei coffee crawl','Picked by the Acaia team','latte');
-$('#float .c2').innerHTML=pcHTML('SEASONAL','Winter warmers','Spiced lattes','togo');
+$('#card2').innerHTML=pcHTML('SEASONAL','Winter warmers','Spiced lattes around Taipei','togo');
+$('#card3').innerHTML=pcHTML('WOC TAIPEI','Expo booth guide','Hall 1 · 3 booths','espresso');
+$('#card2').addEventListener('click',e=>{e.stopPropagation();toast('Winter warmers: coming soon')});
+$('#card3').addEventListener('click',e=>{e.stopPropagation();openSheet('#sEvent')});
+function syncDots(row,dots){const i=Math.round(row.scrollLeft/312);dots.querySelectorAll('i').forEach((d,k)=>d.classList.toggle('on',k===i))}
+$('#fCards').addEventListener('scroll',()=>syncDots($('#fCards'),$('#fDots')),{passive:true});
+$('#sPicks .pkrow').addEventListener('scroll',()=>syncDots($('#sPicks .pkrow'),$('#sPicks .d3')),{passive:true});
 $('#pCard').innerHTML=pcHTML("EDITOR'S PICKS",'Taipei coffee crawl','6 classics + your test spot','latte');
 $('#sPicks .alt').innerHTML=pcHTML('SEASONAL','Winter warmers','Spiced lattes around Taipei','togo');
 $('#sPicks .alt2').innerHTML=pcHTML('WOC TAIPEI','Expo booth guide','Hall 1 · 3 booths','espresso');
@@ -741,7 +751,11 @@ function reset(){stopJar();PINS.forEach((p,i)=>{for(const k in p)delete p[k];Obj
 $('#reset').addEventListener('click',reset);
 function fit(){const mob=innerWidth<=500,small=innerWidth<=860;let H=874,ty=0;
   let bb=34;
-  if(mob){scale=innerWidth/402;H=Math.round(innerHeight/scale);const cs=getComputedStyle($('#sa')),st=parseFloat(cs.paddingTop)||0,sb=parseFloat(cs.paddingBottom)||0;
+  if(mob){const wr=document.querySelector('.wrap'),W=wr.clientWidth||innerWidth,Hp=wr.clientHeight||innerHeight;scale=W/402;H=Math.floor(Hp/scale);
+    const cs=getComputedStyle($('#sa'));let st=parseFloat(cs.paddingTop)||0,sb=parseFloat(cs.paddingBottom)||0;
+    /* home-screen app: iOS sometimes reports 0 right after launch → use the usual iPhone values */
+    const app=navigator.standalone||matchMedia('(display-mode: standalone)').matches,notch=screen.height>=812;
+    if(app&&!st)st=notch?54:20;if(app&&!sb&&notch)sb=34;
     ty=(st>0?st/scale:10)-54;bb=sb>0?sb/scale:0}
   else{const vh=innerHeight-(small?0:48),vw=innerWidth-(small?0:48);scale=Math.min(small?9:1,vh/874,vw/402)}
   LAY.H=H;LAY.ty=ty;phone.classList.toggle('real',mob);
@@ -749,7 +763,9 @@ function fit(){const mob=innerWidth<=500,small=innerWidth<=860;let H=874,ty=0;
   phone.style.transform=`scale(${scale})`;$('#stage').style.width=402*scale+'px';$('#stage').style.height=H*scale+'px';
   const g=$('#gl');g.style.width=402*scale+'px';g.style.height=H*scale+'px';g.style.transform=`scale(${1/scale})`;
   if(glmap){glmap.resize();drawPins();if(mode==='place'){showZone(true);updateZone()}}}
-initMap();addEventListener('resize',fit);fit();reset();
+initMap();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));addEventListener('pageshow',fit);
+if(window.visualViewport)visualViewport.addEventListener('resize',fit);
+fit();reset();setTimeout(fit,300);setTimeout(fit,1200);
 }
 </script>
 </body>
