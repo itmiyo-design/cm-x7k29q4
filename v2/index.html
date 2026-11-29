@@ -301,10 +301,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
 
 /* 手機／加入主畫面：滿版、不捲動、不回彈 */
-@media(max-width:860px){html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#f6efe3}}
+@media(max-width:860px){html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#f3eadb}}
 @media(max-width:500px){.wrap{position:fixed;inset:0;display:block;min-height:0;padding:0}.stage{position:absolute;left:0;top:0}}
 .phone.real #status,.phone.real .home-ind{display:none}
-#topfade{position:absolute;left:0;right:0;top:0;height:calc(var(--st,0px) * 1.6);background:linear-gradient(rgba(35,28,20,.42),rgba(35,28,20,.18) 55%,transparent);pointer-events:none;display:none}.phone.real #topfade{display:block}
 #sa{position:fixed;left:0;top:0;width:0;height:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none}
 </style>
 </head>
@@ -331,7 +330,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
         <div id="pins" hidden></div>
       </div>
       <a id="attr" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap · OpenFreeMap</a>
-      <div id="topfade"></div>
       <img id="status" src="status.png" width="402" height="54" alt="">
       <div id="avatar" class="abs ui tap"><img class="c round" src="avatar.png" width="52" height="52" alt=""><img class="l" src="lv.png" width="35" height="18" alt=""><span class="n">+1</span></div>
       <img id="search" class="abs tap" src="search.png" width="310" height="48" alt="">
@@ -755,15 +753,21 @@ document.querySelectorAll('#tab .hit').forEach(h=>h.addEventListener('click',()=
 function reset(){stopJar();PINS.forEach((p,i)=>{for(const k in p)delete p[k];Object.assign(p,INIT[i])});T=PINS.find(p=>p.target);floatOpen=true;closeSheets();closeCam();document.querySelectorAll('.full').forEach(f=>f.classList.remove('on'));$('#avatar .n').style.display='none';
   simulated=false;ME=(gps&&!gps.far)?gps.ll:START.slice();glmap&&glmap.jumpTo({center:CENTER,zoom:Z()});phone.classList.remove('hideui');drawPins();layoutFloat()}
 $('#reset').addEventListener('click',reset);
-function fit(){const mob=innerWidth<=500,small=innerWidth<=860;let H=874,ty=0;
-  let bb=34;
-  if(mob){const wr=document.querySelector('.wrap'),W=wr.clientWidth||innerWidth,Hp=wr.clientHeight||innerHeight;scale=W/402;H=Math.floor(Hp/scale);
+function fit(){const mob=innerWidth<=500,small=innerWidth<=860;let H=874,ty=0,bb=34,gap=46;
+  if(mob){const wr=document.querySelector('.wrap');wr.style.height='';wr.style.bottom='';
+    const app=navigator.standalone||matchMedia('(display-mode: standalone)').matches,portrait=innerHeight>=innerWidth;
+    let W=wr.clientWidth||innerWidth,Hp=wr.clientHeight||innerHeight;
+    /* home-screen app with a see-through status bar: iOS reports a viewport that is short by the
+       status bar while the page starts at the very top → use the full screen height */
+    if(app&&portrait&&screen.height>Hp){Hp=screen.height;wr.style.bottom='auto';wr.style.height=Hp+'px'}
+    scale=W/402;H=Math.floor(Hp/scale);
     const cs=getComputedStyle($('#sa'));let st=parseFloat(cs.paddingTop)||0,sb=parseFloat(cs.paddingBottom)||0;
-    /* the real status-bar / home-bar insets (re-measured shortly after launch) */
-    ty=(st>0?st/scale:10)-54;bb=sb>0?sb/scale:0;phone.style.setProperty('--st',(st/scale)+'px')}
+    ty=(st>0?st/scale:10)-54;
+    bb=sb>0?sb/scale:(app?34:0);
+    gap=app?34:(bb>0?bb:12)}   /* tab bar bottom edge: 34 pt above the screen bottom in the app */
   else{const vh=innerHeight-(small?0:48),vw=innerWidth-(small?0:48);scale=Math.min(small?9:1,vh/874,vw/402)}
   LAY.H=H;LAY.ty=ty;phone.classList.toggle('real',mob);
-  phone.style.setProperty('--H',H+'px');phone.style.setProperty('--dy',(H-874+(46-(bb+12)))+'px');phone.style.setProperty('--bb',bb+'px');phone.style.setProperty('--ty',ty+'px');
+  phone.style.setProperty('--H',H+'px');phone.style.setProperty('--dy',(H-874+(46-gap))+'px');phone.style.setProperty('--bb',bb+'px');phone.style.setProperty('--ty',ty+'px');
   phone.style.transform=`scale(${scale})`;$('#stage').style.width=402*scale+'px';$('#stage').style.height=H*scale+'px';
   const g=$('#gl');g.style.width=402*scale+'px';g.style.height=H*scale+'px';g.style.transform=`scale(${1/scale})`;
   if(glmap){glmap.resize();drawPins();if(mode==='place'){showZone(true);updateZone()}}}
