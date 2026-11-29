@@ -748,7 +748,9 @@ $('#locate').addEventListener('click',()=>{
   if(gpsWatch===null&&navigator.geolocation){startGPS(false);if(!gps)return}
   if(gps&&!gps.far){simulated=false;ME=gps.ll;meMk&&meMk.setLngLat(ME)}else if(gps&&gps.far)toast(`You're ${fmt(dist(gps.ll,CENTER))} from Jingmei · showing the demo spot`);
   glmap&&glmap.easeTo({center:ME,zoom:Z(),duration:600})});
-$('#search').addEventListener('click',()=>toast('Search: coming soon'));
+$('#search').addEventListener('click',()=>{/* temporary diagnostic: what iOS reports for the screen edges */
+  const cs=getComputedStyle($('#sa')),app=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+  toast(`top ${parseFloat(cs.paddingTop)||0} · bottom ${parseFloat(cs.paddingBottom)||0} · ${innerWidth}×${innerHeight} · ${app?'app':'browser'}`,true)});
 document.querySelectorAll('#tab .hit').forEach(h=>h.addEventListener('click',()=>{if(h.dataset.t!=='Explore')toast('Only the Explore tab is in this prototype')}));
 function reset(){stopJar();PINS.forEach((p,i)=>{for(const k in p)delete p[k];Object.assign(p,INIT[i])});T=PINS.find(p=>p.target);floatOpen=true;closeSheets();closeCam();document.querySelectorAll('.full').forEach(f=>f.classList.remove('on'));$('#avatar .n').style.display='none';
   simulated=false;ME=(gps&&!gps.far)?gps.ll:START.slice();glmap&&glmap.jumpTo({center:CENTER,zoom:Z()});phone.classList.remove('hideui');drawPins();layoutFloat()}
