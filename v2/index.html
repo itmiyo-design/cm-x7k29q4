@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="咖啡地圖 v2">
 <meta name="theme-color" content="#f6efe3">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -76,6 +76,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 .ui{transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
 .hideui .fadeable{opacity:0;pointer-events:none}.hideui #tab{transform:translateY(130px)}
 #locate{transition:top .35s cubic-bezier(.2,.8,.2,1),opacity .25s}.hideui #locate{top:calc(770px + var(--dy))!important}
+#event,#picks{transition:top .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.hideui #event,.hideui #picks{display:block!important}.hideui #event{top:calc(678px + var(--dy))!important}.hideui #picks{top:calc(764px + var(--dy))!important}
 .round{border-radius:50%;box-shadow:0 3px 12px rgba(60,40,20,.16);overflow:hidden}
 #status{position:absolute;left:0;top:0;mix-blend-mode:multiply;pointer-events:none}
 #search{left:76px;top:calc(62px + var(--ty));border-radius:24px;box-shadow:0 3px 12px rgba(60,40,20,.16);overflow:hidden}
@@ -302,6 +304,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 @media(max-width:860px){html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#f6efe3}}
 @media(max-width:500px){.wrap{position:fixed;inset:0;display:block;min-height:0;padding:0}.stage{position:absolute;left:0;top:0}}
 .phone.real #status,.phone.real .home-ind{display:none}
+#topfade{position:absolute;left:0;right:0;top:0;height:calc(var(--st,0px) * 1.6);background:linear-gradient(rgba(35,28,20,.42),rgba(35,28,20,.18) 55%,transparent);pointer-events:none;display:none}.phone.real #topfade{display:block}
 #sa{position:fixed;left:0;top:0;width:0;height:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none}
 </style>
 </head>
@@ -328,6 +331,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
         <div id="pins" hidden></div>
       </div>
       <a id="attr" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap · OpenFreeMap</a>
+      <div id="topfade"></div>
       <img id="status" src="status.png" width="402" height="54" alt="">
       <div id="avatar" class="abs ui tap"><img class="c round" src="avatar.png" width="52" height="52" alt=""><img class="l" src="lv.png" width="35" height="18" alt=""><span class="n">+1</span></div>
       <img id="search" class="abs tap" src="search.png" width="310" height="48" alt="">
@@ -753,10 +757,8 @@ function fit(){const mob=innerWidth<=500,small=innerWidth<=860;let H=874,ty=0;
   let bb=34;
   if(mob){const wr=document.querySelector('.wrap'),W=wr.clientWidth||innerWidth,Hp=wr.clientHeight||innerHeight;scale=W/402;H=Math.floor(Hp/scale);
     const cs=getComputedStyle($('#sa'));let st=parseFloat(cs.paddingTop)||0,sb=parseFloat(cs.paddingBottom)||0;
-    /* home-screen app: iOS sometimes reports 0 right after launch → use the usual iPhone values */
-    const app=navigator.standalone||matchMedia('(display-mode: standalone)').matches,notch=screen.height>=812;
-    if(app&&!st)st=notch?54:20;if(app&&!sb&&notch)sb=34;
-    ty=(st>0?st/scale:10)-54;bb=sb>0?sb/scale:0}
+    /* the real status-bar / home-bar insets (re-measured shortly after launch) */
+    ty=(st>0?st/scale:10)-54;bb=sb>0?sb/scale:0;phone.style.setProperty('--st',(st/scale)+'px')}
   else{const vh=innerHeight-(small?0:48),vw=innerWidth-(small?0:48);scale=Math.min(small?9:1,vh/874,vw/402)}
   LAY.H=H;LAY.ty=ty;phone.classList.toggle('real',mob);
   phone.style.setProperty('--H',H+'px');phone.style.setProperty('--dy',(H-874+(46-(bb+12)))+'px');phone.style.setProperty('--bb',bb+'px');phone.style.setProperty('--ty',ty+'px');
