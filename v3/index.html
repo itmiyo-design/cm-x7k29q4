@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="咖啡地圖 v3">
+<meta name="theme-color" content="#f6efe3">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>咖啡地圖 Prototype v3</title>
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 開心、像在收集貼紙；工作原型，畫面本身就是重點
+   IDEA: 一本會越貼越滿的咖啡貼紙地圖
+   PICTURE: 402×874 的手機地圖，去過的店變成自己那杯咖啡的貼紙
+   COLOUR and TYPE: 暖米白地圖 #f6efe3、品牌綠 #3e7d66、強調色也改用品牌綠（2026-11 由暖橘改綠）；Roboto + Noto Sans TC
+   LAYOUT: 桌機左小抄右手機；窄螢幕只顯示手機 */
+:root{color-scheme:light dark;--bg:light-dark(#efe7da,#1c1a17);--ink:light-dark(#3a2f24,#efe7dc);--muted:light-dark(#7d6f60,#a99c8d);--g:#3e7d66;--acc:#3e7d66;--cream:#f7efe3;--brown:#5a4632}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.wrap{min-height:100vh;display:flex;gap:48px;align-items:center;justify-content:center;padding:24px}
+.notes{width:300px;flex:none}
+.notes h1{font-size:28px;line-height:1.15;margin:0 0 6px}
+.notes p{margin:0 0 16px;color:var(--muted)}
+.notes ol{padding-left:20px;margin:0 0 20px}.notes li{margin-bottom:8px}
+.notes button{font:inherit;font-weight:500;border:1px solid var(--g);color:var(--g);background:transparent;border-radius:22px;padding:10px 18px;min-height:44px;cursor:pointer}
+.notes small{display:block;margin-top:14px;color:var(--muted);font-size:13px}
+.stage{flex:none;position:relative}
+.phone{position:relative;width:402px;height:var(--H,874px);--H:874px;--dy:0px;--ty:0px;--bb:34px;--ob:0px;border-radius:52px;overflow:hidden;background:#f6efe3;box-shadow:0 0 0 10px #111,0 30px 60px rgba(0,0,0,.25);transform-origin:top left;user-select:none;-webkit-user-select:none;touch-action:none;font-family:Roboto,"Noto Sans TC",sans-serif}
+.phone img{display:block;-webkit-user-drag:none;pointer-events:none}.phone img.tap{pointer-events:auto}
+.abs{position:absolute}.tap{cursor:pointer}
+#map{position:absolute;left:0;top:0;width:402px;height:100%;overflow:hidden;background:#f3eadb}
+#map.drag{transition:none;cursor:grabbing}
+#map>img{position:absolute;left:0;top:0}
+.glow{position:absolute;width:190px;height:190px;border-radius:50%;background:radial-gradient(closest-side,rgba(62,125,102,.28),rgba(62,125,102,.1) 60%,transparent);pointer-events:none;transition:opacity .8s,transform .8s}
+.glow.new{opacity:0;transform:scale(.4)}
+/* stickers */
+.stk svg{display:block;width:100%;height:100%;filter:drop-shadow(1.6px 0 0 #fff) drop-shadow(-1.6px 0 0 #fff) drop-shadow(0 1.6px 0 #fff) drop-shadow(0 -1.6px 0 #fff) drop-shadow(1.2px 1.2px 0 #fff) drop-shadow(-1.2px -1.2px 0 #fff) drop-shadow(0 4px 5px rgba(60,40,20,.28))}
+.pin{position:absolute;cursor:pointer}
+.pin.cup{width:64px;height:64px}
+.pin.cup .stk{position:absolute;inset:0}
+.pin.cup .back{transform:rotate(14deg) translate(7px,-4px);opacity:.95}
+.pin .cnt{position:absolute;right:-6px;top:-4px;background:var(--acc);color:#fff;font:700 11px Roboto,sans-serif;padding:2px 6px;border-radius:9px;border:2px solid #fff}
+.pin.dotp{width:44px;height:52px}
+.pin.dotp .b{position:absolute;left:7px;top:4px;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(60,40,20,.2);display:grid;place-items:center}
+.pin.dotp .t{position:absolute;left:17px;top:27px;width:10px;height:10px;background:#fff;transform:rotate(45deg);box-shadow:2px 2px 3px rgba(60,40,20,.12)}
+.pin.dotp svg{width:16px;height:16px}
+.pin.pop{animation:slap .55s cubic-bezier(.2,1.7,.4,1)}
+@keyframes slap{0%{transform:scale(1.6) rotate(-12deg)}100%{transform:none}}
+/* booths */
+.booth{width:76px;height:108px}
+.booth .sh{position:absolute;border-radius:50%;background:rgba(60,40,20,.18);filter:blur(2px)}
+.booth .body{position:absolute;border-radius:14px;background:#fff;box-shadow:0 2px 8px rgba(60,40,20,.18)}
+.booth .tail{position:absolute;width:14px;height:14px;background:#fff;transform:rotate(45deg);box-shadow:2px 2px 3px rgba(60,40,20,.12)}
+.booth .ph{position:absolute;border-radius:10px;overflow:hidden}.booth .ph img{width:100%;height:100%;object-fit:cover}
+.booth.off .ph img{filter:grayscale(1) sepia(.2)}.booth.off{transform:scale(.9);transform-origin:50% 95%}
+.booth .fl{position:absolute;width:26px;height:29px;mix-blend-mode:multiply}
+#me{position:absolute;width:50px;height:50px;transition:left .9s ease,top .9s ease}
+#me::before{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(66,133,244,.2)}
+#me::after{content:"";position:absolute;left:15px;top:15px;width:20px;height:20px;border-radius:50%;background:#3478f6;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+#zone{position:absolute;width:168px;height:168px;border-radius:50%;background:rgba(62,125,102,.16);border:1.5px dashed rgba(62,125,102,.7);display:none}
+#zone.in{border:2.5px solid var(--g);background:rgba(62,125,102,.2)}
+#zone.in::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:12px solid rgba(62,125,102,.12);animation:breathe 1.8s ease-in-out infinite}
+@keyframes breathe{50%{inset:-20px;opacity:.5}}
+#zlabel{position:absolute;white-space:nowrap;transform:translateX(-50%);background:#fff;color:#2f3b36;font:500 12px Roboto,sans-serif;padding:3px 10px;border-radius:11px;box-shadow:0 2px 8px rgba(0,0,0,.14);display:none}
+#zlabel.in{background:var(--g);color:#fff}
+/* overlay ui (from Figma) */
+.ui{transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.hideui .fadeable{opacity:0;pointer-events:none}.hideui #tab{transform:translateY(130px)}
+#locate{transition:top .35s cubic-bezier(.2,.8,.2,1),opacity .25s}.hideui #locate{top:calc(770px + var(--dy))!important}
+#event,#picks{transition:top .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.hideui #event,.hideui #picks{display:block!important}.hideui #event{top:calc(678px + var(--dy))!important}.hideui #picks{top:calc(764px + var(--dy))!important}
+.round{border-radius:50%;box-shadow:0 3px 12px rgba(60,40,20,.16);overflow:hidden}
+#status{position:absolute;left:0;top:0;mix-blend-mode:multiply;pointer-events:none}
+#search{left:76px;top:calc(62px + var(--ty));border-radius:24px;box-shadow:0 3px 12px rgba(60,40,20,.16);overflow:hidden}
+#avatar{left:16px;top:calc(60px + var(--ty));width:52px;height:64px}
+#avatar .c{position:absolute;left:0;top:0;width:52px;height:52px}
+#avatar .l{position:absolute;left:9px;top:44px;border-radius:9px;overflow:hidden}
+#avatar .n{position:absolute;left:38px;top:-4px;background:#e5483f;color:#fff;font:700 10px Roboto,sans-serif;padding:1px 5px;border-radius:8px;border:2px solid #fff;display:none}
+#event{left:24px;top:calc(594px + var(--dy));width:60px;height:80px}
+#event .c{position:absolute;left:0;top:0}
+#event .lbl{position:absolute;left:26px;top:47px;transform:translateX(-50%);background:var(--g);color:#fff;font:700 10px/17px Roboto,sans-serif;padding:0 7px;border-radius:9px;white-space:nowrap;box-shadow:0 2px 6px rgba(30,60,50,.25)}
+#event .dot{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--acc);border:1.5px solid #fff;left:43px;top:2px}
+#picks{left:28px;top:calc(680px + var(--dy));width:54px;height:70px}
+#picks .c{position:absolute;left:0;top:0;border-radius:13px;box-shadow:0 3px 12px rgba(60,40,20,.16);overflow:hidden}
+#picks .l{position:absolute;left:4px;top:42px;border-radius:8px;overflow:hidden;box-shadow:0 3px 12px rgba(60,40,20,.16)}
+#picks.bounce{animation:bounce .5s cubic-bezier(.2,1.8,.4,1)}
+@keyframes bounce{40%{transform:scale(1.18)}}
+#locate{left:336px;top:calc(684px + var(--dy));width:48px;height:48px}
+#tab{left:20px;top:calc(759px + var(--dy));border-radius:35px;box-shadow:0 8px 30px rgba(60,40,20,.14);overflow:hidden}
+#tab .hit{position:absolute;top:0;width:72px;height:69px;cursor:pointer}
+.home-ind{position:absolute;left:129px;bottom:8px;width:144px;height:5px;border-radius:3px;background:#111;pointer-events:none;z-index:80}
+#float{position:absolute;left:0;top:calc(518px + var(--dy));width:402px;height:236px;transform-origin:55px 190px;transition:transform .35s cubic-bezier(.5,0,.2,1),opacity .35s}
+#float.fly{transform:translate(0,165px) scale(.12);opacity:0}
+#float .chip{position:absolute;left:16px;top:12px;border-radius:14px;box-shadow:0 3px 12px rgba(60,40,20,.14);overflow:hidden}
+#float .fx{position:absolute;left:356px;top:11px}
+#float .cards{position:absolute;left:0;top:48px;width:402px;height:180px;display:flex;gap:12px;padding:0 16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0 16px;touch-action:pan-x;scrollbar-width:none;-webkit-overflow-scrolling:touch}#float .cards::-webkit-scrollbar{display:none}
+#float .cards .sp{flex:none;width:4px}
+.d3.fd{position:absolute;left:0;right:0;top:226px;display:flex;gap:5px;justify-content:center}.d3.fd i{width:6px;height:6px;border-radius:3px;background:rgba(90,70,50,.25);transition:width .25s}.d3.fd i.on{width:18px;background:var(--g)}
+#float .cards .pc{flex:none;width:300px;height:168px}
+#float .c2{border-radius:22px 0 0 22px!important}
+#float .dots{position:absolute;left:176px;top:224px;mix-blend-mode:multiply}
+#scrim{position:absolute;inset:0;background:rgba(40,28,16,.2);opacity:0;pointer-events:none;transition:opacity .3s}
+#scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;bottom:0;border-bottom:var(--ob) solid #fff;width:402px;border-radius:24px 24px 0 0;overflow:hidden;box-shadow:0 -4px 20px rgba(60,40,20,.14);transform:translateY(110%);transition:transform .38s cubic-bezier(.2,.8,.2,1);background:#fff}
+.sheet.on{transform:none}.hot{position:absolute;cursor:pointer}
+.full{position:absolute;inset:0;transform:translateX(100%);transition:transform .38s cubic-bezier(.2,.8,.2,1);z-index:30}
+.full.on{transform:none}
+#detail{background:#fff;overflow-y:auto;touch-action:pan-y}
+/* Taipei event + picks (live HTML) */
+.grab.c{position:absolute;left:183px;top:10px;width:36px;height:5px;border-radius:3px;background:#dedede}
+.sheet .x{position:absolute;right:14px;top:18px;width:44px;height:44px;border:0;background:none;font:300 30px/1 Roboto,sans-serif;color:#2f3b36;cursor:pointer}
+.sheet h3{margin:0;padding:30px 20px 0;font:700 24px Roboto,sans-serif;color:#2f3b36}
+.sheet .sub{margin:2px 20px 0;font:13px Roboto,sans-serif;color:#8d8d8d}
+.ev{padding-bottom:calc(var(--bb) + 6px)}
+.ev .prog{display:flex;align-items:center;gap:14px;margin:16px 20px 0;padding:14px;border-radius:20px;background:#eef5f1}
+.ev .prog svg{width:64px;height:64px;flex:none}.ev .pt{flex:1}
+.ev .pt b{display:block;font:700 17px Roboto,sans-serif;color:#2f3b36}.ev .pt span{font:14px/1.3 Roboto,sans-serif;color:#7d8a84}
+.ev .rw{flex:none;width:62px;height:56px;border:1.5px dashed #9cbcae;border-radius:14px;display:grid;place-items:center;font:500 12px Roboto,sans-serif;color:var(--g)}
+.ev .sec{display:flex;justify-content:space-between;align-items:baseline;margin:16px 20px 8px}
+.ev .sec b{font:700 17px Roboto,sans-serif;color:#2f3b36}.ev .sec span{font:700 14px Roboto,sans-serif;color:var(--g)}
+.ev .row{display:flex;gap:10px;padding:0 20px}
+.st{width:64px;text-align:center;cursor:pointer}
+.st .av{position:relative;width:54px;height:54px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font:700 16px Roboto,sans-serif;color:#9a9a9a;background:#ececec;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.st .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;filter:grayscale(1);opacity:.8}
+.st.got .av{background:var(--g);color:#fff}.st.got .av img{filter:none;opacity:1}
+.st.got .av::after{content:"✓";position:absolute;right:-4px;top:-4px;width:18px;height:18px;border-radius:50%;background:var(--g);border:2px solid #fff;color:#fff;font:700 10px/18px Roboto,sans-serif}
+.st small{display:block;margin-top:4px;font:11px/1.2 Roboto,sans-serif;color:#6b6b6b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sheet .cta,#detail .cta{display:block;margin:18px 20px 0;width:362px;height:48px;border:0;border-radius:24px;background:var(--g);color:#fff;font:500 16px Roboto,sans-serif;cursor:pointer}
+.pk{padding-bottom:calc(var(--bb) + 4px)}
+.pkrow{display:flex;gap:12px;margin-top:16px;padding:0 20px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;touch-action:pan-x;scrollbar-width:none}.pkrow::-webkit-scrollbar{display:none}
+.pk .d3{display:flex;gap:5px;justify-content:center;margin-top:10px}.pk .d3 i{width:6px;height:6px;border-radius:3px;background:#d3d3d3}.pk .d3 i.on{width:18px;background:var(--g)}
+/* collection cards (green, illustrated) */
+.pc{position:relative;overflow:hidden;border-radius:22px;color:#fff;background:linear-gradient(150deg,#4f9077,#2f5d4d);box-shadow:0 6px 18px rgba(30,60,50,.22);scroll-snap-align:start;cursor:pointer}
+.pc.alt{background:linear-gradient(150deg,#7fa595,#46695c)}.pc.alt2{background:linear-gradient(150deg,#9db9ad,#5d8174)}
+.pc::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.12) 1.4px,transparent 1.8px) 0 0/16px 16px}
+.pc .art{position:absolute;right:-18px;top:14px;width:150px;height:150px;opacity:.95;transform:rotate(-10deg)}.pc .art svg{width:100%;height:100%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25))}
+.pc .tag{position:absolute;left:16px;top:14px;background:#fff;color:#2f3b36;font:700 10px Roboto,sans-serif;letter-spacing:.3px;padding:4px 9px;border-radius:11px}
+.pc .tt{position:absolute;left:18px;right:16px;bottom:34px;font:700 21px/1.15 Roboto,sans-serif;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.pc .ts{position:absolute;left:18px;bottom:14px;font:13px Roboto,sans-serif;opacity:.9}
+.pc.big{flex:none;width:300px;height:360px}.pc.big .art{right:-10px;top:70px;width:230px;height:230px}.pc.big .tt{font-size:26px;bottom:40px}
+/* picks detail */
+#detail .hero{position:relative;height:calc(250px + var(--ty) + 54px);background:linear-gradient(150deg,#4f9077,#2f5d4d);color:#fff;overflow:hidden}
+#detail .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.12) 1.4px,transparent 1.8px) 0 0/16px 16px}
+#detail .bk{position:absolute;left:16px;top:calc(62px + var(--ty));width:40px;height:40px;border-radius:50%;background:#fff;border:0;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer}
+#detail .pill{position:absolute;left:20px;bottom:110px;background:#fff;color:#2f3b36;font:700 11px Roboto,sans-serif;padding:4px 10px;border-radius:11px}
+#detail h2{position:absolute;left:20px;bottom:60px;margin:0;font:700 28px Roboto,sans-serif}
+#detail .hero p{position:absolute;left:20px;right:20px;bottom:12px;margin:0;font:14px/1.35 Roboto,sans-serif;opacity:.92}
+#dList{padding:6px 0 0}
+.pi{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid #eee;cursor:pointer}
+.pi .no{width:16px;font:700 18px Roboto,sans-serif;color:var(--g)}
+.pi .th{flex:none;width:72px;height:72px;border-radius:16px;background:var(--cream);display:grid;place-items:center;overflow:hidden;filter:grayscale(1);opacity:.75}
+.pi .th svg{width:52px;height:52px}.pi .th img{width:100%;height:100%;object-fit:cover}
+.pi.got .th{filter:none;opacity:1}
+.pi .tx{flex:1;min-width:0}.pi b{display:block;font:500 17px Roboto,sans-serif;color:#2f3b36}
+.pi .ds{display:block;font:14px/1.3 Roboto,sans-serif;color:#8d8d8d}
+.pi .mt{display:block;margin-top:3px;font:13px Roboto,sans-serif;color:#9a9a9a}.pi.got .mt{color:var(--g);font-weight:500}
+#detail .cta{position:sticky;bottom:calc(var(--ob) + var(--bb) + 4px);margin:20px auto calc(var(--bb) + 16px);width:200px;box-shadow:0 6px 16px rgba(30,60,50,.3)}
+#demo{position:absolute;right:14px;top:calc(626px + var(--dy));z-index:21;display:none;font:500 13px "Noto Sans TC",Roboto,sans-serif;color:var(--g);background:#fff;border:1.5px dashed var(--g);border-radius:18px;padding:7px 12px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+/* landmark pin */
+.pin.lm{left:0;top:0;width:60px;height:78px}
+.lm .sh{position:absolute;left:20px;top:70px;width:20px;height:7px;border-radius:50%;background:rgba(0,0,0,.2);filter:blur(2px)}
+.lm .tl{position:absolute;left:23px;top:51px;width:14px;height:14px;border-radius:2px;background:var(--g);transform:rotate(45deg)}
+.lm .rg{position:absolute;left:2px;top:2px;width:56px;height:56px;border-radius:50%;background:#fff;border:3px solid var(--g);padding:2px;box-shadow:0 3px 10px rgba(30,60,50,.28)}
+.lm .rg img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;filter:grayscale(1) contrast(.9);opacity:.85;transition:filter .5s,opacity .5s}
+.lm.lit .rg img{filter:none;opacity:1}
+.lm .ck{position:absolute;right:-3px;top:-3px;width:20px;height:20px;border-radius:50%;background:var(--g);border:2px solid #fff;color:#fff;font:700 11px/16px Roboto,sans-serif;text-align:center}
+/* v3 postcard landmark: a small postcard standing on the map (未收集＝線稿／已收集＝彩色＋郵票＋郵戳) */
+.pin.pcm{left:0;top:0;width:64px;height:62px}
+.pcm .sh{position:absolute;left:19px;top:52px;width:26px;height:8px;border-radius:50%;background:rgba(40,30,20,.22);filter:blur(2px)}
+.pcm .tl{position:absolute;left:22px;bottom:-5px;width:10px;height:10px;background:#fff;transform:rotate(45deg);box-shadow:2px 2px 3px rgba(60,40,20,.15)}
+.pcm .card{position:absolute;left:5px;top:6px;width:54px;height:40px;padding:3px;background:#fff;border-radius:3px;box-shadow:0 2px 6px rgba(60,40,20,.22);transform:rotate(var(--r)) scale(.92);transform-origin:50% 100%;transition:transform .4s cubic-bezier(.2,1.6,.4,1),box-shadow .4s}
+.pcm .ph{position:relative;width:100%;height:100%;overflow:hidden;border-radius:1.5px;background:#fbf7f0;isolation:isolate}
+/* pencil sketch = grey photo + its blurred negative in colour-dodge (the same trick as a "sketch" photo filter) */
+.pcm .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15);transition:filter .6s,opacity .6s}
+.pcm .ph img.sk{filter:grayscale(1) invert(1) blur(1.1px);mix-blend-mode:color-dodge}
+.pcm .ph::after{content:"";position:absolute;inset:0;background:rgba(247,239,227,.35);mix-blend-mode:multiply}
+.pcm .stp{position:absolute;right:5px;top:5px;width:10px;height:12px;border:1.2px dashed rgba(70,58,44,.6);border-radius:1px;background:rgba(255,255,255,.55)}
+.pcm .pm{display:none}
+.pcm.got .card{transform:rotate(var(--r)) translateY(-3px);box-shadow:0 6px 12px rgba(60,40,20,.3)}
+.pcm.got .ph img{filter:none}.pcm.got .ph img.sk{opacity:0}.pcm.got .ph::after{display:none}
+.pcm.got .stp{border:1.5px dotted #fff;background:var(--g);box-shadow:0 0 0 .5px rgba(0,0,0,.15)}
+.pcm.got .pm{display:block;position:absolute;right:9px;top:4px;width:20px;height:20px;color:#26332e;opacity:.8}
+.pcm.got .sh{width:30px;left:17px;opacity:.8}
+/* v3: the map postcard you're standing at bobs, its shadow breathes */
+.pcm.near .card{animation:mbob 1.4s ease-in-out infinite}
+.pcm.near .sh{animation:shb 1.4s ease-in-out infinite}
+@keyframes mbob{50%{transform:rotate(var(--r)) scale(1) translateY(-7px)}}
+@keyframes shb{50%{transform:scale(.7);opacity:.55}}
+/* real map */
+#gl{position:absolute;left:0;top:0;width:402px;height:874px;transform-origin:0 0}
+.mk{cursor:pointer}.mki{position:absolute;left:0;top:0;transform-origin:0 0}
+.mk.zl{background:#fff;color:#2f3b36;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.14);pointer-events:none;cursor:default}
+.mk.zl.in{background:var(--g);color:#fff}
+#attr{position:absolute;left:14px;top:calc(130px + var(--ty));z-index:2;font:9px Roboto,sans-serif;color:rgba(90,70,50,.55);text-decoration:none;pointer-events:auto}
+/* check-in card (live text instead of a Figma picture) */
+/* v3 place sheet: the store's postcard sticks out of the top, info + one action below */
+#sPlace{height:calc(244px + var(--bb) + var(--ob));overflow:visible}
+#sPlace .grab{position:absolute;left:183px;top:10px;width:36px;height:5px;border-radius:3px;background:#dedede}
+#ppv{position:absolute;left:20px;top:-48px;width:172px;height:116px;padding:5px;background:#fff;border-radius:4px;box-shadow:0 10px 24px rgba(60,40,20,.25);transform:rotate(-3deg);cursor:pointer}
+#ppv .ph{position:relative;width:100%;height:100%;overflow:hidden;border-radius:2px;background:#fbf7f0;isolation:isolate}
+#ppv .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15);transition:filter .6s}
+#ppv .ph img.sk{filter:grayscale(1) invert(1) blur(1.3px);mix-blend-mode:color-dodge;transition:opacity .6s}
+#ppv .ph::after{content:"";position:absolute;inset:0;background:rgba(247,239,227,.45);mix-blend-mode:multiply;transition:opacity .6s}
+#ppv .stp{position:absolute;right:12px;top:12px;width:22px;height:26px;border:1.5px dashed rgba(70,58,44,.6);border-radius:2px;background:rgba(255,255,255,.6)}
+#ppv .pm{display:none}
+#ppv .lk{position:absolute;left:12px;bottom:11px;font:700 10px/18px Roboto,sans-serif;letter-spacing:.6px;color:#6e5d4a;background:rgba(255,255,255,.85);padding:0 7px;border-radius:9px}
+#ppv.got .ph img{filter:none}#ppv.got .ph img.sk,#ppv.got .ph::after{opacity:0}
+#ppv.got .stp{border:2px dotted #fff;background:var(--g)}
+#ppv.got .pm{display:block;position:absolute;right:24px;top:6px;width:40px;height:40px;color:#26332e;opacity:.8}
+#ppv.got .lk{background:rgba(255,255,255,.92);color:var(--g)}
+#sPlace.in #ppv{animation:bob 1.6s ease-in-out infinite}
+#sPlace.in #ppv .ph::after{opacity:.3}
+@keyframes bob{50%{transform:rotate(-3deg) translateY(-6px);box-shadow:0 16px 28px rgba(60,40,20,.22)}}
+#sPlace .pst{position:absolute;left:208px;right:16px;top:22px}
+#plChip{display:inline-block;font:700 10px/22px Roboto,sans-serif;letter-spacing:.6px;padding:0 9px;border-radius:11px;background:#efefef;color:#8d8d8d;white-space:nowrap}
+#sPlace.in #plChip{background:#e3f0ea;color:var(--g)}#sPlace.got #plChip{background:var(--g);color:#fff}
+#plNo{display:block;margin-top:7px;font:500 13px Roboto,sans-serif;color:#9a9a9a}
+#plName{position:absolute;left:20px;right:16px;top:88px;font:700 21px Roboto,sans-serif;color:#2f3b36;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#plArea{position:absolute;left:20px;right:16px;top:118px;font:14px Roboto,sans-serif;color:#8d8d8d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#plSub{position:absolute;left:20px;right:16px;top:142px;display:flex;align-items:center;gap:6px;font:500 14px Roboto,sans-serif;color:#6b6b6b;white-space:nowrap}
+#plSub svg{flex:none;width:16px;height:16px}
+#sPlace.in #plSub,#sPlace.got #plSub{color:var(--g)}
+#ckBtn{position:absolute;left:20px;top:180px;width:362px;height:48px;border:0;border-radius:24px;background:#ececec;color:#a3a3a3;font:500 16px Roboto,sans-serif;cursor:pointer;transition:background .3s,color .3s}
+#sPlace.in #ckBtn{background:var(--g);color:#fff}
+#sPlace.got #ckBtn{background:#fff;color:var(--g);box-shadow:inset 0 0 0 1.5px var(--g)}
+#demo{top:auto!important;bottom:calc(244px + var(--bb) + var(--ob) + 12px)}
+/* camera → AI cutout */
+#cam{position:absolute;inset:0;z-index:40;background:#111;display:none;color:#fff;font-family:"Noto Sans TC",Roboto,sans-serif}
+#cam.on{display:block}
+#cam .scene{position:absolute;left:0;top:0;width:402px;height:calc(var(--H) - 174px - var(--ob));background:radial-gradient(120% 70% at 50% 30%,#d9b994,#9c7550 55%,#5b4029);transition:opacity .5s,background .5s}
+#cam .scene::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 50% at 50% 55%,transparent,rgba(0,0,0,.45))}
+#cam.cut .scene{background:var(--cream)}
+#cam.cut .scene::after{background:radial-gradient(circle,rgba(90,70,50,.12) 1.2px,transparent 1.5px) 0 0/18px 18px}
+#cam .hint{position:absolute;left:0;right:0;top:calc(70px + var(--ty));text-align:center;font-size:17px;font-weight:500;transition:color .4s;z-index:2}
+#cam.cut .hint{color:var(--brown)}
+#cam .frame{position:absolute;left:61px;top:calc(180px + var(--ty));width:280px;height:340px;z-index:2;transition:opacity .3s}
+#cam .frame i{position:absolute;width:28px;height:28px;border:3px solid rgba(255,255,255,.9)}
+#cam .frame i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-radius:10px 0 0 0}
+#cam .frame i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-radius:0 10px 0 0}
+#cam .frame i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 10px}
+#cam .frame i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 10px 0}
+#cam.cut .frame,#cam.scan .frame{opacity:0}
+#bigcup{position:absolute;left:111px;top:calc(220px + var(--ty));width:180px;height:220px;z-index:3;transition:transform .55s cubic-bezier(.2,1.6,.4,1)}
+#bigcup svg{width:100%;height:100%;filter:drop-shadow(0 18px 14px rgba(0,0,0,.35))}
+#cam.cut #bigcup{transform:rotate(-7deg) scale(1.05)}
+#cam.cut #bigcup svg{filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(2px 2px 0 #fff) drop-shadow(-2px -2px 0 #fff) drop-shadow(0 10px 12px rgba(60,40,20,.3))}
+#scanline{position:absolute;left:90px;width:222px;height:60px;top:calc(200px + var(--ty));z-index:4;opacity:0;background:linear-gradient(180deg,transparent,rgba(150,220,190,.5),transparent);border-bottom:2px solid #bfe5d4}
+#cam.scan #scanline{opacity:1;animation:scan 1.1s ease-in-out infinite alternate}
+@keyframes scan{from{top:calc(190px + var(--ty))}to{top:calc(420px + var(--ty))}}
+/* real camera + AI cutout */
+#camv,#snap{position:absolute;left:0;top:0;width:402px;height:calc(var(--H) - 174px - var(--ob));object-fit:cover;z-index:1;display:none;background:#111}
+#cam.live #camv{display:block}#cam.still #snap{display:block}
+#cam.cut #camv,#cam.cut #snap{display:none}
+#cam.live .scene::after,#cam.still .scene::after{display:none}
+#cam .hint{text-shadow:0 1px 6px rgba(0,0,0,.45)}#cam.cut .hint{text-shadow:none}
+#liveTag{position:absolute;left:50%;top:calc(104px + var(--ty));transform:translateX(-50%);z-index:2;background:rgba(0,0,0,.38);color:#fff;font:500 13px Roboto,sans-serif;padding:5px 12px;border-radius:14px;white-space:nowrap;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#cam.cut #liveTag{display:none}
+#bigcup.photo{left:61px;top:calc(150px + var(--ty));width:280px;height:360px}
+#bigcup img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 16px 14px rgba(60,40,20,.32));-webkit-box-reflect:below -4px linear-gradient(transparent 72%,rgba(255,255,255,.3))}
+#stamp{position:absolute;left:236px;top:calc(118px + var(--ty));width:132px;height:132px;z-index:5;color:#2f6b55;opacity:0;pointer-events:none;mix-blend-mode:multiply}
+#cam.cut #stamp{animation:stampIn .5s cubic-bezier(.2,1.6,.4,1) .45s forwards}
+@keyframes stampIn{0%{opacity:0;transform:scale(1.8) rotate(4deg)}100%{opacity:.88;transform:scale(1) rotate(-12deg)}}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9}
+#flash.go{animation:flash .35s ease-out}
+@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+#cam .bar{position:absolute;left:0;right:0;bottom:0;height:calc(174px + var(--ob));background:#111;transition:background .4s}
+#cam.cut .bar{background:var(--cream)}
+#shutter{position:absolute;left:165px;top:calc(735px + var(--dy));width:72px;height:72px;border-radius:50%;border:4px solid #fff;background:transparent;cursor:pointer;padding:0}
+#shutter::after{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff}
+#skip{position:absolute;left:24px;top:calc(756px + var(--dy));background:none;border:0;color:#ddd;font:15px "Noto Sans TC",sans-serif;cursor:pointer;min-height:44px}
+#paste{position:absolute;left:40px;right:40px;top:calc(742px + var(--dy));min-height:52px;border:0;border-radius:26px;background:var(--acc);color:#fff;font:700 17px "Noto Sans TC",Roboto,sans-serif;cursor:pointer;box-shadow:0 6px 16px rgba(62,125,102,.35);display:none}
+#cam.cut #paste{display:block}#cam.cut #shutter,#cam.cut #skip,#cam.scan #shutter,#cam.scan #skip{display:none}
+#camx{position:absolute;right:16px;top:calc(58px + var(--ty));width:44px;height:44px;border:0;background:none;color:#fff;font-size:26px;cursor:pointer;z-index:5}
+#cam.cut #camx{display:none}
+#flyer{position:absolute;z-index:45;pointer-events:none;transition:left .7s cubic-bezier(.5,0,.3,1),top .7s cubic-bezier(.5,0,.3,1),width .7s,height .7s,transform .7s}
+#flyer svg{width:100%;height:100%}
+.conf{position:absolute;z-index:46;width:8px;height:8px;border-radius:2px;pointer-events:none;animation:conf .8s ease-out forwards}
+@keyframes conf{to{transform:translate(var(--x),var(--y)) rotate(220deg);opacity:0}}
+/* sticker book */
+#book{background:var(--cream);overflow-y:auto;color:var(--brown)}
+#book .top{position:sticky;top:0;background:var(--cream);padding:calc(58px + var(--ty)) 20px 10px;z-index:2}
+#book .bk{width:40px;height:40px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(60,40,20,.14);cursor:pointer;display:grid;place-items:center}
+#book h2{margin:14px 0 2px;font:700 26px Roboto,"Noto Sans TC",sans-serif;color:#3a2f24}
+#book .sub{font-size:14px;color:#8a7864}
+#book .tabs{display:flex;gap:8px;margin-top:12px}
+#book .tabs span{padding:6px 14px;border-radius:16px;background:#fff;font-size:14px;color:#8a7864}
+#book .tabs span.on{background:var(--brown);color:#fff}
+#book .bar2{height:8px;border-radius:4px;background:#e8dcc9;margin-top:12px;overflow:hidden}
+#book .bar2 i{display:block;height:100%;background:var(--acc);border-radius:4px;transition:width .6s}
+#book .page{margin:14px 16px 110px;padding:18px 10px;border-radius:22px;background:#fffaf2 radial-gradient(circle,rgba(90,70,50,.1) 1.2px,transparent 1.5px) 0 0/18px 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 8px}
+#book .it{text-align:center;font-size:13px}
+#book .art{position:relative;width:96px;height:96px;margin:0 auto 6px}
+#book .art .stk{position:absolute;inset:0}
+#book .art .back{transform:rotate(12deg) translate(8px,-4px)}
+#book .empty{border:2px dashed #d6c6af;border-radius:50%;display:grid;place-items:center;color:#c6b49b;font:700 30px Roboto,sans-serif}
+#book .nm{font-weight:700;color:#3a2f24;font-size:14px}
+#book .meta{color:#9a8771}
+#book .seg{display:flex;background:#eadfce;border-radius:20px;padding:3px;margin-top:12px;width:max-content}
+#book .seg button{border:0;background:none;font:500 14px Roboto,sans-serif;color:#8a7864;padding:7px 16px;border-radius:17px;cursor:pointer;min-height:36px}
+#book .seg button.on{background:#fff;color:#3a2f24;box-shadow:0 1px 4px rgba(60,40,20,.12)}
+#book .card{background:#fffaf2;border-radius:24px;margin:12px 16px;padding:16px;box-shadow:0 2px 10px rgba(60,40,20,.06)}
+#book .calh{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}#book .calh b{font:700 20px Roboto,sans-serif;color:#3a2f24}#book .calh span{color:#9a8771}
+#book .wk,#book .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+#book .wk span{text-align:center;font-size:12px;color:#a8977f;padding-bottom:2px}
+#book .day{position:relative;aspect-ratio:1/1.12;border-radius:12px;background:#f1e8db;display:grid;place-items:center;font:500 13px Roboto,sans-serif;color:#6e5d4a;cursor:pointer}
+#book .day.blank{background:none;cursor:default}
+#book .day.today{background:#d9c6aa;color:#3a2f24}
+#book .day.has{background:#fff;box-shadow:0 1px 4px rgba(60,40,20,.1)}
+#book .day .stk{position:absolute;inset:3px 4px 6px}
+#book .day .stk svg{filter:drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff) drop-shadow(0 2px 2px rgba(60,40,20,.25))}
+#book .day .num{position:absolute;left:4px;top:2px;font-size:9px;color:#a8977f}
+#book .day.pop .stk{animation:slap .55s cubic-bezier(.2,1.7,.4,1)}
+#book .legend{display:flex;gap:16px;margin-top:10px;font-size:12px;color:#8a7864}
+#book .lg{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}#book .lg.c{background:var(--acc)}#book .lg.h{background:#b5a690}
+#book .day .dot{position:absolute;right:4px;bottom:4px;width:6px;height:6px;border-radius:50%;border:1.5px solid #fff}
+#book .jarh{display:flex;justify-content:space-between;align-items:center}
+#book .jarh b{display:block;font:700 18px Roboto,sans-serif;color:#3a2f24}#book .jarh span{font-size:13px;color:#9a8771}
+#shake{border:0;background:var(--acc);color:#fff;font:700 14px Roboto,sans-serif;border-radius:18px;padding:9px 18px;min-height:40px;cursor:pointer;box-shadow:0 4px 10px rgba(62,125,102,.3)}
+#book .jarwrap{position:relative;margin:16px auto 4px;width:290px}
+#book .lid{height:22px;margin:0 22px;border-radius:10px 10px 4px 4px;background:linear-gradient(#a67c55,#7f5a3a);box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+#jar{position:relative;height:270px;border-radius:26px 26px 44px 44px;background:linear-gradient(90deg,rgba(255,255,255,.75),rgba(240,232,220,.35) 30%,rgba(255,255,255,.2) 70%,rgba(255,255,255,.7));border:3px solid rgba(200,185,165,.6);overflow:hidden;touch-action:none;cursor:grab}
+#jar::after{content:"";position:absolute;left:16px;top:18px;width:10px;height:140px;border-radius:6px;background:rgba(255,255,255,.7);pointer-events:none}
+#jar.wig{animation:wig .45s ease-in-out}
+@keyframes wig{20%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}80%{transform:rotate(-2deg)}}
+#jar .b{position:absolute;left:0;top:0;width:64px;height:64px;will-change:transform}
+#jar .b .stk{position:absolute;inset:0}
+#book .jtip{text-align:center;font-size:12px;color:#a8977f;margin:6px 0 0}
+#book .cinfo{padding:0 20px}
+#jView{padding-bottom:100px}
+/* v3 postcard reveal: slide in (back) → stamp → postmark slam → flip → develop → fly into the album */
+#post{position:absolute;inset:0;z-index:42;display:none;perspective:1300px}
+#post.on{display:block}
+#post .dim{position:absolute;inset:0;background:rgba(28,22,16,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .4s}
+#post.show .dim{opacity:1}#post.away .dim{opacity:0;transition-delay:.15s}
+#pwrap{position:absolute;left:31px;top:calc(var(--H)/2 - 170px);width:340px;height:226px;transform:translateY(calc(var(--H)/2 + 260px)) rotate(8deg);transition:transform .6s cubic-bezier(.2,.9,.3,1.08)}
+#post.show #pwrap{transform:rotate(-2deg)}
+#post.away #pwrap{transition:transform .65s cubic-bezier(.55,0,.3,1),opacity .2s .5s;transform:translate(var(--fx),var(--fy)) scale(.12) rotate(-14deg);opacity:0}
+#post.jolt #pwrap{animation:jolt .28s ease-out}
+@keyframes jolt{30%{margin-top:5px}}
+#pcard{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.45,.05,.2,1)}
+#pcard.flip{transform:rotateY(180deg)}
+#pcard .face{position:absolute;inset:0;border-radius:6px;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+#pcard .bk{background:#fbf6ec;color:#4a3d30;font-family:Roboto,sans-serif}
+#pcard .bk::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(120,95,60,.07) 1px,transparent 1.4px) 0 0/7px 7px}
+#pcard .bk .hd{position:absolute;left:0;right:0;top:12px;text-align:center;font:700 11px Roboto,sans-serif;letter-spacing:5px;color:#9b8a74}
+#pcard .bk .dv{position:absolute;left:168px;top:40px;bottom:22px;width:1.5px;background:#ddd0bc}
+#pcard .bk .msg{position:absolute;left:18px;top:52px;width:138px}
+#pcard .bk .msg small{display:block;font:500 11px Roboto,sans-serif;letter-spacing:1px;color:#a5927a;text-transform:uppercase}
+#pcard .bk .msg b{display:block;margin-top:4px;font:italic 700 19px/1.15 Georgia,"Times New Roman",serif;color:#3a2f24}
+#pcard .bk .msg span{display:block;margin-top:10px;font:12px/1.45 Roboto,sans-serif;color:#8a7864}
+#pcard .bk .ad{position:absolute;left:184px;right:18px;top:118px}
+#pcard .bk .ad i{display:block;height:24px;border-bottom:1.5px solid #ddd0bc;font:500 12px/24px Roboto,sans-serif;font-style:normal;color:#4a3d30;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pcard .bk .sbox{position:absolute;right:18px;top:38px;width:54px;height:64px;border:1.5px dashed #c9b89f;border-radius:2px}
+#pcard .bk .stamp{position:absolute;right:18px;top:38px;width:54px;height:64px;padding:4px;background:#fff;border:3px dotted #fbf6ec;outline:1px solid #e2d6c4;box-shadow:0 2px 4px rgba(60,40,20,.18);opacity:0;transform:translateY(-30px) rotate(-8deg) scale(1.3)}
+#pcard .bk .stamp img{width:100%;height:100%;object-fit:cover}
+#pcard .bk .stamp::after{content:"";position:absolute;left:4px;right:4px;bottom:4px;height:12px;background:var(--g);opacity:.9}
+#post.stamped .stamp{opacity:1;transform:rotate(3deg);transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .15s}
+#pcard .pmk{position:absolute;right:44px;top:24px;width:88px;height:88px;color:#2f4f45;opacity:0;pointer-events:none;mix-blend-mode:multiply}
+#pcard .ink{position:absolute;right:52px;top:32px;width:72px;height:72px;border-radius:50%;background:radial-gradient(closest-side,rgba(47,79,69,.28),rgba(47,79,69,.08) 70%,transparent);opacity:0;transform:scale(.3)}
+#post.marked .pmk{animation:slam .42s cubic-bezier(.2,1.5,.4,1) forwards}
+#post.marked .ink{animation:ink .9s ease-out .12s forwards}
+@keyframes slam{0%{opacity:0;transform:scale(2.3) rotate(10deg)}55%{opacity:.95;transform:scale(.92) rotate(-15deg)}100%{opacity:.82;transform:scale(1) rotate(-12deg)}}
+@keyframes ink{0%{opacity:.9;transform:scale(.5)}100%{opacity:.35;transform:scale(1.25)}}
+#pcard .fr{transform:rotateY(180deg);background:#fff;padding:9px}
+#pcard .fr .pv{position:relative;width:100%;height:100%;overflow:hidden;border-radius:2px;isolation:isolate}
+#pcard .fr .pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#pcard .fr .sk{position:absolute;inset:0;isolation:isolate;transition:opacity 1.5s ease-in-out}
+#pcard .fr .sk img:first-child{filter:grayscale(1) contrast(1.15)}
+#pcard .fr .sk img+img{filter:grayscale(1) invert(1) blur(1.6px);mix-blend-mode:color-dodge}
+#post.dev .fr .sk{opacity:0}
+#pcard .fr .cap{position:absolute;left:20px;bottom:16px;color:#fff;font:italic 700 22px Georgia,"Times New Roman",serif;text-shadow:0 2px 10px rgba(0,0,0,.55);opacity:0;transform:translateY(6px);transition:opacity .6s .9s,transform .6s .9s}
+#post.dev .fr .cap{opacity:1;transform:none}
+#pcap{position:absolute;left:0;right:0;top:calc(var(--H)/2 + 78px);text-align:center;color:#fff;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+#pcap b{display:block;font:700 20px Roboto,sans-serif}#pcap span{font:14px Roboto,sans-serif;opacity:.8}
+#post.dev #pcap{opacity:1;transform:none}#post.away #pcap{opacity:0;transition-duration:.2s}
+/* v3 postcard album: pages of 2×2 clear sleeves, swipe sideways */
+.alb{display:flex;gap:12px;margin:14px 0 0;padding:0 16px 4px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;touch-action:pan-x pan-y;scrollbar-width:none}.alb::-webkit-scrollbar{display:none}
+.apg{position:relative;flex:none;width:370px;padding:18px 14px 16px 30px;border-radius:6px 18px 18px 6px;background:#fffaf2;box-shadow:0 2px 10px rgba(60,40,20,.1),inset 10px 0 12px -10px rgba(60,40,20,.18);scroll-snap-align:start}
+.apg::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:8px;background:radial-gradient(circle at 4px 50%,#e6d9c5 3.4px,transparent 4px) 0 26px/8px 74px repeat-y}
+.apg .pn{position:absolute;right:16px;bottom:8px;font:500 11px Roboto,sans-serif;color:#b3a18a;letter-spacing:.5px}
+.apg .gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+.slot{cursor:pointer;text-align:left}
+.slv{position:relative;aspect-ratio:3/2.1;border-radius:4px;background:rgba(236,226,211,.55);border:1px solid rgba(205,190,168,.6);display:grid;place-items:center;overflow:hidden}
+.slv::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.55) 0 18%,rgba(255,255,255,0) 34% 70%,rgba(255,255,255,.3) 86%);pointer-events:none}
+.slot.todo .slv{background:transparent;border:1.5px dashed #d6c6af}
+.slot.todo .slv::after{display:none}
+.slv .no{font:700 13px Roboto,sans-serif;letter-spacing:1px;color:#c9b89f;text-align:center}
+.slv .no i{display:block;margin:0 auto 4px;width:30px;height:21px;border:1.5px solid #d6c6af;border-radius:2px;position:relative}
+.slv .no i::after{content:"";position:absolute;right:3px;top:3px;width:6px;height:7px;border:1px dashed #d6c6af}
+.pcx{position:relative;width:86%;aspect-ratio:3/2;padding:4px;background:#fff;box-shadow:0 2px 5px rgba(60,40,20,.22);transform:rotate(var(--r))}
+.pcx img{width:100%;height:100%;object-fit:cover;display:block}
+.pcx .pm{position:absolute;right:6px;top:4px;width:26px;height:26px;color:#26332e;opacity:.75;display:block}
+.slot .nm{margin-top:6px;font:700 13px/1.25 Roboto,sans-serif;color:#3a2f24;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot .mt{font:12px Roboto,sans-serif;color:#9a8771;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot.todo .nm{color:#a8977f}
+.slot .new{position:absolute;left:6px;top:6px;z-index:2;background:#e5483f;color:#fff;font:700 9px/16px Roboto,sans-serif;letter-spacing:.5px;padding:0 6px;border-radius:8px}
+.slot.fresh .pcx{animation:slip .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes slip{0%{transform:translateY(-70%) rotate(-10deg);opacity:0}100%{transform:rotate(var(--r));opacity:1}}
+.adots{display:flex;gap:5px;justify-content:center;margin:12px 0 110px}.adots i{width:6px;height:6px;border-radius:3px;background:#dccfbc;transition:width .25s}.adots i.on{width:18px;background:var(--g)}
+/* viewing a collected postcard reuses the reveal card, already stamped and developed */
+#post.view .pmk{animation:none;opacity:.82;transform:rotate(-12deg)}#post.view .ink{animation:none;opacity:.3;transform:scale(1.2)}
+#post.view #pwrap{cursor:pointer}
+#pclose{position:absolute;right:16px;top:calc(58px + var(--ty));width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font:300 28px/1 Roboto,sans-serif;cursor:pointer;display:none}
+#post.view #pclose{display:block}
+#avatar.bump{animation:bump .5s cubic-bezier(.2,1.8,.4,1)}
+@keyframes bump{40%{transform:scale(1.25)}}
+#toast{position:absolute;left:50%;top:calc(126px + var(--ty));transform:translate(-50%,-10px);z-index:60;background:rgba(58,47,36,.94);color:#fff;font:14px "Noto Sans TC",Roboto,sans-serif;padding:9px 16px;border-radius:18px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.big{background:var(--acc);font-weight:700}
+@media(max-width:860px){.notes{display:none}.wrap{padding:0;gap:0}.phone{border-radius:0;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+
+/* 手機／加入主畫面：滿版、不捲動、不回彈 */
+@media(max-width:860px){html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#f3eadb}}
+@media(max-width:500px){.wrap{display:block;min-height:0;height:100%;padding:0}.stage{position:relative}}
+.phone.real #status,.phone.real .home-ind{display:none}
+#fixbox{position:fixed;left:0;top:0;bottom:0;width:0;visibility:hidden;pointer-events:none}
+#sa{position:fixed;left:0;top:0;width:0;height:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="sa" aria-hidden="true"></div><div id="fixbox" aria-hidden="true"></div>
+<div class="wrap">
+  <div class="notes">
+    <h1>咖啡地圖 原型 v3</h1>
+    <p>明信片收集版：每去一個地點，就收集到那裡的一張風景明信片。地點先用昆陽捷運站附近 500 m 內的 10 家便利商店（OpenStreetMap）。</p>
+    <ol>
+      <li>地圖上的小明信片就是地標：線稿＋空郵票格＝還沒收集；彩色＋郵票＋郵戳＝已收集（示範先放了 2 張已收集）</li>
+      <li>每家店都有 50 m 的打卡範圍（實線），一直顯示。打開地圖時範圍圈一個個長出來；點開一家，那圈會重新彈出，並有波紋從店往外傳；走進去的瞬間範圍圈閃一下、往外爆一圈，地圖上的明信片開始上下浮動</li>
+      <li>點任一張明信片 → 下方卡片顯示這張明信片（未收集／可收集／已收集三種狀態）和地點資訊；已收集的可按 View postcard 放大看</li><li>點一張線稿明信片 → 按「Simulate walking in」，或人真的走到店家 50 m 內 → Check in → 明信片滑進來（背面）→ 貼郵票、蓋郵戳 → 翻到正面、線稿顯影成彩色 → 飛進左上頭像（收集冊）</li>
+      <li>右下定位鈕：開啟真實定位（離昆陽太遠時會留在示範位置）</li>
+      <li>點左上頭像 → 明信片冊：每頁 2×2 個透明套袋，左右滑換頁；已收集的點開可放大、點一下翻面；剛收集的會標 NEW。上方可切回 Journal（行事曆＋咖啡罐）</li>
+    </ol>
+    <button id="reset" type="button">重新開始</button>
+    <small>v3 打卡不再拍照；v2 的拍照／AI 去背程式還留在檔案裡，只是沒接進流程。v2 說明：拍照會開真的相機，拍到的杯子由 AI 在手機上去背（照片不會上傳）。第一次會下載約 40 MB 的模型，之後就很快。沒有相機時按快門可以改選照片；按 Skip 會用示意插圖。</small>
+  </div>
+  <div class="stage" id="stage">
+    <div class="phone" id="phone">
+      <div id="map">
+        <div id="gl"></div>
+        <div id="pins" hidden></div>
+      </div>
+      <a id="attr" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap · OpenFreeMap</a>
+      <img id="status" src="status.png" width="402" height="54" alt="">
+      <div id="avatar" class="abs ui tap"><img class="c round" src="avatar.png" width="52" height="52" alt=""><img class="l" src="lv.png" width="35" height="18" alt=""><span class="n">+1</span></div>
+      <img id="search" class="abs tap" src="search.png" width="310" height="48" alt="">
+      <div id="event" class="abs ui tap"><img class="c round" src="eventc.png" width="52" height="52" alt=""><span class="lbl">WOC Taipei</span><span class="dot"></span></div>
+      <div id="picks" class="abs ui tap"><img class="c" src="picksq.png" width="45" height="45" alt=""><img class="l" src="picksl.png" width="38" height="15" alt=""></div>
+      <img id="locate" class="abs ui round tap" src="locate.png" width="48" height="48" alt="">
+      <div id="float" class="ui fadeable">
+        <img class="chip" src="chip.png" width="121" height="27" alt="">
+        <img class="fx round tap" id="fx" src="fx.png" width="30" height="30" alt="">
+        <div class="cards" id="fCards"><div class="pc tap" id="card1"></div><div class="pc alt tap" id="card2"></div><div class="pc alt2 tap" id="card3"></div><i class="sp"></i></div>
+        <div class="d3 fd" id="fDots"><i class="on"></i><i></i><i></i></div>
+      </div>
+      <div id="tab" class="abs ui"><img src="tabbar.png" width="362" height="69" alt="">
+        <span class="hit" style="left:0" data-t="Home"></span><span class="hit" style="left:72px" data-t="Brews"></span><span class="hit" style="left:145px" data-t="Explore"></span><span class="hit" style="left:218px" data-t="Device"></span><span class="hit" style="left:290px" data-t="Profile"></span>
+      </div>
+      <div id="scrim"></div>
+      <div id="sEvent" class="sheet ev" ><i class="grab c"></i><button class="x" id="xEvent" type="button" aria-label="Close">×</button>
+        <h3>WOC Taipei 2027</h3><p class="sub">Live now · Nangang Exhibition Center · Apr 28 – May 1</p>
+        <div class="prog"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="#d7e6df" stroke-width="6"/><circle id="evArc" cx="32" cy="32" r="27" fill="none" stroke="#3e7d66" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 170" transform="rotate(-90 32 32)"/><text id="evFrac" x="32" y="37" text-anchor="middle" font-family="Roboto,sans-serif" font-weight="700" font-size="15" fill="#2f3b36"></text></svg>
+          <div class="pt"><b id="evN"></b><span id="evLeft"></span></div><div class="rw">Reward</div></div>
+        <div class="sec"><b>Expo booths · Hall 1</b><span id="evB"></span></div><div class="row" id="evBooths"></div>
+        <div class="sec"><b>Taipei cafés</b><span id="evC"></span></div><div class="row" id="evCafes"></div>
+        <button class="cta" id="evMore" type="button">View event details</button></div>
+      <div id="sPicks" class="sheet pk" ><i class="grab c"></i><button class="x" id="xPicks" type="button" aria-label="Close">×</button>
+        <h3>Picks</h3><p class="sub">Swipe to explore collections</p>
+        <div class="pkrow"><div class="pc big tap" id="pCard"></div><div class="pc big alt"></div><div class="pc big alt2"></div></div>
+        <div class="d3"><i class="on"></i><i></i><i></i></div></div>
+      <div id="sPlace" class="sheet" ><i class="grab"></i><div id="ppv" role="button" aria-label="Postcard"></div>
+        <div class="pst"><span id="plChip"></span><b id="plNo"></b></div>
+        <b id="plName"></b><span id="plArea"></span><span id="plSub"></span><button id="ckBtn" type="button">Check in</button></div>
+      <button id="demo" type="button">▶ Simulate walking in</button>
+      <div id="detail" class="full"><div class="hero"><button class="bk" id="dBack" type="button" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3e7d66" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <span class="pill">EDITOR'S PICKS · TAIPEI</span><h2>Taipei coffee crawl</h2><p>Six Taipei classics plus your test spot, picked by the Acaia team.</p></div>
+        <div id="dList"></div><button class="cta" id="dMap" type="button">Show on map</button></div>
+      <div id="book" class="full">
+        <div class="top">
+          <button class="bk" id="bBack" type="button" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3e7d66" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <h2>My Postcards</h2>
+          <div class="seg"><button type="button" class="on" data-v="c">Postcards</button><button type="button" data-v="j">Journal</button></div>
+        </div>
+        <div id="jView">
+          <div class="card cal">
+            <div class="calh"><b>November</b><span>2026</span></div>
+            <div class="wk"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+            <div class="grid" id="calGrid"></div>
+            <div class="legend"><span><i class="lg c"></i>Café visit</span><span><i class="lg h"></i>Home brew</span></div>
+          </div>
+          <div class="card jarc">
+            <div class="jarh"><div><b>November jar</b><span id="jarN"></span></div><button type="button" id="shake">Shake</button></div>
+            <div class="jarwrap"><div class="lid"></div><div id="jar"></div></div>
+            <p class="jtip">Shake your phone, or drag inside the jar</p>
+          </div>
+        </div>
+        <div id="cView" style="display:none">
+          <div class="cinfo"><div class="sub" id="bSub"></div>
+          <div class="tabs"><span class="on">Taipei</span><span>Tokyo 0</span><span>Sydney 0</span></div>
+          <div class="bar2"><i id="bBar"></i></div></div>
+          <div class="alb" id="alb"></div><div class="adots" id="adots"></div>
+        </div>
+      </div>
+      <div id="cam">
+        <div class="scene"></div>
+        <video id="camv" playsinline muted autoplay></video>
+        <img id="snap" alt="">
+        <div class="hint" id="camHint">Snap your cup</div>
+        <div id="liveTag"></div>
+        <svg id="stamp" viewBox="0 0 140 140" aria-hidden="true"><defs><path id="stampArc" d="M70,70 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs>
+          <circle cx="70" cy="70" r="62" fill="none" stroke="currentColor" stroke-width="3.5"/>
+          <circle cx="70" cy="70" r="36" fill="none" stroke="currentColor" stroke-width="2"/>
+          <text font-family="Roboto,sans-serif" font-weight="700" font-size="12" fill="currentColor" letter-spacing="1"><textPath id="stampRing" href="#stampArc" textLength="292" lengthAdjust="spacing">★ CAFÉ FIVE ★ TOKYO ★ CHECKED IN</textPath></text>
+          <text id="stampDay" x="70" y="68" text-anchor="middle" font-family="Roboto,sans-serif" font-weight="900" font-size="17" fill="currentColor">NOV 28</text>
+          <text id="stampYear" x="70" y="86" text-anchor="middle" font-family="Roboto,sans-serif" font-weight="700" font-size="12" letter-spacing="2" fill="currentColor">2026</text>
+        </svg>
+        <div class="frame"><i></i><i></i><i></i><i></i></div>
+        <div id="bigcup"></div>
+        <div id="scanline"></div>
+        <div class="bar"></div>
+        <button id="camx" type="button" aria-label="Close">×</button>
+        <button id="skip" type="button">Skip</button>
+        <button id="shutter" type="button" aria-label="Take photo"></button>
+        <button id="paste" type="button">Stick it on the map</button>
+        <div id="flash"></div>
+        <input type="file" id="pick" accept="image/*" capture="environment" hidden>
+      </div>
+      <div id="post" aria-live="polite"><div class="dim"></div>
+        <div id="pwrap"><div id="pcard">
+          <div class="face bk"><div class="hd">POST CARD</div><div class="dv"></div>
+            <div class="msg"><small>Greetings from</small><b id="pcFrom"></b><span id="pcNote"></span></div>
+            <div class="sbox"></div><div class="stamp"><img id="pcStampImg" alt=""></div>
+            <div class="ink"></div>
+            <svg class="pmk" viewBox="0 0 140 140" aria-hidden="true"><defs><path id="pmArc" d="M70,70 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs>
+              <circle cx="70" cy="70" r="62" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="70" cy="70" r="36" fill="none" stroke="currentColor" stroke-width="2"/>
+              <text font-family="Roboto,sans-serif" font-weight="700" font-size="12" fill="currentColor" letter-spacing="1"><textPath id="pmRing" href="#pmArc" textLength="292" lengthAdjust="spacing"></textPath></text>
+              <text id="pmDay" x="70" y="68" text-anchor="middle" font-family="Roboto,sans-serif" font-weight="900" font-size="17" fill="currentColor"></text>
+              <text id="pmYear" x="70" y="86" text-anchor="middle" font-family="Roboto,sans-serif" font-weight="700" font-size="12" letter-spacing="2" fill="currentColor"></text></svg>
+            <div class="ad"><i id="pcTo1"></i><i id="pcTo2"></i><i>Taipei, Taiwan</i></div></div>
+          <div class="face fr"><div class="pv"><img id="pcImg" alt=""><div class="sk"><img alt=""><img alt=""></div><div class="cap" id="pcCap"></div></div></div>
+        </div></div>
+        <div id="pcap"><b id="pcT"></b><span id="pcS"></span></div><button id="pclose" type="button" aria-label="Close">×</button>
+      </div>
+      <div id="toast"></div>
+      <div class="home-ind"></div>
+    </div>
+  </div>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const phone=$('#phone'),map=$('#map'),pinsEl=$('#pins');
+const CUPS={
+latte:`<svg viewBox="0 0 64 64"><circle cx="31" cy="32" r="27" fill="#f4eee4" stroke="#ddd0bd" stroke-width="2"/><rect x="47" y="28.5" width="13" height="7" rx="3.5" fill="#fff" stroke="#e2d6c4" stroke-width="2"/><circle cx="31" cy="32" r="19.5" fill="#fff" stroke="#e2d6c4" stroke-width="2"/><circle cx="31" cy="32" r="15.5" fill="#c58a55"/><path d="M31 41c-8-6-8.5-13-3.8-14 2-.4 3.8 1 3.8 2.6 0-1.6 1.8-3 3.8-2.6 4.7 1 4.2 8-3.8 14z" fill="#f8ead6"/></svg>`,
+togo:`<svg viewBox="0 0 64 64"><path d="M17 19h30l-4 40H21z" fill="#fff" stroke="#e2d6c4" stroke-width="1.5"/><rect x="14" y="10" width="36" height="10" rx="4" fill="#3d3a36"/><rect x="18" y="6" width="28" height="6" rx="3" fill="#57524c"/><path d="M18.6 31h26.8l-1.3 14H19.9z" fill="#3e7d66"/><circle cx="32" cy="38" r="4.2" fill="#fff4e6"/></svg>`,
+iced:`<svg viewBox="0 0 64 64"><rect x="34" y="1" width="4.5" height="34" rx="2.2" fill="#3e7d66" transform="rotate(14 36 18)"/><path d="M16 12h32l-4.5 47h-23z" fill="rgba(226,238,242,.95)" stroke="#c4d8df" stroke-width="1.5"/><path d="M18 30h28l-2.8 29H20.8z" fill="#a86e3f"/><path d="M18 30h28l-.9 9.5H18.9z" fill="#ead2b0"/><rect x="21" y="16" width="10" height="10" rx="2" fill="#fff" opacity=".85" transform="rotate(-12 26 21)"/><rect x="32" y="19" width="9" height="9" rx="2" fill="#fff" opacity=".75" transform="rotate(10 36 23)"/></svg>`,
+drip:`<svg viewBox="0 0 64 64"><path d="M20 40h24l-2 20H22z" fill="rgba(226,238,242,.95)" stroke="#c4d8df" stroke-width="1.5"/><path d="M21.2 48h21.6l-1.2 12H22.4z" fill="#8a5a32"/><path d="M10 8h44L38 38H26z" fill="#fff" stroke="#e2d6c4" stroke-width="2"/><path d="M24 14l6 18M32 13v20M40 14l-6 18" stroke="#eee4d6" stroke-width="1.6"/><rect x="21" y="37" width="22" height="4" rx="2" fill="#3e7d66"/></svg>`,
+espresso:`<svg viewBox="0 0 64 64"><ellipse cx="31" cy="52" rx="25" ry="6" fill="#f4eee4" stroke="#ddd0bd" stroke-width="2"/><path d="M12 26h38v10a19 19 0 0 1-38 0z" fill="#fff" stroke="#e2d6c4" stroke-width="2"/><path d="M50 30a7 7 0 0 1 0 12" fill="none" stroke="#e2d6c4" stroke-width="4"/><ellipse cx="31" cy="26" rx="19" ry="4.5" fill="#b9773f"/><ellipse cx="31" cy="25.5" rx="13" ry="2.4" fill="#e2b47c"/></svg>`};
+const DOT=`<svg viewBox="0 0 24 24" fill="none" stroke="#b5a690" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h12v4a6 6 0 0 1-12 0z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3v2M11 3v2"/></svg>`;
+/* real convenience stores within 500 m of Kunyang MRT, Taipei (positions from OpenStreetMap, 2026-11)
+   名稱：OSM 有分店名的用分店名（Kunyang、New Kunyang、Xiongqiang），其餘是依位置取的暫定英文名 */
+const KUNYANG=[121.5932,25.0504];
+const CENTER=[121.5914,25.0512],START=KUNYANG.slice();   /* view: all 10 stores · demo: you start at Kunyang station */
+const ZONE_R=50;   /* check-in radius in metres (stores are 25–100 m apart, so 120 m would overlap everything) */
+const STORE_PHOTO='photos/store.jpg';   /* placeholder front for every postcard */
+const PINS=[
+ {id:'s1',lng:121.5940408,lat:25.050243,rot:-5,name:'7-Eleven · Kunyang',area:'448 Zhongxiao E Rd Sec 6',target:true},
+ {id:'s2',lng:121.593968,lat:25.050856,rot:4,name:'7-Eleven · Kunyang St',area:'Kunyang St · Nangang'},
+ {id:'s3',lng:121.5941708,lat:25.0502456,rot:6,name:'FamilyMart · New Kunyang',area:'145 Kunyang St'},
+ {id:'s4',lng:121.5941906,lat:25.0491456,rot:-3,name:'7-Eleven · Kunyang South',area:'Kunyang St · Nangang'},
+ {id:'s5',lng:121.5923298,lat:25.0533189,rot:5,name:'7-Eleven · Kunyang North',area:'Nangang · Taipei'},
+ {id:'s6',lng:121.5920672,lat:25.0540037,rot:-6,name:'7-Eleven · Chenggong Rd',area:'Chenggong Rd Sec 1'},
+ {id:'s7',lng:121.5890897,lat:25.0490771,rot:3,name:'7-Eleven · Xiongqiang',area:'276 Zhongxiao E Rd Sec 6',v:1,got:'Nov 18',cup:'togo'},
+ {id:'s8',lng:121.5929112,lat:25.0545154,rot:-4,name:'Hi-Life · Chenggong Rd',area:'Chenggong Rd Sec 1'},
+ {id:'s9',lng:121.5930695,lat:25.0545407,rot:5,name:'FamilyMart · Chenggong Rd',area:'Chenggong Rd Sec 1',v:1,got:'Nov 24',cup:'latte'},
+ {id:'s10',lng:121.5897932,lat:25.0531854,rot:-5,name:'7-Eleven · Kunyang West',area:'Nangang · Taipei'}
+].map(p=>({v:0,photo:STORE_PHOTO,...p})).sort((a,b)=>b.lat-a.lat);   /* north first → southern cards sit on top */
+const INIT=PINS.map(p=>({...p}));
+const stk=(c,cls='')=>`<div class="stk ${cls}">${CUPS[c]}</div>`;
+const PM=`<svg class="pm" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="20" cy="20" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M-6 9q5-3 10 0t10 0M-6 15q5-3 10 0t10 0" transform="translate(28 8)" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`;
+function pinHTML(p){
+  if(p.photo)return `<div class="pin pcm ${p.v>0?'got':''}" style="--r:${p.rot}deg"><div class="sh"></div><div class="card"><i class="tl"></i><div class="ph"><img src="${p.photo}" alt=""><img class="sk" src="${p.photo}" alt=""></div><i class="stp"></i>${PM}</div></div>`;
+  if(p.booth){const on=p.v>0,s=on?{b:[6,26,58],ph:5}:{b:[10.35,37.65,49.3],ph:4.25};const[bx,by,bs]=s.b,ps=bs-2*s.ph;
+    return `<div class="pin booth ${on?'':'off'}" data-id="${p.id}" style="left:${p.x}px;top:${p.y}px"><div class="sh" style="left:${bx+bs/2-10}px;top:${by+bs+12}px;width:20px;height:7px"></div><div class="tail" style="left:${bx+bs/2-7}px;top:${by+bs-8}px"></div><div class="body" style="left:${bx}px;top:${by}px;width:${bs}px;height:${bs}px"></div><div class="ph" style="left:${bx+s.ph}px;top:${by+s.ph}px;width:${ps}px;height:${ps}px"><img src="photo.png" alt=""></div>${on?`<img class="fl" src="flag.png" style="left:${bx+40}px;top:${by-17}px" alt="">`:''}</div>`}
+  if(p.v===0)return `<div class="pin dotp" data-id="${p.id}" style="left:${p.tx-22}px;top:${p.ty-40}px"><div class="t"></div><div class="b">${DOT}</div></div>`;
+  return `<div class="pin cup" data-id="${p.id}" style="left:${p.tx-32}px;top:${p.ty-60}px;transform:rotate(${p.rot}deg)">${p.v>1?stk(p.cup,'back'):''}${stk(p.cup)}${p.v>1?`<span class="cnt" style="transform:rotate(${-p.rot}deg)">×${p.v}</span>`:''}</div>`;
+}
+let glmap=null,mapOK=false,meMk=null,zlMk=null,ME=START.slice(),dragEndT=0;const MK=[];
+const dist=(a,b)=>{const t=Math.PI/180,x=Math.sin((b[1]-a[1])*t/2)**2+Math.cos(a[1]*t)*Math.cos(b[1]*t)*Math.sin((b[0]-a[0])*t/2)**2;return 12742000*Math.asin(Math.sqrt(x))};
+const offsetLL=(ll,e,n)=>[ll[0]+e/(111320*Math.cos(ll[1]*Math.PI/180)),ll[1]+n/110540];
+const fmt=m=>m>=1000?(m/1000).toFixed(1)+' km':Math.max(1,Math.round(m))+' m';
+const Z=()=>15.4+Math.log2(scale),ZP=()=>17.2+Math.log2(scale);   /* overview shows all 10 stores · a store's zone fills the view */
+function ring(ll,r){const c=[];for(let i=0;i<=64;i++){const a=i/64*Math.PI*2;c.push(offsetLL(ll,Math.cos(a)*r,Math.sin(a)*r))}return c}
+/* every store keeps its zone on the map; the one you're in turns solid, the one you opened is stronger */
+function updateZones(now=performance.now()){if(!mapOK)return;
+  glmap.getSource('zone').setData({type:'FeatureCollection',features:PINS.map(p=>({type:'Feature',
+    properties:{in:dist(ME,[p.lng,p.lat])<=ZONE_R,got:p.v>0,sel:mode==='place'&&p===T},geometry:{type:'Polygon',coordinates:[ring([p.lng,p.lat],ZONE_R*zk(p,now))]}}))})}
+/* ---- v3 zone motion (item 5)
+   intro : on first load every zone grows out of its store, one after another
+   grow  : the store you open re-draws its zone with a small overshoot
+   sonar : while you're outside an uncollected store's zone, rings travel from the store to the edge ("come here")
+   burst : the moment you step in, a ring bursts outward and the zone flashes darker (+ vibration, + postcard bobs) */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let introT0=null,growT0=null,burstT0=null,fxRun=false;
+const clamp=x=>Math.max(0,Math.min(1,x)),eOut=x=>1-Math.pow(1-x,3),eBack=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function zk(p,now){let k=1;
+  if(introT0!=null)k=eOut(clamp((now-introT0-PINS.indexOf(p)*70)/600));
+  if(growT0!=null&&mode==='place'&&p===T)k=Math.min(k,eBack(clamp((now-growT0)/650)));
+  return Math.max(k,.001)}
+const sonarOn=()=>mode==='place'&&T&&T.v===0&&!inZone;
+function fxTick(now){
+  if(introT0!=null&&now-introT0>600+PINS.length*70)introT0=null;
+  if(growT0!=null&&now-growT0>650)growT0=null;
+  if(burstT0!=null&&now-burstT0>900)burstT0=null;
+  const F=[],c=T&&[T.lng,T.lat],f=(r,o,w,fo)=>F.push({type:'Feature',properties:{o,w,fo},geometry:{type:'Polygon',coordinates:[ring(c,Math.max(.5,r))]}});
+  if(sonarOn()&&growT0==null)for(const off of [0,.5]){const ph=((now/2200)+off)%1;f(ZONE_R*(.12+.88*ph),.55*Math.pow(1-ph,1.3),2,0)}
+  if(burstT0!=null){const k=clamp((now-burstT0)/900);f(ZONE_R*(1+.65*eOut(k)),.85*(1-k),1+4*(1-k),0);f(ZONE_R,0,0,.3*(1-k))}
+  if(mapOK){glmap.getSource('fx').setData({type:'FeatureCollection',features:F});updateZones(now)}
+  if(introT0!=null||growT0!=null||burstT0!=null||sonarOn())requestAnimationFrame(fxTick);else{fxRun=false;mapOK&&glmap.getSource('fx').setData({type:'FeatureCollection',features:[]})}}
+function startFx(){if(RM||fxRun)return;fxRun=true;requestAnimationFrame(fxTick)}
+/* a marker drawn at prototype size: the map runs at real pixels, its markers are scaled back up */
+function mkEl(w,h,html){const el=document.createElement('div');el.className='mk';el.style.width=w*scale+'px';el.style.height=h*scale+'px';
+  el.innerHTML=`<div class="mki" style="width:${w}px;height:${h}px;transform:scale(${scale})">${html}</div>`;return el}
+function styleMap(){
+  const name=['coalesce',['get','name:en'],''];
+  const P=(id,k,v)=>{try{glmap.setPaintProperty(id,k,v)}catch(e){}},L=(id,k,v)=>{try{glmap.setLayoutProperty(id,k,v)}catch(e){}};
+  for(const l of glmap.getStyle().layers){const id=l.id;
+    if(l.type==='background')P(id,'background-color','#f3eadb');
+    else if(l.type==='fill'){if(/water/.test(id))P(id,'fill-color','#cfe2dd');else if(/park|wood|grass|forest|green|cemetery|landcover/.test(id))P(id,'fill-color','#e4e6cc');
+      else if(/building/.test(id)){P(id,'fill-color','#ebdfcb');P(id,'fill-outline-color','#e0d2ba')}else if(/landuse|residential/.test(id))P(id,'fill-color','#efe5d3')}
+    else if(l.type==='line'){if(/water|river|stream|canal/.test(id))P(id,'line-color','#b9d4cf');else if(/casing|outline/.test(id))P(id,'line-color','#e5d6be');
+      else if(/rail|transit/.test(id))P(id,'line-color','#d8cab4');else if(/road|highway|street|path|bridge|tunnel|minor|major|motorway|trunk|primary|secondary|tertiary|service/.test(id))P(id,'line-color','#ffffff')}
+    else if(l.type==='symbol'&&l.layout&&l.layout['text-field']){if(/poi/.test(id)){L(id,'visibility','none');continue}
+      if(JSON.stringify(l.layout['text-field']).includes('name'))L(id,'text-field',name);P(id,'text-color','#8c7a64');P(id,'text-halo-color','#f6efe3')}}}
+function initMap(){
+  if(!window.maplibregl){toast('The map could not load · check your connection');return}
+  try{glmap=new maplibregl.Map({container:'gl',style:'https://tiles.openfreemap.org/styles/positron',center:CENTER,zoom:15.4,attributionControl:false,dragRotate:false,pitchWithRotate:false,touchPitch:false,keyboard:false})}
+  catch(e){console.warn(e);glmap=null;toast('The map could not load on this device');return}
+  glmap.touchZoomRotate.disableRotation();
+  glmap.once('style.load',styleMap);
+  glmap.once('style.load',()=>{mapOK=true;   /* style.load: zones show before every tile has arrived */
+    glmap.addSource('zone',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+    glmap.addLayer({id:'zone-fill',type:'fill',source:'zone',paint:{'fill-color':'#3e7d66','fill-opacity':['case',['get','in'],.24,['get','sel'],.17,['get','got'],.05,.1]}});
+    glmap.addLayer({id:'zone-line',type:'line',source:'zone',filter:['!',['get','in']],paint:{'line-color':'#3e7d66','line-opacity':['case',['get','sel'],.9,['get','got'],.3,.55],'line-width':['case',['get','sel'],1.8,1.2]}});
+    glmap.addLayer({id:'zone-in',type:'line',source:'zone',filter:['get','in'],paint:{'line-color':'#3e7d66','line-opacity':.95,'line-width':2.6}});
+    glmap.addSource('fx',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+    glmap.addLayer({id:'fx-fill',type:'fill',source:'fx',paint:{'fill-color':'#3e7d66','fill-opacity':['get','fo']}});
+    glmap.addLayer({id:'fx-line',type:'line',source:'fx',paint:{'line-color':'#3e7d66','line-opacity':['get','o'],'line-width':['get','w']}});
+    if(!RM){introT0=performance.now();startFx()}
+    updateZones();if(mode==='place'){showZone(true);updateZone()}});
+  const hide=()=>{if(mode==='map'){phone.classList.add('hideui');clearTimeout(hideT)}};
+  const later=()=>{clearTimeout(hideT);hideT=setTimeout(()=>phone.classList.remove('hideui'),1000)};
+  glmap.on('dragstart',hide);glmap.on('dragend',()=>{dragEndT=Date.now();later()});
+  glmap.on('zoomstart',e=>{if(e.originalEvent)hide()});glmap.on('zoomend',e=>{if(e.originalEvent)later()});
+  glmap.on('click',e=>{const t=e.originalEvent&&e.originalEvent.target;if(t&&t.closest&&t.closest('.mk'))return;if(mode==='place')closeSheets()});
+}
+function drawPins(popId){
+  if(!glmap)return;
+  MK.forEach(m=>m.remove());MK.length=0;
+  for(const p of PINS){let w,h,ox,oy,html;
+    if(p.photo){w=64;h=62;ox=32;oy=56;html=pinHTML(p)}
+    else if(p.booth){w=76;h=108;ox=35;oy=92;html=pinHTML({...p,x:0,y:0})}
+    else if(p.v===0){w=44;h=52;ox=22;oy=40;html=pinHTML({...p,tx:22,ty:40})}
+    else{w=64;h=64;ox=32;oy=60;html=`<div class="glow ${p.id===popId?'new':''}" style="left:-63px;top:-60px"></div>`+pinHTML({...p,tx:32,ty:60})}
+    const el=mkEl(w,h,html);p._el=el;
+    if(p.id===popId)el.querySelector('.pin').classList.add('pop');
+    el.addEventListener('click',ev=>{ev.stopPropagation();tapPin(p)});
+    MK.push(new maplibregl.Marker({element:el,anchor:'top-left',offset:[-ox*scale,-oy*scale]}).setLngLat([p.lng,p.lat]).addTo(glmap))}
+  if(popId)requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.glow.new')?.classList.remove('new')));
+  if(meMk)meMk.remove();
+  meMk=new maplibregl.Marker({element:mkEl(50,50,'<div id="me"></div>'),anchor:'center'}).setLngLat(ME).addTo(glmap);meMk.getElement().style.pointerEvents='none';
+}
+function tapPin(p){if(Date.now()-dragEndT<300)return;
+  if(p.booth)openSheet('#sEvent');else if(!(mode==='place'&&p===T))enterPlace(p)}   /* v3: collected stores open the same sheet */
+let toastT;function toast(t,big){const e=$('#toast');e.textContent=t;e.classList.toggle('big',!!big);e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),big?2200:1600)}
+let floatOpen=true,pan={x:0,y:0},mode='map',scale=1;const LAY={H:874,ty:0};
+function layoutFloat(){$('#float').style.display=floatOpen?'block':'none';$('#event').style.display=floatOpen?'none':'block';$('#picks').style.display=floatOpen?'none':'block';$('#locate').style.top=floatOpen?'calc(470px + var(--dy))':'calc(684px + var(--dy))'}
+$('#fx').addEventListener('click',e=>{e.stopPropagation();const f=$('#float');f.classList.add('fly');setTimeout(()=>{floatOpen=false;f.classList.remove('fly');layoutFloat();const p=$('#picks');p.classList.remove('bounce');void p.offsetWidth;p.classList.add('bounce')},350)});
+$('#card1').addEventListener('click',e=>{e.stopPropagation();openDetail()});
+function closeSheets(){document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'));$('#scrim').classList.remove('on');exitPlace();mode='map'}
+function openSheet(id){if(id==='#sEvent')renderEvent();closeSheets();$(id).classList.add('on');$('#scrim').classList.add('on');mode='sheet'}
+$('#event').addEventListener('click',()=>openSheet('#sEvent'));
+$('#picks').addEventListener('click',()=>openSheet('#sPicks'));
+$('#scrim').addEventListener('click',closeSheets);
+$('#xEvent').addEventListener('click',closeSheets);$('#xPicks').addEventListener('click',closeSheets);
+/* ---- WOC Taipei (test event) + Picks: famous Taipei cafés + i99 (the one real check-in) ---- */
+const TP=[
+ {n:'Simple Kaffa',k:'SK',booth:'A12',area:'Zhongzheng · Huashan',d:'Home of a World Barista Champion',c:'latte'},
+ {n:'Fika Fika Cafe',k:'FF',booth:'B07',area:'Zhongshan',d:'Nordic-style light roasts',c:'drip',got:true},
+ {n:'VWI by CHADWANG',k:'VW',booth:'C03',area:'Zhongshan',d:'By a World Brewers Cup champion',c:'espresso'},
+ {n:'Rufous Coffee',k:'RC',area:"Da'an",d:'Cozy pour-over classic',c:'drip',got:true},
+ {n:'The Normal',k:'TN',area:"Da'an",d:'Clean, minimal espresso bar',c:'espresso'},
+ {n:'GABEE.',k:'GA',area:'Zhongshan',d:'A latte-art landmark',c:'latte'},
+ {n:'i99 Coffee · Jingmei',k:'i99',area:'Wenshan · Jingmei',d:'Specialty coffee in Jingmei'}];
+const isGot=x=>x.pin?PINS.find(p=>p.id===x.pin).v>0:!!x.got;
+const stampEl=x=>{const p=x.pin&&PINS.find(q=>q.id===x.pin);return `<div class="st ${isGot(x)?'got':''}" data-n="${x.n}"><div class="av">${p&&p.photo?`<img src="${p.photo}" alt="">`:x.k}</div><small>${x.booth?'Booth '+x.booth:x.n.split(' · ')[0]}</small></div>`};
+function renderEvent(){
+  const booths=TP.filter(x=>x.booth),cafes=TP.filter(x=>!x.booth&&(x.pin||['Rufous Coffee','The Normal','GABEE.'].includes(x.n)));
+  const all=[...booths,...cafes],got=all.filter(isGot).length;
+  $('#evBooths').innerHTML=booths.map(stampEl).join('');$('#evCafes').innerHTML=cafes.map(stampEl).join('');
+  $('#evB').textContent=`${booths.filter(isGot).length}/${booths.length}`;$('#evC').textContent=`${cafes.filter(isGot).length}/${cafes.length}`;
+  $('#evFrac').textContent=`${got}/${all.length}`;$('#evArc').setAttribute('stroke-dasharray',`${got/all.length*169.6} 170`);
+  $('#evN').textContent=`${got} of ${all.length} stamps`;$('#evLeft').textContent=got>=all.length?'Explorer badge unlocked!':`${all.length-got} more to unlock the explorer badge`}
+function onStamp(n){const x=TP.find(t=>t.n===n);if(!x)return;
+  if(x.pin){const p=PINS.find(q=>q.id===x.pin);closeSheets();$('#detail').classList.remove('on');if(p.v===0)enterPlace(p);else toast(`${p.name}: stamp collected`);return}
+  toast(`${x.booth?'Booth '+x.booth+' · ':''}${x.n} · ${isGot(x)?'stamp collected':'visit to collect a stamp'}`)}
+$('#evBooths').addEventListener('click',e=>{const t=e.target.closest('.st');t&&onStamp(t.dataset.n)});
+$('#evCafes').addEventListener('click',e=>{const t=e.target.closest('.st');t&&onStamp(t.dataset.n)});
+const pcHTML=(tag,tt,ts,cup)=>`<div class="art">${CUPS[cup]}</div><span class="tag">${tag}</span><div class="tt">${tt}</div><div class="ts">${ts}</div>`;
+$('#card1').innerHTML=pcHTML("EDITOR'S PICKS",'Taipei coffee crawl','Picked by the Acaia team','latte');
+$('#card2').innerHTML=pcHTML('SEASONAL','Winter warmers','Spiced lattes around Taipei','togo');
+$('#card3').innerHTML=pcHTML('WOC TAIPEI','Expo booth guide','Hall 1 · 3 booths','espresso');
+$('#card2').addEventListener('click',e=>{e.stopPropagation();toast('Winter warmers: coming soon')});
+$('#card3').addEventListener('click',e=>{e.stopPropagation();openSheet('#sEvent')});
+function syncDots(row,dots){const i=Math.round(row.scrollLeft/312);dots.querySelectorAll('i').forEach((d,k)=>d.classList.toggle('on',k===i))}
+$('#fCards').addEventListener('scroll',()=>syncDots($('#fCards'),$('#fDots')),{passive:true});
+$('#sPicks .pkrow').addEventListener('scroll',()=>syncDots($('#sPicks .pkrow'),$('#sPicks .d3')),{passive:true});
+$('#pCard').innerHTML=pcHTML("EDITOR'S PICKS",'Taipei coffee crawl','6 classics + your test spot','latte');
+$('#sPicks .alt').innerHTML=pcHTML('SEASONAL','Winter warmers','Spiced lattes around Taipei','togo');
+$('#sPicks .alt2').innerHTML=pcHTML('WOC TAIPEI','Expo booth guide','Hall 1 · 3 booths','espresso');
+function openDetail(){
+  $('#dList').innerHTML=TP.map((x,i)=>{const p=x.pin&&PINS.find(q=>q.id===x.pin),g=isGot(x);
+    return `<div class="pi ${g?'got':''}" data-n="${x.n}"><span class="no">${i+1}</span><div class="th">${p&&p.photo?`<img src="${p.photo}" alt="">`:CUPS[x.c]}</div><div class="tx"><b>${x.n}</b><span class="ds">${x.d}</span><span class="mt">${x.area}${x.booth?' · Booth '+x.booth:''} · ${g?'Visited':'Not lit up yet'}</span></div></div>`}).join('');
+  $('#detail').scrollTop=0;$('#detail').classList.add('on')}
+$('#dList').addEventListener('click',e=>{const t=e.target.closest('.pi');if(!t)return;const x=TP.find(q=>q.n===t.dataset.n);if(x.pin)onStamp(x.n);else toast(`${x.n} · ${x.area} · not on the test map yet`)});
+$('#evMore').addEventListener('click',()=>toast('Event details: not designed yet'));
+$('#pCard').addEventListener('click',openDetail);
+$('#dBack').addEventListener('click',()=>$('#detail').classList.remove('on'));
+$('#dMap').addEventListener('click',()=>{$('#detail').classList.remove('on');closeSheets();glmap&&glmap.easeTo({center:CENTER,zoom:Z(),duration:700})});
+/* place: check-in zone, real location + simulate */
+let T=PINS.find(p=>p.target),inZone=false,simulated=false,gpsWatch=null,gps=null,gpsAsked=false;
+const HIDE=['#event','#picks','#locate','#float','#tab'];
+function enterPlace(p){closeSheets();T=p;mode='place';inZone=false;if(!RM)growT0=performance.now();
+  if(glmap)glmap.easeTo({center:[p.lng,p.lat],zoom:ZP(),offset:[0,-110*scale],duration:650});
+  const no=ALB().indexOf(p)+1;
+  $('#plName').textContent=p.name;$('#plArea').textContent=`${p.area} · Nangang, Taipei`;$('#plNo').textContent=`Postcard No. ${String(no).padStart(2,'0')} of ${PINS.length}`;
+  $('#ppv').innerHTML=`<div class="ph"><img src="${p.photo}" alt=""><img class="sk" src="${p.photo}" alt=""></div><i class="stp"></i>${PM}<span class="lk"></span>`;
+  showZone(true);$('#sPlace').classList.add('on');HIDE.forEach(s=>$(s).style.visibility='hidden');updateZone();
+  if(!gpsAsked)startGPS(true)}
+function exitPlace(){PINS.forEach(q=>{const e=q._el&&q._el.querySelector('.pcm');e&&e.classList.remove('near')});$('#sPlace').classList.remove('on');showZone(false);$('#demo').style.display='none';HIDE.forEach(s=>$(s).style.visibility='')}
+function showZone(on){
+  if(zlMk){zlMk.remove();zlMk=null}
+  if(!mapOK)return;
+  updateZones();
+  if(on){const el=document.createElement('div');el.className='mk zl';el.id='zl';
+    el.style.font=`500 ${12*scale}px Roboto,sans-serif`;el.style.padding=`${3*scale}px ${10*scale}px`;el.style.borderRadius=11*scale+'px';
+    zlMk=new maplibregl.Marker({element:el,anchor:'bottom',offset:[0,-4*scale]}).setLngLat(offsetLL([T.lng,T.lat],0,ZONE_R)).addTo(glmap)}}
+function updateZone(){updateZones();if(mode!=='place')return;
+  const d=dist(ME,[T.lng,T.lat]),was=inZone,got=T.v>0;inZone=d<=ZONE_R;
+  const sp=$('#sPlace');sp.classList.toggle('in',inZone&&!got);sp.classList.toggle('got',got);$('#ppv').classList.toggle('got',got);
+  $('#plChip').textContent=got?`COLLECTED · ${(T.got||'').toUpperCase()}`:inZone?'READY TO COLLECT':'NOT COLLECTED YET';
+  const pin=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`;
+  $('#plSub').innerHTML=pin+(got?`In your album · ${fmt(d)} away`:inZone?"You're inside the check-in zone":`${fmt(d)} away · check-in zone ${ZONE_R} m`);
+  const lk=$('#ppv .lk');if(lk)lk.textContent=got?'TAP TO VIEW':inZone?'READY':'LOCKED';
+  $('#ckBtn').textContent=got?'View postcard':inZone?'Collect postcard':`Walk ${fmt(d-ZONE_R)} closer to collect`;
+  const zl=$('#zl');if(zl){zl.classList.toggle('in',inZone&&!got);zl.textContent=got?`Collected · ${T.got}`:inZone?"You're in · collect now":`Check-in zone · ${fmt(d)} away`}
+  $('#demo').style.display=inZone||got?'none':'block';
+  PINS.forEach(q=>{const e=q._el&&q._el.querySelector('.pcm');e&&e.classList.toggle('near',q===T&&inZone&&!got)});
+  if(inZone&&!was&&!got){if(!RM)burstT0=performance.now();try{navigator.vibrate&&navigator.vibrate([30,60,30])}catch(e){}}
+  startFx()}
+function moveMe(to,ms,done){const from=ME.slice(),t0=performance.now();
+  (function f(t){const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    ME=[from[0]+(to[0]-from[0])*e,from[1]+(to[1]-from[1])*e];meMk&&meMk.setLngLat(ME);updateZones();if(k<1)requestAnimationFrame(f);else done&&done()})(t0)}
+$('#demo').addEventListener('click',()=>{$('#demo').style.display='none';simulated=true;moveMe(offsetLL([T.lng,T.lat],-16,-14),900,updateZone)});
+$('#ckBtn').addEventListener('click',()=>{if(T.v>0){viewPost(T);return}if(!inZone){toast(`Get within ${ZONE_R} m to collect`);return}openPost()});
+$('#ppv').addEventListener('click',()=>{if(T.v>0)viewPost(T);else toast(inZone?'Tap Collect postcard below':`Walk within ${ZONE_R} m to unlock this postcard`)});   /* v3: straight to the postcard (camera flow kept below, unused) */
+/* real location (watchPosition). Far from Kunyang → keep the demo spot */
+function startGPS(quiet){gpsAsked=true;
+  if(!navigator.geolocation){if(!quiet)toast('Location is not available here');return}
+  if(!quiet)toast('Finding your location…');
+  gpsWatch=navigator.geolocation.watchPosition(pos=>{const ll=[pos.coords.longitude,pos.coords.latitude],far=dist(ll,CENTER)>3000,first=!gps;gps={ll,far};
+      if(far){if(first&&!quiet)toast(`You're ${fmt(dist(ll,CENTER))} from Kunyang · showing the demo spot`);return}
+      if(!simulated){ME=ll;meMk&&meMk.setLngLat(ME);updateZones();if(first&&!quiet&&glmap)glmap.easeTo({center:ME,zoom:Z(),duration:700});updateZone()}},
+    err=>{if(gpsWatch!==null)navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null;
+      if(!quiet)toast(err.code===1?'Location is off · allow it in Settings':'Could not get your location')},
+    {enableHighAccuracy:true,maximumAge:5000,timeout:20000})}
+/* camera + cutout */
+const cam=$('#cam'),camv=$('#camv'),bigcup=$('#bigcup');
+/* in-browser AI background removal (img.ly, runs on the device; model ~40 MB, cached after first use) */
+const BG_URL='https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm';
+const BG_CFG={model:'isnet_quint8',output:{format:'image/png'}};
+let bgP=null,stream=null,busy=false,mineN=0,snapURL=null;const dl={};
+const loadBG=()=>bgP||(bgP=import(BG_URL).catch(e=>{bgP=null;throw e}));
+function onProg(k,cur,tot){dl[k]=[cur,tot];if(busy){const v=Object.values(dl),c=v.reduce((a,x)=>a+x[0],0),t=v.reduce((a,x)=>a+x[1],0);
+  if(t&&c<t*.995)$('#camHint').textContent=`Downloading AI model… ${Math.min(99,Math.round(c/t*100))}%`;else $('#camHint').textContent='AI cutting out…'}}
+function warmBG(){loadBG().then(m=>m.preload&&m.preload({...BG_CFG,progress:onProg})).catch(()=>{})}
+const MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+function setStamp(){const d=new Date(),[brand,branch]=T.name.toUpperCase().split(' · ');
+  $('#stampRing').textContent=`★ ${brand} ★ ${branch||'KUNYANG'} ★ TAIPEI`;$('#stampDay').textContent=`${MON[d.getMonth()]} ${d.getDate()}`;$('#stampYear').textContent=d.getFullYear();
+  $('#liveTag').textContent=`📍 ${T.name} · Taipei · ${MON[d.getMonth()][0]+MON[d.getMonth()].slice(1).toLowerCase()} ${d.getDate()}`}
+async function startCam(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return false;
+  try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1440}},audio:false});
+    if(!cam.classList.contains('on')){st.getTracks().forEach(t=>t.stop());return false}
+    stream=st;camv.srcObject=st;await camv.play().catch(()=>{});return true}catch(e){return false}}
+function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}camv.srcObject=null}
+function closeCam(){stopCam();busy=false;cam.className='';bigcup.classList.remove('photo')}
+function openCam(){snapURL=null;cam.className='on';busy=false;bigcup.classList.remove('photo');bigcup.innerHTML='';setStamp();
+  $('#camHint').textContent='Starting camera…';warmBG();
+  startCam().then(ok=>{if(!cam.classList.contains('on'))return;
+    if(ok){cam.classList.add('live');$('#camHint').textContent='Snap your cup'}
+    else{bigcup.innerHTML=CUPS.iced;$('#camHint').textContent='Tap the shutter to pick a photo'}})}
+$('#camx').addEventListener('click',closeCam);
+function flash(){const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
+/* crop the part of the picture that sits around the viewfinder, max 1024 px */
+function cropTo(src,sw,sh){const SH=LAY.H-174-(LAY.ob||0),s=Math.max(402/sw,SH/sh),ox=(sw-402/s)/2,oy=(sh-SH/s)/2;
+  const x=ox+21/s,y=oy+Math.max(0,120+LAY.ty)/s,w=360/s,h=440/s,k=Math.min(1,1024/Math.max(w,h));
+  const c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(src,x,y,w,h,0,0,c.width,c.height);return c}
+$('#shutter').addEventListener('click',()=>{if(busy)return;
+  if(stream&&camv.videoWidth){flash();camv.pause();cutout(cropTo(camv,camv.videoWidth,camv.videoHeight))}
+  else $('#pick').click()});
+$('#pick').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];e.target.value='';if(!file)return;
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{$('#snap').src=url;cam.classList.add('still');bigcup.innerHTML='';flash();cutout(cropTo(img,img.naturalWidth,img.naturalHeight))};
+  img.onerror=()=>toast('Could not open that photo');img.src=url});
+function keepSnap(c){const S=256,m=Math.min(c.width,c.height),t=document.createElement('canvas');t.width=t.height=S;
+  t.getContext('2d').drawImage(c,(c.width-m)/2,(c.height-m)/2,m,m,0,0,S,S);t.toBlob(b=>{if(b)snapURL=URL.createObjectURL(b)},'image/jpeg',.88)}
+async function cutout(canvas){busy=true;keepSnap(canvas);setTimeout(()=>{if(busy)cam.classList.add('scan')},250);$('#camHint').textContent='AI cutting out…';
+  const t0=Date.now();
+  try{const m=await loadBG();const blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',.92));
+    const out=await m.removeBackground(blob,{...BG_CFG,progress:onProg});
+    const url=await makeSticker(out);
+    await new Promise(r=>setTimeout(r,Math.max(0,1200-(Date.now()-t0))));
+    if(!busy)return;
+    const key='mine'+(++mineN);CUPS[key]=`<svg viewBox="0 0 64 64"><image href="${url}" x="0" y="0" width="64" height="64" preserveAspectRatio="xMidYMid meet"/></svg>`;
+    T.cup=key;bigcup.innerHTML=`<img src="${url}" alt="Your cup">`;bigcup.classList.add('photo');
+    stopCam();busy=false;cam.className='on cut';$('#camHint').textContent='Your sticker is ready!'}
+  catch(e){console.warn('cutout failed',e);if(!busy)return;stopCam();busy=false;
+    T.cup='iced';bigcup.classList.remove('photo');bigcup.innerHTML=CUPS.iced;cam.className='on cut';
+    $('#camHint').textContent=e&&e.message==='empty'?"Couldn't find a cup · here's a sample":"AI cutout unavailable · here's a sample"}}
+/* trim to the cup, add a thick white die-cut border */
+async function makeSticker(blob){
+  const bm=await createImageBitmap(blob),W=bm.width,H=bm.height;
+  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(bm,0,0);
+  const d=g.getImageData(0,0,W,H).data;let x0=W,y0=H,x1=-1,y1=-1,n=0;
+  for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2)if(d[(y*W+x)*4+3]>40){n++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  if(n*4<W*H*.02)throw new Error('empty');
+  const bw=x1-x0+2,bh=y1-y0+2,S=512,R=13,pad=R+8,k=Math.min((S-2*pad)/bw,(S-2*pad)/bh),dw=bw*k,dh=bh*k,dx=(S-dw)/2,dy=(S-dh)/2;
+  const sil=document.createElement('canvas');sil.width=sil.height=S;const sg=sil.getContext('2d');
+  sg.drawImage(bm,x0,y0,bw,bh,dx,dy,dw,dh);sg.globalCompositeOperation='source-in';sg.fillStyle='#fff';sg.fillRect(0,0,S,S);
+  const o=document.createElement('canvas');o.width=o.height=S;const og=o.getContext('2d');
+  for(const r of [R,R*.6])for(let i=0;i<28;i++){const a=i/28*Math.PI*2;og.drawImage(sil,Math.cos(a)*r,Math.sin(a)*r)}
+  og.drawImage(bm,x0,y0,bw,bh,dx,dy,dw,dh);
+  return URL.createObjectURL(await new Promise(r=>o.toBlob(r,'image/png')))}
+$('#skip').addEventListener('click',()=>{snapURL=null;stopCam();busy=false;bigcup.classList.remove('photo');cam.className='on cut';$('#camHint').textContent="No photo? Here's a café sticker";bigcup.innerHTML=CUPS.espresso;T.cup='espresso'});
+$('#paste').addEventListener('click',()=>{
+  const pr=phone.getBoundingClientRect(),br=$('#bigcup').getBoundingClientRect();
+  const fl=document.createElement('div');fl.id='flyer';fl.className='stk';fl.innerHTML=CUPS[T.cup];
+  fl.style.cssText=`left:${(br.left-pr.left)/scale}px;top:${(br.top-pr.top)/scale}px;width:${br.width/scale}px;height:${br.height/scale}px;transform:rotate(-7deg)`;
+  phone.appendChild(fl);closeCam();closeSheets();
+  const pt=glmap?glmap.project([T.lng,T.lat]):{x:201*scale,y:LAY.H/2*scale},zx=pt.x/scale,zy=pt.y/scale;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{fl.style.left=(zx-32)+'px';fl.style.top=(zy-60)+'px';fl.style.width='64px';fl.style.height='64px';fl.style.transform=`rotate(${T.rot}deg)`}));
+  setTimeout(()=>{fl.remove();T.v=1;T.today=true;{const d=new Date();T.got=`${MON[d.getMonth()][0]+MON[d.getMonth()].slice(1).toLowerCase()} ${d.getDate()}`}drawPins(T.id);confetti(zx,zy-30);toast(`${T.name} lit up! Sticker #${PINS.filter(p=>p.today).length}`,true);
+    const n=$('#avatar .n');n.style.display='block'},720)});
+/* v3: one postcard's back + front (used by the reveal and by the album viewer) */
+function fillPost(P,mon,dd,yy){const[brand,branch]=P.name.split(' · '),day=`${mon[0]+mon.slice(1).toLowerCase()} ${dd}`;
+  $('#pcFrom').textContent=branch||P.name;$('#pcNote').textContent=`Collected on ${day}, ${yy}`;
+  $('#pcTo1').textContent=P.name;$('#pcTo2').textContent=P.area||'Nangang';
+  $('#pmRing').textContent=`★ ${brand.toUpperCase()} ★ ${(branch||'KUNYANG').toUpperCase()} ★ TAIPEI`;$('#pmDay').textContent=`${mon} ${dd}`;$('#pmYear').textContent=yy;
+  ['#pcStampImg','#pcImg'].forEach(q=>$(q).src=P.photo);document.querySelectorAll('#pcard .sk img').forEach(i=>i.src=P.photo);
+  $('#pcCap').textContent=`${branch||'Kunyang'} · Taipei`;$('#pcT').textContent=P.name}
+/* album order = store number (s1…s10) */
+const ALB=()=>PINS.slice().sort((a,b)=>+a.id.slice(1)-+b.id.slice(1));
+function viewPost(P){if(postBusy)return;
+  const [m,dd]=(P.got||'Nov 30').split(' '),no=String(ALB().indexOf(P)+1).padStart(2,'0');
+  fillPost(P,m.toUpperCase(),+dd,2026);$('#pcS').textContent=`No. ${no} · Collected ${P.got}, 2026 · Tap to flip`;
+  const post=$('#post'),card=$('#pcard');post.className='on view stamped marked dev';card.className='flip';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>post.classList.add('show')))}
+function closeView(){const post=$('#post');post.classList.remove('show');setTimeout(()=>{if(post.classList.contains('view')){post.className='';$('#pcard').className=''}},420)}
+$('#pwrap').addEventListener('click',()=>{if($('#post').classList.contains('view'))$('#pcard').classList.toggle('flip')});
+$('#post .dim').addEventListener('click',()=>{if($('#post').classList.contains('view'))closeView()});
+$('#pclose').addEventListener('click',closeView);
+/* v3: collect the postcard */
+let postBusy=false;
+function openPost(){if(postBusy)return;postBusy=true;
+  const P=T,d=new Date(),mon=MON[d.getMonth()],day=`${mon[0]+mon.slice(1).toLowerCase()} ${d.getDate()}`;
+  const n=PINS.filter(p=>p.v>0).length+1,pad=String(n);
+  fillPost(P,mon,d.getDate(),d.getFullYear());$('#pcS').textContent=`Postcard #${pad} · ${day}, ${d.getFullYear()}`;
+  /* where the album (avatar) sits, measured from the card's centre */
+  $('#post').style.setProperty('--fx',(42-201)+'px');$('#post').style.setProperty('--fy',(60+LAY.ty+26-(LAY.H/2-57))+'px');
+  closeSheets();
+  const post=$('#post'),card=$('#pcard');post.className='on';card.className='';
+  const at=(ms,f)=>setTimeout(f,ms);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>post.classList.add('show')));     /* 1. slides in, back up */
+  at(750,()=>post.classList.add('stamped'));                                             /*    stamp goes on */
+  at(1250,()=>{post.classList.add('marked','jolt');try{navigator.vibrate&&navigator.vibrate(35)}catch(e){}});   /* 2. postmark slam */
+  at(2300,()=>card.classList.add('flip'));                                               /* 3. flip to the front */
+  at(3000,()=>post.classList.add('dev'));                                                /*    sketch develops into colour */
+  at(5200,()=>post.classList.add('away'));                                               /* 4. fly into the album */
+  at(5850,()=>{post.className='';card.className='';postBusy=false;
+    P.v=1;P.today=true;P.got=day;P.cup=P.cup||'togo';drawPins(P.id);updateZones();
+    const av=$('#avatar');av.classList.remove('bump');void av.offsetWidth;av.classList.add('bump');
+    const b=$('#avatar .n');b.textContent='+1';b.style.display='block';
+    toast(`Postcard #${pad} collected`,true)})}
+function confetti(x,y){const cols=['#3e7d66','#7cc6a4','#2f6b55','#b8e0cd','#ffffff'];
+  for(let i=0;i<18;i++){const c=document.createElement('span');c.className='conf';const a=Math.random()*Math.PI*2,d=40+Math.random()*50;
+    c.style.cssText=`left:${x}px;top:${y}px;background:${cols[i%5]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d-20}px`;phone.appendChild(c);setTimeout(()=>c.remove(),900)}}
+/* journal + sticker book */
+const LOG=[{d:3,c:'drip',t:'Home brew · V60'},{d:6,c:'drip',t:'Home brew · V60'},{d:10,c:'togo',t:'85°C · Jingwen St'},{d:12,c:'drip',t:'Home brew · V60'},{d:15,c:'drip',t:'Home brew · V60'},{d:18,c:'togo',t:'85°C · Jingwen St'},{d:21,c:'latte',t:'Starbucks · Jingxing Rd'},{d:24,c:'drip',t:'Home brew · V60'}];
+const TODAY=27,ROT=[-8,6,-4,9,-6,4,-10,7,-3];
+function entries(){const l=LOG.map(x=>({...x}));PINS.filter(p=>p.today).forEach(p=>l.push({d:TODAY,c:p.cup,t:p.name,fresh:true}));return l}
+function drawCal(){
+  const E=entries(),by={};E.forEach(x=>by[x.d]=x);let html='';
+  for(let i=0;i<6;i++)html+='<div class="day blank"></div>';
+  for(let d=1;d<=30;d++){const x=by[d];
+    html+=x?`<div class="day has ${d===TODAY?'today':''} ${x.fresh?'pop':''}" data-d="${d}"><span class="num">${d}</span><div class="stk" style="transform:rotate(${ROT[d%9]}deg)">${CUPS[x.c]}</div><i class="dot" style="background:${x.c==='drip'?'#b5a690':'var(--acc)'}"></i></div>`
+      :`<div class="day ${d===TODAY?'today':''}" data-d="${d}">${d}</div>`}
+  $('#calGrid').innerHTML=html;
+  $('#calGrid').onclick=ev=>{const c=ev.target.closest('.day[data-d]');if(!c)return;const x=by[c.dataset.d];toast(x?`Nov ${x.d} · ${x.t}`:`Nov ${c.dataset.d} · No coffee logged`)};
+}
+function drawBook(){
+  const list=ALB(),lit=list.filter(p=>p.v>0).length;
+  $('#bSub').textContent=`Kunyang, Taipei · ${lit} of ${list.length} postcards`;$('#bBar').style.width=(lit/list.length*100)+'%';
+  $('#cView .tabs span').textContent=`Taipei ${lit}`;
+  const slot=(p,i)=>{const no=String(i+1).padStart(2,'0');
+    if(!p)return `<div class="slot todo" aria-hidden="true"><div class="slv"></div></div>`;
+    return p.v>0?`<div class="slot ${p.today?'fresh':''}" data-id="${p.id}"><div class="slv">${p.today?'<span class="new">NEW</span>':''}<div class="pcx" style="--r:${p.rot*.6}deg"><img src="${p.photo}" alt="">${PM}</div></div><div class="nm">${p.name}</div><div class="mt">No. ${no} · ${p.got||'Collected'}</div></div>`
+      :`<div class="slot todo" data-id="${p.id}"><div class="slv"><div class="no"><i></i>No. ${no}</div></div><div class="nm">${p.name}</div><div class="mt">Visit to collect · ${fmt(dist(ME,[p.lng,p.lat]))}</div></div>`};
+  const pages=[];for(let i=0;i<list.length;i+=4)pages.push([0,1,2,3].map(k=>slot(list[i+k],i+k)).join(''));
+  $('#alb').innerHTML=pages.map((h,i)=>`<div class="apg"><div class="gr">${h}</div><span class="pn">${i+1} / ${pages.length}</span></div>`).join('');
+  $('#adots').innerHTML=pages.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
+  /* open on the page that holds the newest postcard */
+  const fresh=list.findIndex(p=>p.today);$('#alb').scrollLeft=fresh>=0?Math.floor(fresh/4)*382:0;albDots()}
+function albDots(){const i=Math.round($('#alb').scrollLeft/382);$('#adots').querySelectorAll('i').forEach((d,k)=>d.classList.toggle('on',k===i))}
+$('#alb').addEventListener('scroll',albDots,{passive:true});
+$('#alb').addEventListener('click',e=>{const t=e.target.closest('.slot[data-id]');if(!t)return;const p=PINS.find(q=>q.id===t.dataset.id);
+  if(p.v>0)viewPost(p);else toast(`${p.name} · ${fmt(dist(ME,[p.lng,p.lat]))} away · visit to collect`)});
+/* jar physics */
+const jar=$('#jar');let B=[],raf=0,last=0,gx=0;const R=27,G=1600;
+function fillJar(){
+  const E=entries();jar.querySelectorAll('.b').forEach(n=>n.remove());
+  const W=jar.clientWidth||284;
+  B=E.map((x,i)=>{const el=document.createElement('div');el.className='b';el.innerHTML=stk(x.c);jar.appendChild(el);
+    return{el,x:R+Math.random()*(W-2*R),y:-80-i*70,vx:(Math.random()-.5)*80,vy:0,a:ROT[i%9],va:(Math.random()-.5)*4}});
+  $('#jarN').textContent=`${E.length} cups · ${E.filter(x=>x.c!=='drip').length} café visits`;
+}
+function step(t){
+  const dt=Math.min(.033,(t-(last||t))/1000);last=t;
+  const W=jar.clientWidth,H=jar.clientHeight;
+  for(const b of B){b.vy+=G*dt;b.vx+=gx*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.a+=b.va*dt;b.va*=.985}
+  for(let k=0;k<3;k++){
+    for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const p=B[i],q=B[j];let dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||.01;
+      if(d<2*R){const o=(2*R-d)/2,nx=dx/d,ny=dy/d;p.x-=nx*o;p.y-=ny*o;q.x+=nx*o;q.y+=ny*o;
+        const rv=(q.vx-p.vx)*nx+(q.vy-p.vy)*ny;if(rv<0){const im=-(1.3)*rv/2;p.vx-=im*nx;p.vy-=im*ny;q.vx+=im*nx;q.vy+=im*ny;p.va-=rv*.01;q.va+=rv*.01}}}
+    for(const b of B){
+      if(b.x<R){b.x=R;b.vx=Math.abs(b.vx)*.4}
+      if(b.x>W-R){b.x=W-R;b.vx=-Math.abs(b.vx)*.4}
+      if(b.y>H-R){b.y=H-R;if(b.vy>0)b.vy=-b.vy*.28;b.vx*=.9;b.va=b.va*.8+b.vx*.002}
+      if(b.y<-300){b.y=-300;b.vy=0}
+    }}
+  for(const b of B)b.el.style.transform=`translate(${b.x-32}px,${b.y-32}px) rotate(${b.a}deg)`;
+  raf=requestAnimationFrame(step);
+}
+function startJar(){cancelAnimationFrame(raf);last=0;fillJar();raf=requestAnimationFrame(step)}
+function stopJar(){cancelAnimationFrame(raf);raf=0}
+function shake(power=1){for(const b of B){b.vx+=(Math.random()-.5)*900*power;b.vy-=(350+Math.random()*700)*power;b.va+=(Math.random()-.5)*14*power}
+  jar.classList.remove('wig');void jar.offsetWidth;jar.classList.add('wig');try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}
+let motionAsked=false;
+$('#shake').addEventListener('click',()=>{shake();
+  if(!motionAsked){motionAsked=true;try{const D=window.DeviceMotionEvent;if(D&&typeof D.requestPermission==='function')D.requestPermission().catch(()=>{})}catch(e){}}});
+let lastShake=0;
+try{addEventListener('devicemotion',e=>{if(!raf)return;const a=e.accelerationIncludingGravity;if(!a)return;
+  gx=Math.max(-1,Math.min(1,-(a.x||0)/9.8))*900;
+  const m=Math.hypot(a.x||0,a.y||0,a.z||0);const now=Date.now();if(m>22&&now-lastShake>350){lastShake=now;shake(Math.min(1.6,(m-15)/12))}})}catch(e){}
+let jd=null;
+jar.addEventListener('pointerdown',e=>{jd={x:e.clientX,y:e.clientY};jar.setPointerCapture(e.pointerId)});
+jar.addEventListener('pointermove',e=>{if(!jd)return;const dx=(e.clientX-jd.x)/scale,dy=(e.clientY-jd.y)/scale;jd={x:e.clientX,y:e.clientY};
+  for(const b of B){b.vx+=dx*14;b.vy+=dy*14-Math.abs(dx)*4}});
+jar.addEventListener('pointerup',()=>jd=null);jar.addEventListener('pointercancel',()=>jd=null);
+function showView(v){$('#book').scrollTop=0;document.querySelectorAll('#book .seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  $('#book h2').textContent=v==='c'?'My Postcards':'My Coffee Journal';
+  $('#jView').style.display=v==='j'?'block':'none';$('#cView').style.display=v==='c'?'block':'none';
+  if(v==='j'){drawCal();startJar()}else{stopJar();drawBook()}}
+document.querySelectorAll('#book .seg button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.v)));
+$('#avatar').addEventListener('click',()=>{$('#book').classList.add('on');$('#avatar .n').style.display='none';$('#book').scrollTop=0;setTimeout(()=>showView('c'),120)});
+$('#bBack').addEventListener('click',()=>{$('#book').classList.remove('on');stopJar()});
+/* map gestures are handled by MapLibre (see initMap) */
+let hideT;
+$('#locate').addEventListener('click',()=>{
+  if(gpsWatch===null&&navigator.geolocation){startGPS(false);if(!gps)return}
+  if(gps&&!gps.far){simulated=false;ME=gps.ll;meMk&&meMk.setLngLat(ME)}else if(gps&&gps.far)toast(`You're ${fmt(dist(gps.ll,CENTER))} from Kunyang · showing the demo spot`);
+  glmap&&glmap.easeTo({center:ME,zoom:Z(),duration:600})});
+$('#search').addEventListener('click',()=>{/* temporary diagnostic: what iOS reports for the screen edges */
+  const cs=getComputedStyle($('#sa')),app=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+  toast(`top ${parseFloat(cs.paddingTop)||0} · bottom ${parseFloat(cs.paddingBottom)||0} · ${innerWidth}×${innerHeight} · ${app?'app':'browser'}`,true)});
+document.querySelectorAll('#tab .hit').forEach(h=>h.addEventListener('click',()=>{if(h.dataset.t!=='Explore')toast('Only the Explore tab is in this prototype')}));
+function reset(){stopJar();PINS.forEach((p,i)=>{for(const k in p)delete p[k];Object.assign(p,INIT[i])});T=PINS.find(p=>p.target);floatOpen=true;closeSheets();closeCam();document.querySelectorAll('.full').forEach(f=>f.classList.remove('on'));$('#avatar .n').style.display='none';
+  simulated=false;ME=(gps&&!gps.far)?gps.ll:START.slice();glmap&&glmap.jumpTo({center:CENTER,zoom:Z()});phone.classList.remove('hideui');drawPins();updateZones();layoutFloat()}
+$('#reset').addEventListener('click',reset);
+function fit(){const mob=innerWidth<=500,small=innerWidth<=860;let H=874,ty=0,bb=34,gap=46,visH=874;
+  if(mob){const wr=document.querySelector('.wrap'),de=document.documentElement,bd=document.body;
+    de.style.height=bd.style.height=wr.style.height='';
+    const app=navigator.standalone||matchMedia('(display-mode: standalone)').matches,portrait=innerHeight>=innerWidth;
+    const W=wr.clientWidth||innerWidth;
+    let Hp=innerHeight;
+    /* home-screen app with a see-through status bar: iOS reports a height that is short by the status bar → use the screen */
+    if(app&&portrait)Hp=Math.max(Hp,screen.height);
+    de.style.height=bd.style.height=wr.style.height=Hp+'px';
+    /* iOS 26 Safari: the page runs behind the floating toolbar, but fixed boxes stop above it → that difference is the toolbar */
+    const fb=$('#fixbox').offsetHeight||Hp,vis=app?Hp:Math.min(Hp,fb);
+    scale=W/402;H=Math.floor(Hp/scale);visH=Math.min(H,vis/scale);
+    const cs=getComputedStyle($('#sa'));let st=parseFloat(cs.paddingTop)||0,sb=parseFloat(cs.paddingBottom)||0;
+    ty=(st>0?st/scale:10)-54;
+    bb=sb>0&&visH>=H-1?sb/scale:(app?34:0);
+    gap=app?34:(bb>0?bb:12)}   /* tab bar: 34 pt above the screen bottom in the app, just above Safari's toolbar in the browser */
+  else{const vh=innerHeight-(small?0:48),vw=innerWidth-(small?0:48);scale=Math.min(small?9:1,vh/874,vw/402);visH=874}
+  LAY.ob=Math.max(0,H-visH);phone.style.setProperty('--ob',LAY.ob+'px');
+  LAY.H=H;LAY.ty=ty;phone.classList.toggle('real',mob);
+  phone.style.setProperty('--H',H+'px');phone.style.setProperty('--dy',(visH-874+(46-gap))+'px');phone.style.setProperty('--bb',bb+'px');phone.style.setProperty('--ty',ty+'px');
+  phone.style.transform=`scale(${scale})`;$('#stage').style.width=402*scale+'px';$('#stage').style.height=H*scale+'px';
+  const g=$('#gl');g.style.width=402*scale+'px';g.style.height=H*scale+'px';g.style.transform=`scale(${1/scale})`;
+  if(glmap){glmap.resize();drawPins();if(mode==='place'){showZone(true);updateZone()}}}
+initMap();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));addEventListener('pageshow',fit);
+if(window.visualViewport)visualViewport.addEventListener('resize',fit);
+fit();reset();setTimeout(fit,300);setTimeout(fit,1200);
+}
+</script>
+</body>
+</html>
