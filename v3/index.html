@@ -90,7 +90,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 #event .lbl{position:absolute;left:26px;top:47px;transform:translateX(-50%);background:var(--g);color:#fff;font:700 10px/17px Roboto,sans-serif;padding:0 7px;border-radius:9px;white-space:nowrap;box-shadow:0 2px 6px rgba(30,60,50,.25)}
 #event .dot{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--acc);border:1.5px solid #fff;left:43px;top:2px}
 #picks{left:28px;top:calc(680px + var(--dy));width:54px;height:70px}
-#picks .c{position:absolute;left:0;top:0;border-radius:13px;box-shadow:0 3px 12px rgba(60,40,20,.16);overflow:hidden}
+#picks .c{position:absolute;left:-2px;top:-4px;filter:drop-shadow(0 3px 6px rgba(60,40,20,.22))}   /* v3: cup character (pickcup.svg) */
 #picks .l{position:absolute;left:4px;top:42px;border-radius:8px;overflow:hidden;box-shadow:0 3px 12px rgba(60,40,20,.16)}
 #picks.bounce{animation:bounce .5s cubic-bezier(.2,1.8,.4,1)}
 @keyframes bounce{40%{transform:scale(1.18)}}
@@ -203,7 +203,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 #attr{position:absolute;left:14px;top:calc(130px + var(--ty));z-index:2;font:9px Roboto,sans-serif;color:rgba(90,70,50,.55);text-decoration:none;pointer-events:auto}
 /* check-in card (live text instead of a Figma picture) */
 /* v3 place sheet: the store's postcard sticks out of the top, info + one action below */
-#sPlace{height:calc(244px + var(--bb) + var(--ob));overflow:visible}
+#sPlace{height:calc(244px + var(--bb) + var(--ob));overflow:visible;transform:translateY(calc(100% + 80px))}   /* closed: push the sticking-out postcard off screen too */
+#sPlace.on{transform:none}
 #sPlace .grab{position:absolute;left:183px;top:10px;width:36px;height:5px;border-radius:3px;background:#dedede}
 #ppv{position:absolute;left:20px;top:-48px;width:172px;height:116px;padding:5px;background:#fff;border-radius:4px;box-shadow:0 10px 24px rgba(60,40,20,.25);transform:rotate(-3deg);cursor:pointer}
 #ppv .ph{position:relative;width:100%;height:100%;overflow:hidden;border-radius:2px;background:#fbf7f0;isolation:isolate}
@@ -454,7 +455,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
       <div id="avatar" class="abs ui tap"><img class="c round" src="avatar.png" width="52" height="52" alt=""><img class="l" src="lv.png" width="35" height="18" alt=""><span class="n">+1</span></div>
       <img id="search" class="abs tap" src="search.png" width="310" height="48" alt="">
       <div id="event" class="abs ui tap"><img class="c round" src="eventc.png" width="52" height="52" alt=""><span class="lbl">WOC Taipei</span><span class="dot"></span></div>
-      <div id="picks" class="abs ui tap"><img class="c" src="picksq.png" width="45" height="45" alt=""><img class="l" src="picksl.png" width="38" height="15" alt=""></div>
+      <div id="picks" class="abs ui tap"><img class="c" src="pickcup.svg" width="50" height="48" alt=""><img class="l" src="picksl.png" width="38" height="15" alt=""></div>
       <img id="locate" class="abs ui round tap" src="locate.png" width="48" height="48" alt="">
       <div id="float" class="ui fadeable">
         <img class="chip" src="chip.png" width="121" height="27" alt="">
