@@ -174,35 +174,30 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 .lm .rg img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;filter:grayscale(1) contrast(.9);opacity:.85;transition:filter .5s,opacity .5s}
 .lm.lit .rg img{filter:none;opacity:1}
 .lm .ck{position:absolute;right:-3px;top:-3px;width:20px;height:20px;border-radius:50%;background:var(--g);border:2px solid #fff;color:#fff;font:700 11px/16px Roboto,sans-serif;text-align:center}
-/* v3 postcard landmark: a small postcard standing on the map (未收集＝線稿／已收集＝彩色＋郵票＋郵戳) */
-.pin.pcm{left:0;top:0;width:84px;height:76px}
-.pcm .sh{position:absolute;left:29px;top:60px;width:26px;height:8px;border-radius:50%;background:rgba(40,30,20,.22);filter:blur(2px)}
-.pcm .tl{position:absolute;left:22px;bottom:-5px;width:10px;height:10px;background:#fff;transform:rotate(45deg);box-shadow:2px 2px 3px rgba(60,40,20,.15)}
-.pcm .card{position:absolute;left:15px;top:14px;width:54px;height:40px;padding:3px;background:#fff;border-radius:3px;box-shadow:0 2px 6px rgba(60,40,20,.22);transform:rotate(var(--r)) scale(.92);transform-origin:50% 100%;transition:transform .4s cubic-bezier(.2,1.6,.4,1),box-shadow .4s}
-.pcm .ph{position:relative;width:100%;height:100%;overflow:hidden;border-radius:1.5px;background:#fbf7f0;isolation:isolate}
+/* v3 postcard landmark — designer frames (frames/frame-N.svg, N = visits needed: 1·3·5·10·15·20·30·50)
+   box 60×64 · tail tip at (30,57) · photo window 7.6,17.84 → 44.65×28.49 (same in every frame)
+   layers: .pcm (zoom scale, no transition) › .fu (selected scale, springy) › .card (tilt + bob) › photo / frame / stamp / postmark */
+.pin.pcm{left:0;top:0;width:60px;height:64px;transform:scale(var(--zk,1));transform-origin:30px 57px}
+.pcm .fu,.pcm .card{position:absolute;inset:0;transform-origin:30px 57px}
+.pcm .fu{transition:transform .35s cubic-bezier(.2,1.5,.4,1)}
+.pcm.sel .fu{transform:scale(1.3)}
+.pcm .card{transform:rotate(var(--r)) scale(.92);transition:transform .4s cubic-bezier(.2,1.6,.4,1)}
+.pcm .fr{position:absolute;left:0;width:60px;pointer-events:none}
+.pcm .ph{position:absolute;left:7.1px;top:17.34px;width:45.65px;height:29.49px;overflow:hidden;border-radius:3.4px;background:#fbf7f0;isolation:isolate}
 /* pencil sketch = grey photo + its blurred negative in colour-dodge (the same trick as a "sketch" photo filter) */
 .pcm .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15);transition:filter .6s,opacity .6s}
 .pcm .ph img.sk{filter:grayscale(1) invert(1) blur(1.1px);mix-blend-mode:color-dodge}
 .pcm .ph::after{content:"";position:absolute;inset:0;background:rgba(247,239,227,.35);mix-blend-mode:multiply}
-.pcm .stp{position:absolute;right:5px;top:5px;width:10px;height:12px;border:1.2px dashed rgba(70,58,44,.6);border-radius:1px;background:rgba(255,255,255,.55)}
+.pcm .stp{position:absolute;left:42px;top:20.5px;width:7.5px;height:9px;border:1px dashed rgba(70,58,44,.6);border-radius:1px;background:rgba(255,255,255,.55)}
 .pcm .pm{display:none}
-.pcm.got .card{transform:rotate(var(--r)) translateY(-3px);box-shadow:0 6px 12px rgba(60,40,20,.3)}
+.pcm.got .card{transform:rotate(var(--r)) translateY(-2px)}
 .pcm.got .ph img{filter:none}.pcm.got .ph img.sk{opacity:0}.pcm.got .ph::after{display:none}
-.pcm.got .stp{border:1.5px dotted #fff;background:var(--g);box-shadow:0 0 0 .5px rgba(0,0,0,.15)}
-.pcm.got .pm{display:block;position:absolute;right:9px;top:4px;width:20px;height:20px;color:#26332e;opacity:.8}
-.pcm.got .sh{width:30px;left:27px;opacity:.8}
-/* ---- v3 visit depth (style D): the frame upgrades with visits — 1 white · 2 green double · 3–4 bronze ornate · 5+ gold + star ---- */
-.pcm.fr2 .card{padding:4px;box-shadow:inset 0 0 0 1px #fff,inset 0 0 0 2px var(--g),0 6px 12px rgba(60,40,20,.3)}
-.pcm.fr3 .card{padding:5px;background:#fffaf0;box-shadow:inset 0 0 0 1.5px #b0895a,inset 0 0 0 3px #fffaf0,inset 0 0 0 3.8px #b0895a,0 6px 12px rgba(60,40,20,.3)}
-.pcm.fr3 .cn{position:absolute;width:5px;height:5px;background:#b0895a;transform:rotate(45deg)}
-.pcm.fr4 .card{padding:5px;background:linear-gradient(135deg,#f8e58c,#c99a1e 38%,#fff4bd 52%,#b98a17 70%,#f0d26a);box-shadow:0 0 0 1px #a87c12,0 0 10px rgba(232,190,60,.75),0 6px 12px rgba(60,40,20,.3)}
-.pcm.fr4 .star{position:absolute;left:-7px;top:-8px;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c8,#e2b336 55%,#a87c12);color:#fff;font:900 10px/17px Roboto,sans-serif;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.3);font-style:normal}
+.pcm.got .stp{border:1.2px dotted #fff;background:var(--g);box-shadow:0 0 0 .5px rgba(0,0,0,.15)}
+.pcm.got .pm{display:block;position:absolute;left:30px;top:19px;width:15px;height:15px;color:#26332e;opacity:.8}
 
-/* v3: the map postcard you're standing at bobs, its shadow breathes */
+/* v3: the map postcard you're standing at bobs */
 .pcm.near .card{animation:mbob 1.4s ease-in-out infinite}
-.pcm.near .sh{animation:shb 1.4s ease-in-out infinite}
-@keyframes mbob{50%{transform:rotate(var(--r)) scale(1) translateY(-7px)}}
-@keyframes shb{50%{transform:scale(.7);opacity:.55}}
+@keyframes mbob{50%{transform:rotate(var(--r)) translateY(-6px)}}
 /* real map */
 #gl{position:absolute;left:0;top:0;width:402px;height:874px;transform-origin:0 0}
 .mk{cursor:pointer}.mki{position:absolute;left:0;top:0;transform-origin:0 0}
@@ -444,9 +439,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
     <h1>咖啡地圖 原型 v3</h1>
     <p>明信片收集版：每去一個地點，就收集到那裡的一張風景明信片。地點先用昆陽捷運站附近 500 m 內的 10 家便利商店（OpenStreetMap）。</p>
     <ol>
-      <li>地圖上的小明信片就是地標：線稿＋空郵票格＝還沒收集；彩色＋郵票＋郵戳＝已收集（示範先放了 2 張已收集）</li>
+      <li>地圖上的小明信片就是地標：線稿＋空郵票格＝還沒收集；彩色＋郵票＋郵戳＝已收集（示範先放了 8 張已收集）</li>
       <li>每家店都有 50 m 的打卡範圍（實線），一直顯示。打開地圖時範圍圈一個個長出來；點開一家，那圈會重新彈出，並有波紋從店往外傳；走進去的瞬間範圍圈閃一下、往外爆一圈，地圖上的明信片開始上下浮動</li>
-      <li>點任一張明信片 → 下方卡片顯示這張明信片（未收集／可收集／已收集三種狀態）和地點資訊；已收集的可按 View postcard 放大看</li><li>同一家店可以重複打卡（測試用）：已收集的店走進範圍後按 Check in again，地標的邊框會依造訪次數升級：1 次白框 → 2 次綠色雙框 → 3～4 次古銅裝飾框 → 5 次以上金框＋星章（示範資料各店造訪 0／1／2／3／5／7 次）</li><li>點一張線稿明信片 → 按「Simulate walking in」，或人真的走到店家 50 m 內 → Check in → 明信片滑進來（背面）→ 貼郵票、蓋郵戳 → 翻到正面、線稿顯影成彩色 → 飛進左上頭像（收集冊）</li>
+      <li>點任一張明信片 → 下方卡片顯示這張明信片（未收集／可收集／已收集三種狀態）和地點資訊；已收集的可按 View postcard 放大看</li><li>同一家店可以重複打卡（測試用）：已收集的店走進範圍後按 Check in again，地標的邊框依造訪次數換成設計稿（frames/frame-N.svg）：1 白框 → 3 綠線框 → 5 銅框＋菱形 → 10 銅框＋星 → 15 銀框＋卷草菱形 → 20 銀框＋卷草星 → 30 金框＋上下卷草 → 50 金框＋卷草星（示範資料各店造訪 0／0／1／3／5／10／15／20／30／50 次）</li><li>點開的店家地標會比旁邊的大 1.3 倍，並移到最上層，不會被重疊的地標蓋住；地圖放大時地標也跟著放大（店家視角約 1.55 倍，最大 2.2 倍），照片看得清楚</li><li>點一張線稿明信片 → 按「Simulate walking in」，或人真的走到店家 50 m 內 → Check in → 明信片滑進來（背面）→ 貼郵票、蓋郵戳 → 翻到正面、線稿顯影成彩色 → 飛進左上頭像（收集冊）</li>
       <li>右下定位鈕：開啟真實定位（離昆陽太遠時會留在示範位置）</li>
       <li>點左上頭像 → 明信片冊：每頁 2×2 個透明套袋，左右滑換頁；已收集的點開可放大、點一下翻面；剛收集的會標 NEW。上方可切回 Journal（行事曆＋咖啡罐）</li>
     </ol>
@@ -584,24 +579,25 @@ const ZONE_R=50;   /* check-in radius in metres (stores are 25–100 m apart, so
 const STORE_PHOTO='photos/store.jpg';   /* placeholder front for every postcard */
 const PINS=[
  {id:'s1',lng:121.5940408,lat:25.050243,rot:-5,name:'7-Eleven · Kunyang',area:'448 Zhongxiao E Rd Sec 6',target:true},
- {id:'s2',lng:121.593968,lat:25.050856,rot:4,name:'7-Eleven · Kunyang St',area:'Kunyang St · Nangang'},
- {id:'s3',lng:121.5941708,lat:25.0502456,rot:6,name:'FamilyMart · New Kunyang',area:'145 Kunyang St',v:3,got:'Nov 12',cup:'drip'},
- {id:'s4',lng:121.5941906,lat:25.0491456,rot:-3,name:'7-Eleven · Kunyang South',area:'Kunyang St · Nangang'},
- {id:'s5',lng:121.5923298,lat:25.0533189,rot:5,name:'7-Eleven · Kunyang North',area:'Nangang · Taipei',v:5,got:'Nov 8',cup:'espresso'},
- {id:'s6',lng:121.5920672,lat:25.0540037,rot:-6,name:'7-Eleven · Chenggong Rd',area:'Chenggong Rd Sec 1'},
- {id:'s7',lng:121.5890897,lat:25.0490771,rot:3,name:'7-Eleven · Xiongqiang',area:'276 Zhongxiao E Rd Sec 6',v:2,got:'Nov 18',cup:'togo'},
+ {id:'s2',lng:121.593968,lat:25.050856,rot:4,name:'7-Eleven · Kunyang St',area:'Kunyang St · Nangang',v:20,got:'Oct 2',cup:'latte'},
+ {id:'s3',lng:121.5941708,lat:25.0502456,rot:6,name:'FamilyMart · New Kunyang',area:'145 Kunyang St',v:5,got:'Nov 12',cup:'drip'},
+ {id:'s4',lng:121.5941906,lat:25.0491456,rot:-3,name:'7-Eleven · Kunyang South',area:'Kunyang St · Nangang',v:30,got:'Sep 14',cup:'togo'},
+ {id:'s5',lng:121.5923298,lat:25.0533189,rot:5,name:'7-Eleven · Kunyang North',area:'Nangang · Taipei',v:10,got:'Nov 8',cup:'espresso'},
+ {id:'s6',lng:121.5920672,lat:25.0540037,rot:-6,name:'7-Eleven · Chenggong Rd',area:'Chenggong Rd Sec 1',v:50,got:'Aug 30',cup:'drip'},
+ {id:'s7',lng:121.5890897,lat:25.0490771,rot:3,name:'7-Eleven · Xiongqiang',area:'276 Zhongxiao E Rd Sec 6',v:3,got:'Nov 18',cup:'togo'},
  {id:'s8',lng:121.5929112,lat:25.0545154,rot:-4,name:'Hi-Life · Chenggong Rd',area:'Chenggong Rd Sec 1'},
  {id:'s9',lng:121.5930695,lat:25.0545407,rot:5,name:'FamilyMart · Chenggong Rd',area:'Chenggong Rd Sec 1',v:1,got:'Nov 24',cup:'latte'},
- {id:'s10',lng:121.5897932,lat:25.0531854,rot:-5,name:'7-Eleven · Kunyang West',area:'Nangang · Taipei',v:7,got:'Nov 3',cup:'iced'}
+ {id:'s10',lng:121.5897932,lat:25.0531854,rot:-5,name:'7-Eleven · Kunyang West',area:'Nangang · Taipei',v:15,got:'Nov 3',cup:'iced'}
 ].map(p=>({v:0,photo:STORE_PHOTO,...p})).sort((a,b)=>b.lat-a.lat);   /* north first → southern cards sit on top */
 const INIT=PINS.map(p=>({...p}));
 const stk=(c,cls='')=>`<div class="stk ${cls}">${CUPS[c]}</div>`;
 const PM=`<svg class="pm" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="20" cy="20" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M-6 9q5-3 10 0t10 0M-6 15q5-3 10 0t10 0" transform="translate(28 8)" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`;
+/* v3 frames: [visits needed, top offset so every frame's tail tip lands on y=57] — 0 visits uses frame 1 as a pencil sketch */
+const FRAMES=[[50,.32],[30,.18],[20,.32],[15,.18],[10,3.32],[5,3.68],[3,9.24],[1,9.24]];
+const frameOf=v=>FRAMES.find(([n])=>v>=n)||FRAMES[FRAMES.length-1];
 function pinHTML(p){
-  if(p.photo){const v=p.v,got=v>0,lvl=!got?0:v>=5?4:v>=3?3:v>=2?2:1,cls=['','','fr2','fr3','fr4'][lvl];let inCard='';
-    if(lvl===3)inCard+=['left:-2px;top:-2px','right:-2px;top:-2px','left:-2px;bottom:-2px','right:-2px;bottom:-2px'].map(q=>`<i class="cn" style="${q}"></i>`).join('');
-    if(lvl===4)inCard+='<i class="star">★</i>';
-    return `<div class="pin pcm ${got?'got':''} ${cls}" style="--r:${p.rot}deg"><div class="sh"></div><div class="card"><i class="tl"></i><div class="ph"><img src="${p.photo}" alt=""><img class="sk" src="${p.photo}" alt=""></div><i class="stp"></i>${PM}${inCard}</div></div>`}
+  if(p.photo){const got=p.v>0,[n,top]=frameOf(p.v);
+    return `<div class="pin pcm ${got?'got':''} ${mode==='place'&&p===T?'sel':''}" style="--r:${p.rot}deg"><div class="fu"><div class="card"><div class="ph"><img src="${p.photo}" alt=""><img class="sk" src="${p.photo}" alt=""></div><img class="fr" src="frames/frame-${n}.svg" style="top:${top}px" alt=""><i class="stp"></i>${PM}</div></div></div>`}
   if(p.booth){const on=p.v>0,s=on?{b:[6,26,58],ph:5}:{b:[10.35,37.65,49.3],ph:4.25};const[bx,by,bs]=s.b,ps=bs-2*s.ph;
     return `<div class="pin booth ${on?'':'off'}" data-id="${p.id}" style="left:${p.x}px;top:${p.y}px"><div class="sh" style="left:${bx+bs/2-10}px;top:${by+bs+12}px;width:20px;height:7px"></div><div class="tail" style="left:${bx+bs/2-7}px;top:${by+bs-8}px"></div><div class="body" style="left:${bx}px;top:${by}px;width:${bs}px;height:${bs}px"></div><div class="ph" style="left:${bx+s.ph}px;top:${by+s.ph}px;width:${ps}px;height:${ps}px"><img src="photo.png" alt=""></div>${on?`<img class="fl" src="flag.png" style="left:${bx+40}px;top:${by-17}px" alt="">`:''}</div>`}
   if(p.v===0)return `<div class="pin dotp" data-id="${p.id}" style="left:${p.tx-22}px;top:${p.ty-40}px"><div class="t"></div><div class="b">${DOT}</div></div>`;
@@ -669,22 +665,27 @@ function initMap(){
     glmap.addLayer({id:'fx-fill',type:'fill',source:'fx',paint:{'fill-color':'#3e7d66','fill-opacity':['get','fo']}});
     glmap.addLayer({id:'fx-line',type:'line',source:'fx',paint:{'line-color':'#3e7d66','line-opacity':['get','o'],'line-width':['get','w']}});
     if(!RM){introT0=performance.now();startFx()}
-    updateZones();if(mode==='place'){showZone(true);updateZone()}});
+    setZk();updateZones();if(mode==='place'){showZone(true);updateZone()}});
   const hide=()=>{if(mode==='map'){phone.classList.add('hideui');clearTimeout(hideT)}};
   const later=()=>{clearTimeout(hideT);hideT=setTimeout(()=>phone.classList.remove('hideui'),1000)};
   glmap.on('dragstart',hide);glmap.on('dragend',()=>{dragEndT=Date.now();later()});
   glmap.on('zoomstart',e=>{if(e.originalEvent)hide()});glmap.on('zoomend',e=>{if(e.originalEvent)later()});
+  glmap.on('zoom',setZk);
   glmap.on('click',e=>{const t=e.originalEvent&&e.originalEvent.target;if(t&&t.closest&&t.closest('.mk'))return;if(mode==='place')closeSheets()});
 }
+/* v3: postcards grow as you zoom in (≈×1.55 at a store's zoom, max ×2.2) so the photo can be read */
+function setZk(){if(!glmap)return;const k=Math.max(.8,Math.min(2.2,Math.pow(2,(glmap.getZoom()-Z())*.35)));$('#gl').style.setProperty('--zk',k.toFixed(3))}
+/* v3: the store you opened is bigger than its neighbours and sits on top of any card it overlaps */
+function markSel(){PINS.forEach(q=>{if(!q._el||!q.photo)return;const on=mode==='place'&&q===T;q._el.style.zIndex=on?5:'';const e=q._el.querySelector('.pcm');e&&e.classList.toggle('sel',on)})}
 function drawPins(popId){
   if(!glmap)return;
   MK.forEach(m=>m.remove());MK.length=0;
   for(const p of PINS){let w,h,ox,oy,html;
-    if(p.photo){w=84;h=76;ox=42;oy=64;html=pinHTML(p)}
+    if(p.photo){w=60;h=64;ox=30;oy=57;html=pinHTML(p)}
     else if(p.booth){w=76;h=108;ox=35;oy=92;html=pinHTML({...p,x:0,y:0})}
     else if(p.v===0){w=44;h=52;ox=22;oy=40;html=pinHTML({...p,tx:22,ty:40})}
     else{w=64;h=64;ox=32;oy=60;html=`<div class="glow ${p.id===popId?'new':''}" style="left:-63px;top:-60px"></div>`+pinHTML({...p,tx:32,ty:60})}
-    const el=mkEl(w,h,html);p._el=el;
+    const el=mkEl(w,h,html);p._el=el;if(p.photo&&mode==='place'&&p===T)el.style.zIndex=5;
     if(p.id===popId)el.querySelector('.pin').classList.add('pop');
     el.addEventListener('click',ev=>{ev.stopPropagation();tapPin(p)});
     MK.push(new maplibregl.Marker({element:el,anchor:'top-left',offset:[-ox*scale,-oy*scale]}).setLngLat([p.lng,p.lat]).addTo(glmap))}
@@ -760,8 +761,8 @@ function enterPlace(p){closeSheets();T=p;mode='place';inZone=false;if(!RM)growT0
   $('#plName').textContent=p.name;$('#plArea').textContent=`${p.area} · Nangang, Taipei`;$('#plNo').textContent=`Postcard No. ${String(no).padStart(2,'0')} of ${PINS.length}`;
   $('#ppv').innerHTML=`<div class="ph"><img src="${p.photo}" alt=""><img class="sk" src="${p.photo}" alt=""></div><i class="stp"></i>${PM}<span class="lk"></span>`;
   showZone(true);$('#sPlace').classList.add('on');HIDE.forEach(s=>$(s).style.visibility='hidden');updateZone();
-  if(!gpsAsked)startGPS(true)}
-function exitPlace(){PINS.forEach(q=>{const e=q._el&&q._el.querySelector('.pcm');e&&e.classList.remove('near')});$('#sPlace').classList.remove('on');showZone(false);$('#demo').style.display='none';HIDE.forEach(s=>$(s).style.visibility='')}
+  markSel();if(!gpsAsked)startGPS(true)}
+function exitPlace(){PINS.forEach(q=>{const e=q._el&&q._el.querySelector('.pcm');e&&e.classList.remove('near')});mode='map';markSel();$('#sPlace').classList.remove('on');showZone(false);$('#demo').style.display='none';HIDE.forEach(s=>$(s).style.visibility='')}
 function showZone(on){
   if(zlMk){zlMk.remove();zlMk=null}
   if(!mapOK)return;

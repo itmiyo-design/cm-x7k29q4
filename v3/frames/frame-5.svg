@@ -1,0 +1,49 @@
+<svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g filter="url(#filter0_f_9669_61849)">
+<ellipse cx="30.2083" cy="54.8076" rx="9.20833" ry="3.25" fill="black" fill-opacity="0.2"/>
+</g>
+<use xlink:href="#stroke0_9669_61849" fill="url(#paint0_linear_9669_61849)"/>
+<mask id="stroke1_9669_61849" fill="white">
+<use xlink:href="#stroke0_9669_61849"/>
+</mask>
+<path d="M49.8477 9.55762C53.7136 9.55762 56.8477 12.6916 56.8477 16.5576V40.251C56.8477 44.117 53.7136 47.251 49.8477 47.251H33.75L30.792 52.8018C30.4217 53.4965 29.4259 53.4965 29.0557 52.8018L26.0977 47.251H10C6.13401 47.251 3 44.117 3 40.251V16.5576C3 12.6916 6.13401 9.55762 10 9.55762H49.8477ZM10.5996 14.1572C8.94279 14.1572 7.59963 15.5004 7.59961 17.1572V39.6504C7.59961 41.3072 8.94277 42.6504 10.5996 42.6504H49.248C50.9047 42.6502 52.248 41.3071 52.248 39.6504V17.1572C52.248 15.5005 50.9047 14.1574 49.248 14.1572H10.5996Z" stroke="#6B3F1C" mask="url(#stroke1_9669_61849)"/>
+<rect opacity="0.85" x="5.30078" y="11.8574" width="49.2481" height="33.0937" rx="4.8" stroke-width="0.6" stroke="#F3D2A8"/>
+<g filter="url(#filter1_d_9669_61849)">
+<use xlink:href="#stroke2_9669_61849" fill="url(#paint1_linear_9669_61849)"/>
+<mask id="stroke3_9669_61849" maskUnits="userSpaceOnUse" x="23.4531" y="0.557617" width="14" height="17" fill="black">
+<rect fill="white" x="23.4531" y="0.557617" width="14" height="17"/>
+<use xlink:href="#stroke2_9669_61849"/>
+</mask>
+<path d="M25.749 9.50138L29.7875 15.5592C30.1041 16.0341 30.8021 16.0341 31.1188 15.5592L35.1573 9.50138C35.3364 9.23266 35.3364 8.88258 35.1573 8.61386L31.1188 2.55608C30.8021 2.08109 30.1041 2.08109 29.7875 2.55608L25.749 8.61386C25.5698 8.88258 25.5698 9.23266 25.749 9.50138Z" stroke-width="2.4" stroke-linejoin="round" stroke="white" mask="url(#stroke3_9669_61849)"/>
+</g>
+<defs>
+<filter id="filter0_f_9669_61849" x="19.3" y="49.8576" width="21.816" height="9.9" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="0.85" result="effect1_foregroundBlur_9669_61849"/>
+</filter>
+<filter id="filter1_d_9669_61849" x="22.4141" y="0" width="16.0781" height="20.1152" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1"/>
+<feGaussianBlur stdDeviation="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.18 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_9669_61849"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_9669_61849" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_9669_61849" x1="10.6925" y1="15.8098" x2="41.2934" y2="53.4604" gradientUnits="userSpaceOnUse">
+<stop stop-color="#7A4A22"/>
+<stop offset="0.45" stop-color="#D9A066"/>
+<stop offset="0.55" stop-color="#E8B983"/>
+<stop offset="1" stop-color="#8C5A2B"/>
+</linearGradient>
+<linearGradient id="paint1_linear_9669_61849" x1="26.8817" y1="3.70047" x2="36.7718" y2="10.2939" gradientUnits="userSpaceOnUse">
+<stop stop-color="#7A4A22"/>
+<stop offset="0.42" stop-color="#D9A066"/>
+<stop offset="0.55" stop-color="#E8B983"/>
+<stop offset="1" stop-color="#8C5A2B"/>
+</linearGradient>
+<path id="stroke0_9669_61849" d="M49.8477 9.55762C53.7136 9.55762 56.8477 12.6916 56.8477 16.5576V40.251C56.8477 44.117 53.7136 47.251 49.8477 47.251H33.75L30.792 52.8018C30.4217 53.4965 29.4259 53.4965 29.0557 52.8018L26.0977 47.251H10C6.13401 47.251 3 44.117 3 40.251V16.5576C3 12.6916 6.13401 9.55762 10 9.55762H49.8477ZM10.5996 14.1572C8.94279 14.1572 7.59963 15.5004 7.59961 17.1572V39.6504C7.59961 41.3072 8.94277 42.6504 10.5996 42.6504H49.248C50.9047 42.6502 52.248 41.3071 52.248 39.6504V17.1572C52.248 15.5005 50.9047 14.1574 49.248 14.1572H10.5996Z"/>
+<path id="stroke2_9669_61849" d="M29.7875 2.55608C30.1041 2.08109 30.8021 2.08109 31.1188 2.55608L35.1573 8.61386C35.3364 8.88258 35.3364 9.23266 35.1573 9.50138L31.1188 15.5592C30.8021 16.0341 30.1041 16.0341 29.7875 15.5592L25.749 9.50138C25.5698 9.23266 25.5698 8.88258 25.749 8.61386L29.7875 2.55608Z"/>
+</defs>
+</svg>

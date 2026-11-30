@@ -1,0 +1,13 @@
+<svg width="60" height="55" viewBox="0 0 60 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_f_9672_23456)">
+<ellipse cx="30.2083" cy="49.25" rx="9.20833" ry="3.25" fill="black" fill-opacity="0.2"/>
+</g>
+<path d="M49.8477 4C53.7136 4 56.8477 7.13401 56.8477 11V34.6934C56.8477 38.5594 53.7136 41.6934 49.8477 41.6934H33.75L30.792 47.2441C30.4217 47.9389 29.4259 47.9389 29.0557 47.2441L26.0977 41.6934H10C6.13401 41.6934 3 38.5593 3 34.6934V11C3 7.13401 6.13401 4 10 4H49.8477ZM10.5996 8.59961C8.94279 8.59963 7.59963 9.94279 7.59961 11.5996V34.0928C7.59961 35.7496 8.94277 37.0928 10.5996 37.0928H49.248C50.9047 37.0926 52.248 35.7495 52.248 34.0928V11.5996C52.248 9.9429 50.9047 8.59981 49.248 8.59961H10.5996Z" fill="white"/>
+<defs>
+<filter id="filter0_f_9672_23456" x="19.3" y="44.3" width="21.816" height="9.9" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="0.85" result="effect1_foregroundBlur_9672_23456"/>
+</filter>
+</defs>
+</svg>
