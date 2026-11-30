@@ -351,6 +351,19 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 #explorer .lv15 .fm,#explorer .lv20 .fm,#explorer .lv30 .fm,#explorer .lv50 .fm{padding:4px}
 #explorer .xc .or{position:absolute;left:50%;top:-7px;width:13px;height:13px;transform:translateX(-50%);filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
 #explorer .xc .or.b{top:auto;bottom:-6px}
+/* Explorer · Badges tab */
+#explorer .bgh{display:flex;justify-content:space-between;align-items:baseline;margin:4px 0 12px}
+#explorer .bgh b{font:700 17px Inter,Roboto,sans-serif}#explorer .bgh span{font-size:13px;color:#7d8184}
+#explorer .bgg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 6px;margin-bottom:26px}
+#explorer .bd{text-align:center;cursor:pointer}
+#explorer .bd .ic{width:60px;height:60px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#5f9a83,#3e7d66 60%,#2f604e);box-shadow:0 2px 6px rgba(30,60,50,.25),inset 0 0 0 3px rgba(255,255,255,.18)}
+#explorer .bd .ic svg{width:28px;height:28px}
+#explorer .bd b{display:block;margin-top:7px;font:500 11px Inter,Roboto,sans-serif;color:#22262a;white-space:nowrap}
+#explorer .bd span{display:block;font-size:10px;color:#9a9ea0;margin-top:2px}
+#explorer .bd.todo .ic{background:#efefec;border:1.5px dashed #c9c9c4;box-shadow:none;box-sizing:border-box}
+#explorer .bd.todo .ic svg{opacity:.35}
+#explorer .bd.todo b{color:#8a8e90;font-weight:400}
+#explorer .bd .pr{width:34px;height:3px;border-radius:2px;background:#e2e2de;margin:4px auto 0;overflow:hidden}#explorer .bd .pr i{display:block;height:100%;background:var(--g)}
 #book{background:var(--cream);overflow-y:auto;color:var(--brown)}
 #book .top{position:sticky;top:0;background:var(--cream);padding:calc(58px + var(--ty)) 20px 10px;z-index:2}
 #book .bk{width:40px;height:40px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(60,40,20,.14);cursor:pointer;display:grid;place-items:center}
@@ -566,7 +579,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
         </div>
         <div class="xtab" role="tablist"><button type="button" class="on" data-x="p">Postcards</button><button type="button" data-x="b">Badges</button><button type="button" data-x="j">Journal</button></div>
         <div class="xv on" data-x="p"><div class="cities" id="xCities2"></div><div class="cc"><div class="cch"><b id="ccName"></b><span id="ccNum"></span></div><p class="ccd" id="ccDesc"></p><div class="ccb"><i id="ccBar"></i></div><div class="pg" id="xGrid"></div></div></div>
-        <div class="xv" data-x="b"><div class="soon">Badges · Café hopping and Brewing groups come next</div></div>
+        <div class="xv" data-x="b" id="xBadges"></div>
         <div class="xv" data-x="j"><div class="soon">Journal · month calendar and day log come next</div></div>
       </div>
       <div id="book" class="full">
@@ -1105,7 +1118,24 @@ function drawPostcards(){drawCities();const c=CITIES.find(c=>c.k===xCity),cards=
   $('#xGrid').querySelectorAll('.xc').forEach(el=>el.addEventListener('click',()=>{const d=cards[+el.dataset.i];
     if(d.v&&d.p)viewPost(d.p);else if(d.v)toast(`${c.name} postcards are demo data`);
     else if(d.p)toast(`Visit to collect · ${fmt(dist(ME,[d.p.lng,d.p.lat]))} away`);else toast(c.k==='tpe'?'Not on this map yet':`Visit ${c.name} to collect`)}))}
-function openExplorer(){const n=PINS.filter(p=>p.v>0).length;$('#xCafes').textContent=n;$('#xCards').textContent=n;xCity='tpe';drawPostcards();xTab('p');$('#explorer').scrollTop=0;$('#explorer').classList.add('on');$('#avatar .n').style.display='none'}
+/* Explorer · Badges tab — café counts are live (collected map stores), the rest is demo data */
+const BI=(d,c)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const BIC={pin:'<path d="M12 21s-6-5.4-6-10.5a6 6 0 0 1 12 0C18 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/>',cup:'<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M9 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/>',
+  city:'<path d="M4 20V10l5-3v13M9 20V5l6 3v12M15 20v-8l5 2v6M3 20h18"/>',stack:'<rect x="4" y="9" width="16" height="10" rx="2"/><path d="M6 6h12M8 3h8"/>',
+  heart:'<path d="M12 20s-7-4.3-8.6-8.4C2.3 8.6 4.2 5 7.6 5c2 0 3.2 1.1 4.4 2.6C13.2 6.1 14.4 5 16.4 5c3.4 0 5.3 3.6 4.2 6.6C19 15.7 12 20 12 20z"/>',ticket:'<path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/>',
+  moon:'<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>',island:'<path d="M3 19c3-2 6-2 9 0s6 2 9 0M12 17V8M12 8c-2-3-5-3-7-2M12 8c2-3 5-3 7-2M12 8c-1-2-1-4 1-5"/>',
+  drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',flame:'<path d="M12 21a6 6 0 0 0 6-6c0-4-3-6-4-10-2 2-3 4-3 6-1-1-1.5-2-1.5-3C7 10 6 12.5 6 15a6 6 0 0 0 6 6z"/>',
+  kettle:'<path d="M6 10h10l1 9H5z"/><path d="M16 12l4-3M9 10V7h4v3M8 7h6"/>',pour:'<path d="M5 6h14l-5 7v3h-4v-3z"/><path d="M9 20h6"/>',
+  shot:'<path d="M7 8h10l-1 8a3 3 0 0 1-3 3h-2a3 3 0 0 1-3-3z"/><path d="M17 10h1.5a2 2 0 0 1 0 4H16.5"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>'};
+function badgeGroups(){const n=PINS.filter(p=>p.v>0).length,reg=PINS.filter(p=>p.v>=5).length;
+  return [{t:'Café hopping',b:[['First Visit','pin',Math.min(n,1),1],['5 Cafés','cup',Math.min(n,5),5],['3 Cities','city',3,3],['10 Cafés','stack',Math.min(n,10),10],
+      ['Regular','heart',Math.min(reg,5),5,'5 visits at 5 cafés'],['Expo Visitor','ticket',0,1,'Check in at a coffee expo'],['Night Owl','moon',0,1,'Check in after 9 pm'],['Island Hopper','island',1,3,'Visit 3 islands']]},
+    {t:'Brewing',b:[['First Brew','drop',1,1],['7-day Streak','flame',7,7],['50 Brews','kettle',32,50],['Pour-over Pro','pour',0,1,'Log 20 pour-overs'],['Espresso Fan','shot',0,1,'Log 20 espressos'],['Early Bird','sun',0,1,'Brew before 7 am']]}]}
+function drawBadges(){$('#xBadges').innerHTML=badgeGroups().map(g=>{const got=g.b.filter(b=>b[2]>=b[3]).length;
+  return `<div class="bgh"><b>${g.t}</b><span>${got} / ${g.b.length}</span></div><div class="bgg">${g.b.map(([nm,ic,v,goal,how])=>{const ok=v>=goal;
+    return `<div class="bd ${ok?'':'todo'}" data-t="${ok?nm+' · earned':nm+' · '+(how||`${goal-v} more to go`)}"><div class="ic">${BI(BIC[ic],ok?'#fff':'#7d8184')}</div><b>${nm}</b>${!ok&&goal>1?`<span>${v}/${goal}</span>`:''}</div>`}).join('')}</div>`}).join('');
+  $('#xBadges').querySelectorAll('.bd').forEach(e=>e.addEventListener('click',()=>toast(e.dataset.t)))}
+function openExplorer(){const n=PINS.filter(p=>p.v>0).length;$('#xCafes').textContent=n;$('#xCards').textContent=n;xCity='tpe';drawPostcards();drawBadges();xTab('p');$('#explorer').scrollTop=0;$('#explorer').classList.add('on');$('#avatar .n').style.display='none'}
 document.querySelectorAll('#explorer .xtab button').forEach(b=>b.addEventListener('click',()=>xTab(b.dataset.x)));
 $('#avatar').addEventListener('click',openExplorer);
 $('#xClose').addEventListener('click',()=>$('#explorer').classList.remove('on'));
