@@ -37,7 +37,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 .phone{position:relative;width:402px;height:var(--H,874px);--H:874px;--dy:0px;--ty:0px;--bb:34px;--ob:0px;border-radius:52px;overflow:hidden;background:#f6efe3;box-shadow:0 0 0 10px #111,0 30px 60px rgba(0,0,0,.25);transform-origin:top left;user-select:none;-webkit-user-select:none;touch-action:none;font-family:Roboto,"Noto Sans TC",sans-serif}
 .phone img{display:block;-webkit-user-drag:none;pointer-events:none}.phone img.tap{pointer-events:auto}
 .abs{position:absolute}.tap{cursor:pointer}
-#map{position:absolute;left:0;top:0;width:402px;height:100%;overflow:hidden;background:#f3eadb}
+#map{position:absolute;left:0;top:0;width:402px;height:100%;overflow:hidden;background:#f1f1f1}
 #map.drag{transition:none;cursor:grabbing}
 #map>img{position:absolute;left:0;top:0}
 .glow{position:absolute;width:190px;height:190px;border-radius:50%;background:radial-gradient(closest-side,rgba(62,125,102,.28),rgba(62,125,102,.1) 60%,transparent);pointer-events:none;transition:opacity .8s,transform .8s}
@@ -86,7 +86,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 #avatar .l{position:absolute;left:9px;top:44px;border-radius:9px;overflow:hidden}
 #avatar .n{position:absolute;left:38px;top:-4px;background:#e5483f;color:#fff;font:700 10px Roboto,sans-serif;padding:1px 5px;border-radius:8px;border:2px solid #fff;display:none}
 #event{left:24px;top:calc(594px + var(--dy));width:60px;height:80px}
-#event .c{position:absolute;left:0;top:0}
+#event .c{position:absolute;left:-9px;top:-17px}   /* v3: woccup.svg (has its own shadow + dot); the blue circle lands where the old 52 px icon was */
+#event .dot{display:none}
 #event .lbl{position:absolute;left:26px;top:47px;transform:translateX(-50%);background:var(--g);color:#fff;font:700 10px/17px Roboto,sans-serif;padding:0 7px;border-radius:9px;white-space:nowrap;box-shadow:0 2px 6px rgba(30,60,50,.25)}
 #event .dot{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--acc);border:1.5px solid #fff;left:43px;top:2px}
 #picks{left:28px;top:calc(680px + var(--dy));width:54px;height:70px}
@@ -454,7 +455,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
       <img id="status" src="status.png" width="402" height="54" alt="">
       <div id="avatar" class="abs ui tap"><img class="c round" src="avatar.png" width="52" height="52" alt=""><img class="l" src="lv.png" width="35" height="18" alt=""><span class="n">+1</span></div>
       <img id="search" class="abs tap" src="search.png" width="310" height="48" alt="">
-      <div id="event" class="abs ui tap"><img class="c round" src="eventc.png" width="52" height="52" alt=""><span class="lbl">WOC Taipei</span><span class="dot"></span></div>
+      <div id="event" class="abs ui tap"><img class="c" src="woccup.svg" width="69" height="80" alt=""><span class="lbl">WOC Taipei</span><span class="dot"></span></div>
       <div id="picks" class="abs ui tap"><img class="c" src="pickcup.svg" width="50" height="48" alt=""><img class="l" src="picksl.png" width="38" height="15" alt=""></div>
       <img id="locate" class="abs ui round tap" src="locate.png" width="48" height="48" alt="">
       <div id="float" class="ui fadeable">
@@ -635,13 +636,14 @@ function styleMap(){
   const name=['coalesce',['get','name:en'],''];
   const P=(id,k,v)=>{try{glmap.setPaintProperty(id,k,v)}catch(e){}},L=(id,k,v)=>{try{glmap.setLayoutProperty(id,k,v)}catch(e){}};
   for(const l of glmap.getStyle().layers){const id=l.id;
-    if(l.type==='background')P(id,'background-color','#f3eadb');
-    else if(l.type==='fill'){if(/water/.test(id))P(id,'fill-color','#cfe2dd');else if(/park|wood|grass|forest|green|cemetery|landcover/.test(id))P(id,'fill-color','#e4e6cc');
-      else if(/building/.test(id)){P(id,'fill-color','#ebdfcb');P(id,'fill-outline-color','#e0d2ba')}else if(/landuse|residential/.test(id))P(id,'fill-color','#efe5d3')}
-    else if(l.type==='line'){if(/water|river|stream|canal/.test(id))P(id,'line-color','#b9d4cf');else if(/casing|outline/.test(id))P(id,'line-color','#e5d6be');
-      else if(/rail|transit/.test(id))P(id,'line-color','#d8cab4');else if(/road|highway|street|path|bridge|tunnel|minor|major|motorway|trunk|primary|secondary|tertiary|service/.test(id))P(id,'line-color','#ffffff')}
+    /* v3: black / white / grey map so the green zones and the postcards stand out */
+    if(l.type==='background')P(id,'background-color','#f1f1f1');
+    else if(l.type==='fill'){if(/water/.test(id))P(id,'fill-color','#d4d4d4');else if(/park|wood|grass|forest|green|cemetery|landcover/.test(id))P(id,'fill-color','#e6e6e6');
+      else if(/building/.test(id)){P(id,'fill-color','#e0e0e0');P(id,'fill-outline-color','#d2d2d2')}else if(/landuse|residential/.test(id))P(id,'fill-color','#ececec')}
+    else if(l.type==='line'){if(/water|river|stream|canal/.test(id))P(id,'line-color','#c6c6c6');else if(/casing|outline/.test(id))P(id,'line-color','#dadada');
+      else if(/rail|transit/.test(id))P(id,'line-color','#cbcbcb');else if(/road|highway|street|path|bridge|tunnel|minor|major|motorway|trunk|primary|secondary|tertiary|service/.test(id))P(id,'line-color','#ffffff')}
     else if(l.type==='symbol'&&l.layout&&l.layout['text-field']){if(/poi/.test(id)){L(id,'visibility','none');continue}
-      if(JSON.stringify(l.layout['text-field']).includes('name'))L(id,'text-field',name);P(id,'text-color','#8c7a64');P(id,'text-halo-color','#f6efe3')}}}
+      if(JSON.stringify(l.layout['text-field']).includes('name'))L(id,'text-field',name);P(id,'text-color','#7a7a7a');P(id,'text-halo-color','#f4f4f4')}}}
 function initMap(){
   if(!window.maplibregl){toast('The map could not load · check your connection');return}
   try{glmap=new maplibregl.Map({container:'gl',style:'https://tiles.openfreemap.org/styles/positron',center:CENTER,zoom:15.4,attributionControl:false,dragRotate:false,pitchWithRotate:false,touchPitch:false,keyboard:false})}
@@ -650,9 +652,8 @@ function initMap(){
   glmap.once('style.load',styleMap);
   glmap.once('style.load',()=>{mapOK=true;   /* style.load: zones show before every tile has arrived */
     glmap.addSource('zone',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
-    glmap.addLayer({id:'zone-fill',type:'fill',source:'zone',paint:{'fill-color':'#3e7d66','fill-opacity':['case',['get','in'],.24,['get','sel'],.17,['get','got'],.05,.1]}});
-    glmap.addLayer({id:'zone-line',type:'line',source:'zone',filter:['!',['get','in']],paint:{'line-color':'#3e7d66','line-opacity':['case',['get','sel'],.9,['get','got'],.3,.55],'line-width':['case',['get','sel'],1.8,1.2]}});
-    glmap.addLayer({id:'zone-in',type:'line',source:'zone',filter:['get','in'],paint:{'line-color':'#3e7d66','line-opacity':.95,'line-width':2.6}});
+    /* v3: zones are fill only (no outline); state = how strong the fill is */
+    glmap.addLayer({id:'zone-fill',type:'fill',source:'zone',paint:{'fill-color':'#3e7d66','fill-antialias':false,'fill-opacity':['case',['get','in'],.3,['get','sel'],.2,['get','got'],.07,.13]}});
     glmap.addSource('fx',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
     glmap.addLayer({id:'fx-fill',type:'fill',source:'fx',paint:{'fill-color':'#3e7d66','fill-opacity':['get','fo']}});
     glmap.addLayer({id:'fx-line',type:'line',source:'fx',paint:{'line-color':'#3e7d66','line-opacity':['get','o'],'line-width':['get','w']}});
