@@ -27,7 +27,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 .wrap{min-height:100vh;display:flex;gap:48px;align-items:center;justify-content:center;padding:24px}
-.notes{width:300px;flex:none}
+.notes{width:300px;flex:none;max-height:calc(100vh - 48px);overflow-y:auto}
 .notes h1{font-size:28px;line-height:1.15;margin:0 0 6px}
 .notes p{margin:0 0 16px;color:var(--muted)}
 .notes ol{padding-left:20px;margin:0 0 20px}.notes li{margin-bottom:8px}
@@ -175,10 +175,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 .lm.lit .rg img{filter:none;opacity:1}
 .lm .ck{position:absolute;right:-3px;top:-3px;width:20px;height:20px;border-radius:50%;background:var(--g);border:2px solid #fff;color:#fff;font:700 11px/16px Roboto,sans-serif;text-align:center}
 /* v3 postcard landmark: a small postcard standing on the map (未收集＝線稿／已收集＝彩色＋郵票＋郵戳) */
-.pin.pcm{left:0;top:0;width:64px;height:62px}
-.pcm .sh{position:absolute;left:19px;top:52px;width:26px;height:8px;border-radius:50%;background:rgba(40,30,20,.22);filter:blur(2px)}
+.pin.pcm{left:0;top:0;width:84px;height:76px}
+.pcm .sh{position:absolute;left:29px;top:60px;width:26px;height:8px;border-radius:50%;background:rgba(40,30,20,.22);filter:blur(2px)}
 .pcm .tl{position:absolute;left:22px;bottom:-5px;width:10px;height:10px;background:#fff;transform:rotate(45deg);box-shadow:2px 2px 3px rgba(60,40,20,.15)}
-.pcm .card{position:absolute;left:5px;top:6px;width:54px;height:40px;padding:3px;background:#fff;border-radius:3px;box-shadow:0 2px 6px rgba(60,40,20,.22);transform:rotate(var(--r)) scale(.92);transform-origin:50% 100%;transition:transform .4s cubic-bezier(.2,1.6,.4,1),box-shadow .4s}
+.pcm .card{position:absolute;left:15px;top:14px;width:54px;height:40px;padding:3px;background:#fff;border-radius:3px;box-shadow:0 2px 6px rgba(60,40,20,.22);transform:rotate(var(--r)) scale(.92);transform-origin:50% 100%;transition:transform .4s cubic-bezier(.2,1.6,.4,1),box-shadow .4s}
 .pcm .ph{position:relative;width:100%;height:100%;overflow:hidden;border-radius:1.5px;background:#fbf7f0;isolation:isolate}
 /* pencil sketch = grey photo + its blurred negative in colour-dodge (the same trick as a "sketch" photo filter) */
 .pcm .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15);transition:filter .6s,opacity .6s}
@@ -190,7 +190,31 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 .pcm.got .ph img{filter:none}.pcm.got .ph img.sk{opacity:0}.pcm.got .ph::after{display:none}
 .pcm.got .stp{border:1.5px dotted #fff;background:var(--g);box-shadow:0 0 0 .5px rgba(0,0,0,.15)}
 .pcm.got .pm{display:block;position:absolute;right:9px;top:4px;width:20px;height:20px;color:#26332e;opacity:.8}
-.pcm.got .sh{width:30px;left:17px;opacity:.8}
+.pcm.got .sh{width:30px;left:27px;opacity:.8}
+/* ---- v3 visit depth: six marker styles (A–F), switch with the pill on the map or the buttons on the left ---- */
+/* A / F: earlier postcards stacked underneath */
+.pcm .pk{position:absolute;left:15px;top:14px;width:54px;height:40px;padding:3px;background:#fff;border-radius:3px;box-shadow:0 1px 4px rgba(60,40,20,.28);transform-origin:50% 100%}
+.pcm .pk img{display:block;width:100%;height:100%;object-fit:cover;border-radius:1.5px;filter:saturate(.85) brightness(.97)}
+/* B: one small postmark per visit, kept on the white border */
+.pcm .pmx{position:absolute;width:14px;height:14px;color:#2f4f45;opacity:.6;pointer-events:none}
+/* C: paper edges peeking out under the card */
+.pcm.edge .card{box-shadow:var(--edge)!important}
+/* D / F: frame upgrades */
+.pcm.fr2 .card{padding:4px;box-shadow:inset 0 0 0 1px #fff,inset 0 0 0 2px var(--g),0 6px 12px rgba(60,40,20,.3)}
+.pcm.fr3 .card{padding:5px;background:#fffaf0;box-shadow:inset 0 0 0 1.5px #b0895a,inset 0 0 0 3px #fffaf0,inset 0 0 0 3.8px #b0895a,0 6px 12px rgba(60,40,20,.3)}
+.pcm.fr3 .cn{position:absolute;width:5px;height:5px;background:#b0895a;transform:rotate(45deg)}
+.pcm.fr4 .card{padding:5px;background:linear-gradient(135deg,#f8e58c,#c99a1e 38%,#fff4bd 52%,#b98a17 70%,#f0d26a);box-shadow:0 0 0 1px #a87c12,0 0 10px rgba(232,190,60,.75),0 6px 12px rgba(60,40,20,.3)}
+.pcm.fr4 .star{position:absolute;left:-7px;top:-8px;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c8,#e2b336 55%,#a87c12);color:#fff;font:900 10px/17px Roboto,sans-serif;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.3);font-style:normal}
+/* E: stamp-card strip along the bottom edge */
+.pcm.strip .card{top:6px;height:48px;padding:3px 3px 12px}
+.pcm .slots{position:absolute;left:3px;right:3px;bottom:2.5px;height:7px;display:flex;gap:2.5px;justify-content:center}
+.pcm .slots i{width:7px;height:7px;border:1px dashed #cbbba2;border-radius:1px;background:#fff}
+.pcm .slots i.on{border:1px solid var(--g);background:var(--g);box-shadow:inset 0 0 0 1px #fff}
+.pcm.done .slots i.on{border-color:#c99a1e;background:#e2b336}
+/* style switcher (prototype only) */
+#lmPill{position:absolute;right:16px;top:calc(118px + var(--ty));z-index:3;border:0;border-radius:14px;background:#fff;color:#2f3b36;font:700 11px Roboto,sans-serif;padding:6px 11px;box-shadow:0 2px 8px rgba(0,0,0,.14);cursor:pointer}
+#lmPill b{color:var(--g)}
+.notes .lmb{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}.notes .lmb button{min-height:36px;padding:6px 12px}.notes .lmb button.on{background:var(--g);color:#fff}
 /* v3: the map postcard you're standing at bobs, its shadow breathes */
 .pcm.near .card{animation:mbob 1.4s ease-in-out infinite}
 .pcm.near .sh{animation:shb 1.4s ease-in-out infinite}
@@ -234,6 +258,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 #ckBtn{position:absolute;left:20px;top:180px;width:362px;height:48px;border:0;border-radius:24px;background:#ececec;color:#a3a3a3;font:500 16px Roboto,sans-serif;cursor:pointer;transition:background .3s,color .3s}
 #sPlace.in #ckBtn{background:var(--g);color:#fff}
 #sPlace.got #ckBtn{background:#fff;color:var(--g);box-shadow:inset 0 0 0 1.5px var(--g)}
+#sPlace.got.in #ckBtn{background:var(--g);color:#fff;box-shadow:none}
 #demo{top:auto!important;bottom:calc(244px + var(--bb) + var(--ob) + 12px)}
 /* camera → AI cutout */
 #cam{position:absolute;inset:0;z-index:40;background:#111;display:none;color:#fff;font-family:"Noto Sans TC",Roboto,sans-serif}
@@ -438,10 +463,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
     <ol>
       <li>地圖上的小明信片就是地標：線稿＋空郵票格＝還沒收集；彩色＋郵票＋郵戳＝已收集（示範先放了 2 張已收集）</li>
       <li>每家店都有 50 m 的打卡範圍（實線），一直顯示。打開地圖時範圍圈一個個長出來；點開一家，那圈會重新彈出，並有波紋從店往外傳；走進去的瞬間範圍圈閃一下、往外爆一圈，地圖上的明信片開始上下浮動</li>
-      <li>點任一張明信片 → 下方卡片顯示這張明信片（未收集／可收集／已收集三種狀態）和地點資訊；已收集的可按 View postcard 放大看</li><li>點一張線稿明信片 → 按「Simulate walking in」，或人真的走到店家 50 m 內 → Check in → 明信片滑進來（背面）→ 貼郵票、蓋郵戳 → 翻到正面、線稿顯影成彩色 → 飛進左上頭像（收集冊）</li>
+      <li>點任一張明信片 → 下方卡片顯示這張明信片（未收集／可收集／已收集三種狀態）和地點資訊；已收集的可按 View postcard 放大看</li><li>同一家店可以重複打卡（測試用）：已收集的店走進範圍後按 Check in again，地標會依造訪次數變化。右上角「Marker A」可切換 A～F 六種方案</li><li>點一張線稿明信片 → 按「Simulate walking in」，或人真的走到店家 50 m 內 → Check in → 明信片滑進來（背面）→ 貼郵票、蓋郵戳 → 翻到正面、線稿顯影成彩色 → 飛進左上頭像（收集冊）</li>
       <li>右下定位鈕：開啟真實定位（離昆陽太遠時會留在示範位置）</li>
       <li>點左上頭像 → 明信片冊：每頁 2×2 個透明套袋，左右滑換頁；已收集的點開可放大、點一下翻面；剛收集的會標 NEW。上方可切回 Journal（行事曆＋咖啡罐）</li>
     </ol>
+    <p style="margin-bottom:8px"><b>地標方案（造訪深度）</b>：示範資料中各店造訪 0／1／2／3／5／7 次</p>
+    <div class="lmb" id="lmBtns"></div>
     <button id="reset" type="button">重新開始</button>
     <small>v3 打卡不再拍照；v2 的拍照／AI 去背程式還留在檔案裡，只是沒接進流程。v2 說明：拍照會開真的相機，拍到的杯子由 AI 在手機上去背（照片不會上傳）。第一次會下載約 40 MB 的模型，之後就很快。沒有相機時按快門可以改選照片；按 Skip 會用示意插圖。</small>
   </div>
@@ -451,6 +478,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
         <div id="gl"></div>
         <div id="pins" hidden></div>
       </div>
+      <button id="lmPill" type="button" class="ui fadeable"></button>
       <a id="attr" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap · OpenFreeMap</a>
       <img id="status" src="status.png" width="402" height="54" alt="">
       <div id="avatar" class="abs ui tap"><img class="c round" src="avatar.png" width="52" height="52" alt=""><img class="l" src="lv.png" width="35" height="18" alt=""><span class="n">+1</span></div>
@@ -577,20 +605,39 @@ const STORE_PHOTO='photos/store.jpg';   /* placeholder front for every postcard 
 const PINS=[
  {id:'s1',lng:121.5940408,lat:25.050243,rot:-5,name:'7-Eleven · Kunyang',area:'448 Zhongxiao E Rd Sec 6',target:true},
  {id:'s2',lng:121.593968,lat:25.050856,rot:4,name:'7-Eleven · Kunyang St',area:'Kunyang St · Nangang'},
- {id:'s3',lng:121.5941708,lat:25.0502456,rot:6,name:'FamilyMart · New Kunyang',area:'145 Kunyang St'},
+ {id:'s3',lng:121.5941708,lat:25.0502456,rot:6,name:'FamilyMart · New Kunyang',area:'145 Kunyang St',v:3,got:'Nov 12',cup:'drip'},
  {id:'s4',lng:121.5941906,lat:25.0491456,rot:-3,name:'7-Eleven · Kunyang South',area:'Kunyang St · Nangang'},
- {id:'s5',lng:121.5923298,lat:25.0533189,rot:5,name:'7-Eleven · Kunyang North',area:'Nangang · Taipei'},
+ {id:'s5',lng:121.5923298,lat:25.0533189,rot:5,name:'7-Eleven · Kunyang North',area:'Nangang · Taipei',v:5,got:'Nov 8',cup:'espresso'},
  {id:'s6',lng:121.5920672,lat:25.0540037,rot:-6,name:'7-Eleven · Chenggong Rd',area:'Chenggong Rd Sec 1'},
- {id:'s7',lng:121.5890897,lat:25.0490771,rot:3,name:'7-Eleven · Xiongqiang',area:'276 Zhongxiao E Rd Sec 6',v:1,got:'Nov 18',cup:'togo'},
+ {id:'s7',lng:121.5890897,lat:25.0490771,rot:3,name:'7-Eleven · Xiongqiang',area:'276 Zhongxiao E Rd Sec 6',v:2,got:'Nov 18',cup:'togo'},
  {id:'s8',lng:121.5929112,lat:25.0545154,rot:-4,name:'Hi-Life · Chenggong Rd',area:'Chenggong Rd Sec 1'},
  {id:'s9',lng:121.5930695,lat:25.0545407,rot:5,name:'FamilyMart · Chenggong Rd',area:'Chenggong Rd Sec 1',v:1,got:'Nov 24',cup:'latte'},
- {id:'s10',lng:121.5897932,lat:25.0531854,rot:-5,name:'7-Eleven · Kunyang West',area:'Nangang · Taipei'}
+ {id:'s10',lng:121.5897932,lat:25.0531854,rot:-5,name:'7-Eleven · Kunyang West',area:'Nangang · Taipei',v:7,got:'Nov 3',cup:'iced'}
 ].map(p=>({v:0,photo:STORE_PHOTO,...p})).sort((a,b)=>b.lat-a.lat);   /* north first → southern cards sit on top */
 const INIT=PINS.map(p=>({...p}));
 const stk=(c,cls='')=>`<div class="stk ${cls}">${CUPS[c]}</div>`;
 const PM=`<svg class="pm" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="20" cy="20" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M-6 9q5-3 10 0t10 0M-6 15q5-3 10 0t10 0" transform="translate(28 8)" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`;
+/* visit-depth marker styles */
+const LMS={A:'Stack',B:'Postmarks',C:'Paper edge',D:'Frame',E:'Stamp strip',F:'Hybrid'};
+let LM=((new URLSearchParams(location.search)).get('lm')||localStorage.getItem('v3lm')||'A').toUpperCase();if(!LMS[LM])LM='A';
+const STK=[[0,0,0],[-5,-3,-8],[5,-5,7],[-7,-7,-12],[6,-9,10]];
+const PMP=['left:-6px;top:-6px','right:-6px;bottom:-7px','left:-6px;bottom:-7px','left:17px;top:-8px','right:-8px;top:12px','right:13px;bottom:-9px'];
+const PMX=i=>PM.replace('class="pm"',`class="pmx" style="${PMP[(i-1)%6]};transform:rotate(${(i*47)%60-30}deg)"`);
+const EDGE=n=>{const l=[];for(let i=1;i<=n;i++)l.push(`${(i*1.1).toFixed(1)}px ${(i*1.7).toFixed(1)}px 0 ${i%2?'#ece5d8':'#fbf8f2'}`);l.push(`${n}px ${(n*1.7+4).toFixed(1)}px 9px rgba(60,40,20,.28)`);return l.join(',')};
 function pinHTML(p){
-  if(p.photo)return `<div class="pin pcm ${p.v>0?'got':''}" style="--r:${p.rot}deg"><div class="sh"></div><div class="card"><i class="tl"></i><div class="ph"><img src="${p.photo}" alt=""><img class="sk" src="${p.photo}" alt=""></div><i class="stp"></i>${PM}</div></div>`;
+  if(p.photo){const v=p.v,got=v>0,img=`<img src="${p.photo}" alt="">`;let cls='',before='',inCard='',style='';
+    const stack=n=>{let h='';for(let i=n-1;i>=1;i--){const[x,y,r]=STK[i];h+=`<div class="pk" style="transform:translate(${x}px,${y}px) rotate(${r+p.rot}deg)">${img}</div>`}return h};
+    const frame=l=>l>=4?'fr4':l>=3?'fr3':l>=2?'fr2':'';
+    if(got){
+      if(LM==='A')before=stack(Math.min(v,5));
+      if(LM==='B')for(let i=1;i<Math.min(v,7);i++)inCard+=PMX(i);
+      if(LM==='C'&&v>1){cls='edge';style=`;--edge:${EDGE(Math.min(v,6)-1)}`}
+      if(LM==='D')cls=frame(v>=5?4:v>=3?3:v>=2?2:1);
+      if(LM==='F'){before=stack(Math.min(v,3));if(v>=4)cls=frame(v>=6?4:3)}}
+    if(LM==='E'){cls='strip'+(v>=5?' done':'');inCard+=`<div class="slots">${[0,1,2,3,4].map(i=>`<i class="${i<v?'on':''}"></i>`).join('')}</div>`}
+    if(/fr3/.test(cls))inCard+=['left:-2px;top:-2px','right:-2px;top:-2px','left:-2px;bottom:-2px','right:-2px;bottom:-2px'].map(q=>`<i class="cn" style="${q}"></i>`).join('');
+    if(/fr4/.test(cls))inCard+='<i class="star">★</i>';
+    return `<div class="pin pcm lm${LM} ${got?'got':''} ${cls}" style="--r:${p.rot}deg${style}"><div class="sh"></div>${before}<div class="card"><i class="tl"></i><div class="ph">${img}<img class="sk" src="${p.photo}" alt=""></div><i class="stp"></i>${PM}${inCard}</div></div>`}
   if(p.booth){const on=p.v>0,s=on?{b:[6,26,58],ph:5}:{b:[10.35,37.65,49.3],ph:4.25};const[bx,by,bs]=s.b,ps=bs-2*s.ph;
     return `<div class="pin booth ${on?'':'off'}" data-id="${p.id}" style="left:${p.x}px;top:${p.y}px"><div class="sh" style="left:${bx+bs/2-10}px;top:${by+bs+12}px;width:20px;height:7px"></div><div class="tail" style="left:${bx+bs/2-7}px;top:${by+bs-8}px"></div><div class="body" style="left:${bx}px;top:${by}px;width:${bs}px;height:${bs}px"></div><div class="ph" style="left:${bx+s.ph}px;top:${by+s.ph}px;width:${ps}px;height:${ps}px"><img src="photo.png" alt=""></div>${on?`<img class="fl" src="flag.png" style="left:${bx+40}px;top:${by-17}px" alt="">`:''}</div>`}
   if(p.v===0)return `<div class="pin dotp" data-id="${p.id}" style="left:${p.tx-22}px;top:${p.ty-40}px"><div class="t"></div><div class="b">${DOT}</div></div>`;
@@ -618,7 +665,7 @@ function zk(p,now){let k=1;
   if(introT0!=null)k=eOut(clamp((now-introT0-PINS.indexOf(p)*70)/600));
   if(growT0!=null&&mode==='place'&&p===T)k=Math.min(k,eBack(clamp((now-growT0)/650)));
   return Math.max(k,.001)}
-const sonarOn=()=>mode==='place'&&T&&T.v===0&&!inZone;
+const sonarOn=()=>mode==='place'&&T&&!inZone;
 function fxTick(now){
   if(introT0!=null&&now-introT0>600+PINS.length*70)introT0=null;
   if(growT0!=null&&now-growT0>650)growT0=null;
@@ -669,7 +716,7 @@ function drawPins(popId){
   if(!glmap)return;
   MK.forEach(m=>m.remove());MK.length=0;
   for(const p of PINS){let w,h,ox,oy,html;
-    if(p.photo){w=64;h=62;ox=32;oy=56;html=pinHTML(p)}
+    if(p.photo){w=84;h=76;ox=42;oy=64;html=pinHTML(p)}
     else if(p.booth){w=76;h=108;ox=35;oy=92;html=pinHTML({...p,x:0,y:0})}
     else if(p.v===0){w=44;h=52;ox=22;oy=40;html=pinHTML({...p,tx:22,ty:40})}
     else{w=64;h=64;ox=32;oy=60;html=`<div class="glow ${p.id===popId?'new':''}" style="left:-63px;top:-60px"></div>`+pinHTML({...p,tx:32,ty:60})}
@@ -760,22 +807,23 @@ function showZone(on){
     zlMk=new maplibregl.Marker({element:el,anchor:'bottom',offset:[0,-4*scale]}).setLngLat(offsetLL([T.lng,T.lat],0,ZONE_R)).addTo(glmap)}}
 function updateZone(){updateZones();if(mode!=='place')return;
   const d=dist(ME,[T.lng,T.lat]),was=inZone,got=T.v>0;inZone=d<=ZONE_R;
-  const sp=$('#sPlace');sp.classList.toggle('in',inZone&&!got);sp.classList.toggle('got',got);$('#ppv').classList.toggle('got',got);
-  $('#plChip').textContent=got?`COLLECTED · ${(T.got||'').toUpperCase()}`:inZone?'READY TO COLLECT':'NOT COLLECTED YET';
+  const sp=$('#sPlace');sp.classList.toggle('in',inZone);sp.classList.toggle('got',got);$('#ppv').classList.toggle('got',got);
+  const vs=n=>`${n} visit${n>1?'s':''}`;
+  $('#plChip').textContent=got?(inZone?`VISIT ${T.v+1} READY`:`COLLECTED · ${vs(T.v).toUpperCase()}`):inZone?'READY TO COLLECT':'NOT COLLECTED YET';
   const pin=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`;
-  $('#plSub').innerHTML=pin+(got?`In your album · ${fmt(d)} away`:inZone?"You're inside the check-in zone":`${fmt(d)} away · check-in zone ${ZONE_R} m`);
+  $('#plSub').innerHTML=pin+(got?(inZone?"You're inside the zone · check in again":`${vs(T.v)} so far · ${fmt(d)} away`):inZone?"You're inside the check-in zone":`${fmt(d)} away · check-in zone ${ZONE_R} m`);
   const lk=$('#ppv .lk');if(lk)lk.textContent=got?'TAP TO VIEW':inZone?'READY':'LOCKED';
-  $('#ckBtn').textContent=got?'View postcard':inZone?'Collect postcard':`Walk ${fmt(d-ZONE_R)} closer to collect`;
-  const zl=$('#zl');if(zl){zl.classList.toggle('in',inZone&&!got);zl.textContent=got?`Collected · ${T.got}`:inZone?"You're in · collect now":`Check-in zone · ${fmt(d)} away`}
-  $('#demo').style.display=inZone||got?'none':'block';
-  PINS.forEach(q=>{const e=q._el&&q._el.querySelector('.pcm');e&&e.classList.toggle('near',q===T&&inZone&&!got)});
-  if(inZone&&!was&&!got){if(!RM)burstT0=performance.now();try{navigator.vibrate&&navigator.vibrate([30,60,30])}catch(e){}}
+  $('#ckBtn').textContent=got?(inZone?`Check in again · visit ${T.v+1}`:`Walk ${fmt(d-ZONE_R)} closer to check in again`):inZone?'Collect postcard':`Walk ${fmt(d-ZONE_R)} closer to collect`;
+  const zl=$('#zl');if(zl){zl.classList.toggle('in',inZone);zl.textContent=got?(inZone?"You're in · check in again":`Visited ${T.v}× · ${fmt(d)} away`):inZone?"You're in · collect now":`Check-in zone · ${fmt(d)} away`}
+  $('#demo').style.display=inZone?'none':'block';
+  PINS.forEach(q=>{const e=q._el&&q._el.querySelector('.pcm');e&&e.classList.toggle('near',q===T&&inZone)});
+  if(inZone&&!was){if(!RM)burstT0=performance.now();try{navigator.vibrate&&navigator.vibrate([30,60,30])}catch(e){}}
   startFx()}
 function moveMe(to,ms,done){const from=ME.slice(),t0=performance.now();
   (function f(t){const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
     ME=[from[0]+(to[0]-from[0])*e,from[1]+(to[1]-from[1])*e];meMk&&meMk.setLngLat(ME);updateZones();if(k<1)requestAnimationFrame(f);else done&&done()})(t0)}
 $('#demo').addEventListener('click',()=>{$('#demo').style.display='none';simulated=true;moveMe(offsetLL([T.lng,T.lat],-16,-14),900,updateZone)});
-$('#ckBtn').addEventListener('click',()=>{if(T.v>0){viewPost(T);return}if(!inZone){toast(`Get within ${ZONE_R} m to collect`);return}openPost()});
+$('#ckBtn').addEventListener('click',()=>{if(!inZone){toast(`Get within ${ZONE_R} m to check in`);return}openPost()});   /* v3: collected stores can be checked in again (testing) */
 $('#ppv').addEventListener('click',()=>{if(T.v>0)viewPost(T);else toast(inZone?'Tap Collect postcard below':`Walk within ${ZONE_R} m to unlock this postcard`)});   /* v3: straight to the postcard (camera flow kept below, unused) */
 /* real location (watchPosition). Far from Kunyang → keep the demo spot */
 function startGPS(quiet){gpsAsked=true;
@@ -876,7 +924,7 @@ function fillPost(P,mon,dd,yy){const[brand,branch]=P.name.split(' · '),day=`${m
 const ALB=()=>PINS.slice().sort((a,b)=>+a.id.slice(1)-+b.id.slice(1));
 function viewPost(P){if(postBusy)return;
   const [m,dd]=(P.got||'Nov 30').split(' '),no=String(ALB().indexOf(P)+1).padStart(2,'0');
-  fillPost(P,m.toUpperCase(),+dd,2026);$('#pcS').textContent=`No. ${no} · Collected ${P.got}, 2026 · Tap to flip`;
+  fillPost(P,m.toUpperCase(),+dd,2026);$('#pcS').textContent=`No. ${no} · ${P.v} visit${P.v>1?'s':''} · Tap to flip`;
   const post=$('#post'),card=$('#pcard');post.className='on view stamped marked dev';card.className='flip';
   requestAnimationFrame(()=>requestAnimationFrame(()=>post.classList.add('show')))}
 function closeView(){const post=$('#post');post.classList.remove('show');setTimeout(()=>{if(post.classList.contains('view')){post.className='';$('#pcard').className=''}},420)}
@@ -887,8 +935,8 @@ $('#pclose').addEventListener('click',closeView);
 let postBusy=false;
 function openPost(){if(postBusy)return;postBusy=true;
   const P=T,d=new Date(),mon=MON[d.getMonth()],day=`${mon[0]+mon.slice(1).toLowerCase()} ${d.getDate()}`;
-  const n=PINS.filter(p=>p.v>0).length+1,pad=String(n);
-  fillPost(P,mon,d.getDate(),d.getFullYear());$('#pcS').textContent=`Postcard #${pad} · ${day}, ${d.getFullYear()}`;
+  const first=P.v===0,k=P.v+1,n=PINS.filter(p=>p.v>0).length+1,pad=String(n);
+  fillPost(P,mon,d.getDate(),d.getFullYear());$('#pcS').textContent=first?`Postcard #${pad} · ${day}, ${d.getFullYear()}`:`Visit #${k} · ${day}, ${d.getFullYear()}`;
   /* where the album (avatar) sits, measured from the card's centre */
   $('#post').style.setProperty('--fx',(42-201)+'px');$('#post').style.setProperty('--fy',(60+LAY.ty+26-(LAY.H/2-57))+'px');
   closeSheets();
@@ -901,10 +949,10 @@ function openPost(){if(postBusy)return;postBusy=true;
   at(3000,()=>post.classList.add('dev'));                                                /*    sketch develops into colour */
   at(5200,()=>post.classList.add('away'));                                               /* 4. fly into the album */
   at(5850,()=>{post.className='';card.className='';postBusy=false;
-    P.v=1;P.today=true;P.got=day;P.cup=P.cup||'togo';drawPins(P.id);updateZones();
+    P.v=k;P.today=true;if(first)P.got=day;P.last=day;P.cup=P.cup||'togo';drawPins(P.id);updateZones();
     const av=$('#avatar');av.classList.remove('bump');void av.offsetWidth;av.classList.add('bump');
     const b=$('#avatar .n');b.textContent='+1';b.style.display='block';
-    toast(`Postcard #${pad} collected`,true)})}
+    toast(first?`Postcard #${pad} collected`:`${P.name.split(' · ')[1]||P.name} · visit ${k}`,true)})}
 function confetti(x,y){const cols=['#3e7d66','#7cc6a4','#2f6b55','#b8e0cd','#ffffff'];
   for(let i=0;i<18;i++){const c=document.createElement('span');c.className='conf';const a=Math.random()*Math.PI*2,d=40+Math.random()*50;
     c.style.cssText=`left:${x}px;top:${y}px;background:${cols[i%5]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d-20}px`;phone.appendChild(c);setTimeout(()=>c.remove(),900)}}
@@ -1025,7 +1073,15 @@ function fit(){const mob=innerWidth<=500,small=innerWidth<=860;let H=874,ty=0,bb
   if(glmap){glmap.resize();drawPins();if(mode==='place'){showZone(true);updateZone()}}}
 initMap();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));addEventListener('pageshow',fit);
 if(window.visualViewport)visualViewport.addEventListener('resize',fit);
-drawEvRing();fit();reset();setTimeout(fit,300);setTimeout(fit,1200);
+function setLM(x){LM=x;try{localStorage.setItem('v3lm',x)}catch(e){}
+  $('#lmPill').innerHTML=`Marker <b>${x}</b> · ${LMS[x]}`;document.querySelectorAll('#lmBtns button').forEach(b=>b.classList.toggle('on',b.dataset.k===x));
+  drawPins();if(mode==='place')updateZone()}
+$('#lmBtns').innerHTML=Object.keys(LMS).map(k=>`<button type="button" data-k="${k}">${k} ${LMS[k]}</button>`).join('');
+$('#lmBtns').addEventListener('click',e=>{const b=e.target.closest('button');b&&setLM(b.dataset.k)});
+$('#lmPill').addEventListener('click',()=>{const K=Object.keys(LMS);setLM(K[(K.indexOf(LM)+1)%K.length])});
+/* the phone frame clips with overflow:hidden; never let focus / scrollIntoView shift its contents */
+phone.addEventListener('scroll',()=>{phone.scrollTop=0;phone.scrollLeft=0});
+drawEvRing();fit();reset();setLM(LM);setTimeout(fit,300);setTimeout(fit,1200);
 }
 </script>
 </body>
