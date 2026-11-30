@@ -293,6 +293,34 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 .conf{position:absolute;z-index:46;width:8px;height:8px;border-radius:2px;pointer-events:none;animation:conf .8s ease-out forwards}
 @keyframes conf{to{transform:translate(var(--x),var(--y)) rotate(220deg);opacity:0}}
 /* sticker book */
+/* ---- v3 Explorer (personal page, replaces the postcard album) — ref: design-ref/B3·B4·B5 ---- */
+#explorer{background:#f3f3f1;overflow-y:auto;color:#22262a;font-family:Inter,Roboto,"Noto Sans TC",sans-serif}
+#explorer .xh{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:calc(55px + var(--ty)) 16px 10px;background:#f3f3f1}
+#explorer .xh h2{margin:0;font:700 18px Inter,Roboto,sans-serif;letter-spacing:-.2px}
+#explorer .xb{width:36px;height:36px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;padding:0}
+#xClose{background:#22282b}
+#xSaved{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+#explorer .xpc{margin:10px 16px 0;background:#fff;border-radius:16px;padding:14px;display:flex;gap:14px}
+#explorer .pav{position:relative;flex:none;width:112px;height:152px;border-radius:10px;background:#ECAC44;display:grid;place-items:center;overflow:hidden}
+#explorer .pav img{width:78px;height:auto;margin-top:-18px}
+#explorer .pav button{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);border:0;border-radius:11px;background:#fff;font:500 12px Inter,Roboto,sans-serif;color:#22262a;padding:4px 13px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+#explorer .pin2{flex:1;min-width:0}
+#explorer .pnm{font:700 22px Inter,Roboto,sans-serif;letter-spacing:-.3px;margin:2px 0 8px}
+#explorer .prow{display:flex;align-items:center;gap:6px}
+#explorer .ttl{background:#eeeeea;border-radius:11px;font:500 12px Inter,Roboto,sans-serif;padding:4px 9px;margin-right:2px;white-space:nowrap}
+#explorer .pb{width:22px;height:22px;border-radius:50%;background:#d8d8d3;display:grid;place-items:center;font-size:12px}
+#explorer .pb.on{background:var(--g);color:#fff}
+#explorer .lvl{display:flex;align-items:center;gap:8px;margin-top:10px;font:700 11px Inter,Roboto,sans-serif}
+#explorer .xp{width:66px;height:5px;border-radius:3px;background:#e2e2de;overflow:hidden}#explorer .xp i{display:block;height:100%;background:var(--g);border-radius:3px}
+#explorer .lvl span{font-weight:400;color:#8a8e90;font-size:10px}
+#explorer .xsts{display:flex;gap:6px;margin-top:14px}
+#explorer .xst{flex:1;border:1px solid #dcdcd8;border-radius:8px;padding:7px 8px 6px}
+#explorer .xst b{display:block;font:700 16px Inter,Roboto,sans-serif}#explorer .xst span{font-size:10px;color:#8a8e90}
+#explorer .xtab{display:flex;margin:20px 16px 0;padding:4px;background:#e6e6e2;border-radius:12px}
+#explorer .xtab button{flex:1;border:0;background:none;border-radius:9px;padding:8px 0;font:400 14px Inter,Roboto,sans-serif;color:#7d8184;cursor:pointer;transition:background .2s,color .2s}
+#explorer .xtab button.on{background:#fff;color:#22262a;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+#explorer .xv{display:none;padding:16px 16px 120px}#explorer .xv.on{display:block}
+#explorer .soon{margin-top:10px;border:1.5px dashed #d2d2cd;border-radius:16px;padding:40px 20px;text-align:center;color:#9a9ea0;font-size:13px}
 #book{background:var(--cream);overflow-y:auto;color:var(--brown)}
 #book .top{position:sticky;top:0;background:var(--cream);padding:calc(58px + var(--ty)) 20px 10px;z-index:2}
 #book .bk{width:40px;height:40px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(60,40,20,.14);cursor:pointer;display:grid;place-items:center}
@@ -491,6 +519,26 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
       <div id="detail" class="full"><div class="hero"><button class="bk" id="dBack" type="button" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3e7d66" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
           <span class="pill">EDITOR'S PICKS · TAIPEI</span><h2>Taipei coffee crawl</h2><p>Six Taipei classics plus your test spot, picked by the Acaia team.</p></div>
         <div id="dList"></div><button class="cta" id="dMap" type="button">Show on map</button></div>
+      <div id="explorer" class="full">
+        <div class="xh">
+          <button class="xb" id="xClose" type="button" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          <h2>Explorer</h2>
+          <button class="xb" id="xSaved" type="button" aria-label="Saved places"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z" fill="#e5487a"/></svg></button>
+        </div>
+        <div class="xpc">
+          <div class="pav"><img src="mug.png" alt=""><button type="button" id="xChange">Change</button></div>
+          <div class="pin2">
+            <div class="pnm">June</div>
+            <div class="prow"><span class="ttl">Café Wanderer</span><i class="pb on">★</i><i class="pb on">☕</i><i class="pb"></i></div>
+            <div class="lvl">Lv.4 <div class="xp"><i style="width:62%"></i></div><span>620/1000 XP</span></div>
+            <div class="xsts"><div class="xst"><b id="xCities">3</b><span>Cities</span></div><div class="xst"><b id="xCafes">7</b><span>Cafés</span></div><div class="xst"><b id="xCards">7</b><span>Postcards</span></div></div>
+          </div>
+        </div>
+        <div class="xtab" role="tablist"><button type="button" class="on" data-x="p">Postcards</button><button type="button" data-x="b">Badges</button><button type="button" data-x="j">Journal</button></div>
+        <div class="xv on" data-x="p"><div class="soon">Postcards · city tabs and the 3-column postcard grid come next</div></div>
+        <div class="xv" data-x="b"><div class="soon">Badges · Café hopping and Brewing groups come next</div></div>
+        <div class="xv" data-x="j"><div class="soon">Journal · month calendar and day log come next</div></div>
+      </div>
       <div id="book" class="full">
         <div class="top">
           <button class="bk" id="bBack" type="button" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3e7d66" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -1000,7 +1048,14 @@ function showView(v){$('#book').scrollTop=0;document.querySelectorAll('#book .se
   $('#jView').style.display=v==='j'?'block':'none';$('#cView').style.display=v==='c'?'block':'none';
   if(v==='j'){drawCal();startJar()}else{stopJar();drawBook()}}
 document.querySelectorAll('#book .seg button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.v)));
-$('#avatar').addEventListener('click',()=>{$('#book').classList.add('on');$('#avatar .n').style.display='none';$('#book').scrollTop=0;setTimeout(()=>showView('c'),120)});
+/* v3: the avatar opens the Explorer page (the old postcard album #book stays in the code until its parts move over) */
+function xTab(k){document.querySelectorAll('#explorer .xtab button').forEach(b=>b.classList.toggle('on',b.dataset.x===k));document.querySelectorAll('#explorer .xv').forEach(v=>v.classList.toggle('on',v.dataset.x===k))}
+function openExplorer(){const n=PINS.filter(p=>p.v>0).length;$('#xCafes').textContent=n;$('#xCards').textContent=n;xTab('p');$('#explorer').scrollTop=0;$('#explorer').classList.add('on');$('#avatar .n').style.display='none'}
+document.querySelectorAll('#explorer .xtab button').forEach(b=>b.addEventListener('click',()=>xTab(b.dataset.x)));
+$('#avatar').addEventListener('click',openExplorer);
+$('#xClose').addEventListener('click',()=>$('#explorer').classList.remove('on'));
+$('#xSaved').addEventListener('click',()=>toast('Saved places · coming in step 5'));
+$('#xChange').addEventListener('click',()=>toast('Change avatar · coming soon'));
 $('#bBack').addEventListener('click',()=>{$('#book').classList.remove('on');stopJar()});
 /* map gestures are handled by MapLibre (see initMap) */
 let hideT;
