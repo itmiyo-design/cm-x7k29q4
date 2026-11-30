@@ -8,7 +8,7 @@
 </mask>
 <path d="M49.8477 9.91699C53.7136 9.91699 56.8477 13.051 56.8477 16.917V40.6104C56.8477 44.4763 53.7136 47.6104 49.8477 47.6104H33.75L30.792 53.1611C30.4217 53.8559 29.4259 53.8559 29.0557 53.1611L26.0977 47.6104H10C6.13401 47.6103 3 44.4763 3 40.6104V16.917C3 13.051 6.13401 9.91699 10 9.91699H49.8477ZM10.5996 14.5166C8.94279 14.5166 7.59963 15.8598 7.59961 17.5166V40.0098C7.59961 41.6666 8.94277 43.0097 10.5996 43.0098H49.248C50.9047 43.0096 52.248 41.6665 52.248 40.0098V17.5166C52.248 15.8599 50.9047 14.5168 49.248 14.5166H10.5996Z" stroke="#6B3F1C" mask="url(#stroke1_9669_61849)"/>
 <rect opacity="0.85" x="5.30078" y="12.2168" width="49.2481" height="33.0937" rx="4.8" stroke-width="0.6" stroke="#F3D2A8"/>
-<g filter="url(#filter1_d_9669_61849)">
+<g>
 <use xlink:href="#stroke2_9669_61849" fill="url(#paint1_linear_9669_61849)"/>
 <mask id="stroke3_9669_61849" maskUnits="userSpaceOnUse" x="21.9004" y="0.916992" width="16" height="15" fill="black">
 <rect fill="white" x="21.9004" y="0.916992" width="16" height="15"/>
@@ -21,15 +21,6 @@
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
 <feGaussianBlur stdDeviation="0.85" result="effect1_foregroundBlur_9669_61849"/>
-</filter>
-<filter id="filter1_d_9669_61849" x="20.2695" y="0" width="19.2617" height="18.71" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-<feFlood flood-opacity="0" result="BackgroundImageFix"/>
-<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
-<feOffset dy="1"/>
-<feGaussianBlur stdDeviation="1"/>
-<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.18 0"/>
-<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_9669_61849"/>
-<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_9669_61849" result="shape"/>
 </filter>
 <linearGradient id="paint0_linear_9669_61849" x1="10.6925" y1="16.1692" x2="41.2934" y2="53.8197" gradientUnits="userSpaceOnUse">
 <stop stop-color="#7A4A22"/>
