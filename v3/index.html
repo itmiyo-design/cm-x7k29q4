@@ -364,6 +364,38 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 #explorer .bd.todo .ic svg{opacity:.35}
 #explorer .bd.todo b{color:#8a8e90;font-weight:400}
 #explorer .bd .pr{width:34px;height:3px;border-radius:2px;background:#e2e2de;margin:4px auto 0;overflow:hidden}#explorer .bd .pr i{display:block;height:100%;background:var(--g)}
+/* Explorer · Journal tab */
+#explorer .mh{display:flex;align-items:center;justify-content:space-between;margin:2px 0 12px}
+#explorer .mh b{font:700 17px Inter,Roboto,sans-serif}
+#explorer .mh button{width:34px;height:34px;border:0;background:none;font:400 22px/1 Inter,Roboto,sans-serif;color:#5d6265;cursor:pointer;border-radius:50%}
+#explorer .mh button:disabled{opacity:.25;cursor:default}
+#explorer .jst{display:flex;gap:6px}
+#explorer .jst div{flex:1;background:#fff;border-radius:10px;padding:9px 10px 8px}
+#explorer .jst b{display:block;font:700 17px Inter,Roboto,sans-serif}#explorer .jst span{font-size:10.5px;color:#7d8184}
+#explorer .cal{margin-top:20px;background:#fff;border-radius:16px;padding:12px 6px 10px}
+#explorer .cw,#explorer .cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:4px}
+#explorer .cw span{text-align:center;font-size:11px;color:#7d8184;padding-bottom:8px}
+#explorer .cd{position:relative;height:52px;margin-bottom:6px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;padding-top:5px;box-sizing:border-box;font:500 12px Inter,Roboto,sans-serif;color:#22262a}
+#explorer .cd.blank{cursor:default}
+#explorer .cd.today{box-shadow:inset 0 0 0 1.5px #22282b;font-weight:700}
+#explorer .cd.sel{background:#e1ede8;font-weight:700}
+#explorer .cd.fut{color:#c0c3c4;cursor:default}
+#explorer .cd .th{width:28px;height:19px;margin-top:4px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px #e4e4e0}
+#explorer .cd .th img{width:100%;height:100%;object-fit:cover;display:block}
+#explorer .cd .th.nw{box-shadow:0 0 0 1.5px var(--g)}
+#explorer .cd .bw{width:5px;height:5px;border-radius:50%;background:#a0703f;margin-top:4px}
+#explorer .lgd{display:flex;gap:16px;margin:14px 2px 0;font-size:10.5px;color:#7d8184;align-items:center}
+#explorer .lgd i{display:inline-block;vertical-align:-2px;margin-right:5px}
+#explorer .lgd .a{width:14px;height:10px;border-radius:2px;background:#d8d8d3}#explorer .lgd .b{width:14px;height:10px;border-radius:2px;background:#d8d8d3;box-shadow:0 0 0 1.5px var(--g)}#explorer .lgd .c{width:5px;height:5px;border-radius:50%;background:#a0703f;vertical-align:1px}
+#explorer .dl{margin-top:20px;background:#fff;border-radius:16px;padding:14px 12px 4px}
+#explorer .dl h3{margin:0 0 10px;font:700 15px Inter,Roboto,sans-serif}
+#explorer .dr{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+#explorer .dr .t{flex:none;width:42px;height:30px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px #e4e4e0}
+#explorer .dr .t img{width:100%;height:100%;object-fit:cover;display:block}
+#explorer .dr .t.nw{box-shadow:0 0 0 2px var(--g)}
+#explorer .dr .t.brew{background:#f3e5d3;box-shadow:none;display:grid;place-items:center;font-size:10px;color:#8a6235}
+#explorer .dr b{display:block;font:700 13px Inter,Roboto,sans-serif}#explorer .dr span{font-size:11px;color:#7d8184}
+#explorer .dl .none{font-size:12px;color:#9a9ea0;margin:0 0 12px}
 #book{background:var(--cream);overflow-y:auto;color:var(--brown)}
 #book .top{position:sticky;top:0;background:var(--cream);padding:calc(58px + var(--ty)) 20px 10px;z-index:2}
 #book .bk{width:40px;height:40px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(60,40,20,.14);cursor:pointer;display:grid;place-items:center}
@@ -580,7 +612,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
         <div class="xtab" role="tablist"><button type="button" class="on" data-x="p">Postcards</button><button type="button" data-x="b">Badges</button><button type="button" data-x="j">Journal</button></div>
         <div class="xv on" data-x="p"><div class="cities" id="xCities2"></div><div class="cc"><div class="cch"><b id="ccName"></b><span id="ccNum"></span></div><p class="ccd" id="ccDesc"></p><div class="ccb"><i id="ccBar"></i></div><div class="pg" id="xGrid"></div></div></div>
         <div class="xv" data-x="b" id="xBadges"></div>
-        <div class="xv" data-x="j"><div class="soon">Journal · month calendar and day log come next</div></div>
+        <div class="xv" data-x="j"><div class="mh"><button type="button" id="jPrev" aria-label="Previous month">‹</button><b id="jMon"></b><button type="button" id="jNext" aria-label="Next month">›</button></div><div class="jst"><div><b id="jCk"></b><span>Check-ins</span></div><div><b id="jBr"></b><span>Brews</span></div><div><b id="jNw"></b><span>New postcards</span></div></div><div class="cal"><div class="cw"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div><div class="cg" id="jGrid"></div></div><div class="lgd"><span><i class="a"></i>Café check-in</span><span><i class="b"></i>New postcard</span><span><i class="c"></i>Brew</span></div><div class="dl" id="jDay"></div></div>
       </div>
       <div id="book" class="full">
         <div class="top">
@@ -1007,6 +1039,7 @@ function openPost(){if(postBusy)return;postBusy=true;
   at(3000,()=>post.classList.add('dev'));                                                /*    sketch develops into colour */
   at(5200,()=>post.classList.add('away'));                                               /* 4. fly into the album */
   at(5850,()=>{post.className='';card.className='';postBusy=false;
+    {const d=new Date();JLOG.push({d:dk(d.getFullYear(),d.getMonth(),d.getDate()),t:`${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`,p:P,n:k,nw:first})}
     P.v=k;P.today=true;if(first)P.got=day;P.last=day;P.cup=P.cup||'togo';drawPins(P.id);updateZones();
     const av=$('#avatar');av.classList.remove('bump');void av.offsetWidth;av.classList.add('bump');
     const b=$('#avatar .n');b.textContent='+1';b.style.display='block';
@@ -1135,7 +1168,41 @@ function drawBadges(){$('#xBadges').innerHTML=badgeGroups().map(g=>{const got=g.
   return `<div class="bgh"><b>${g.t}</b><span>${got} / ${g.b.length}</span></div><div class="bgg">${g.b.map(([nm,ic,v,goal,how])=>{const ok=v>=goal;
     return `<div class="bd ${ok?'':'todo'}" data-t="${ok?nm+' · earned':nm+' · '+(how||`${goal-v} more to go`)}"><div class="ic">${BI(BIC[ic],ok?'#fff':'#7d8184')}</div><b>${nm}</b>${!ok&&goal>1?`<span>${v}/${goal}</span>`:''}</div>`}).join('')}</div>`}).join('');
   $('#xBadges').querySelectorAll('.bd').forEach(e=>e.addEventListener('click',()=>toast(e.dataset.t)))}
-function openExplorer(){const n=PINS.filter(p=>p.v>0).length;$('#xCafes').textContent=n;$('#xCards').textContent=n;xCity='tpe';drawPostcards();drawBadges();xTab('p');$('#explorer').scrollTop=0;$('#explorer').classList.add('on');$('#avatar .n').style.display='none'}
+/* Explorer · Journal tab — demo month data (Nov 2026 follows the design ref; other months are seeded) + check-ins made in this session */
+const JLOG=[];   /* live check-ins: {d:'2026-11-30',t:'14:02',p,n,nw} */
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'],WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const dk=(y,m,d)=>`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+const BREWS=[['Pour-over','15 g / 250 g','2:45'],['Espresso','18 g / 36 g','0:28'],['AeroPress','14 g / 200 g','1:50'],['Cold brew','60 g / 600 ml','12 h']];
+let jY,jM,jSel;
+function monthData(y,m){const now=new Date(),last=new Date(y,m+1,0).getDate(),E={};const pins=ALB();
+  const add=(d,e)=>(E[d]=E[d]||{ck:[],br:[]})[e.kind].push(e);
+  let ck,nw,br;
+  if(y===2026&&m===10){ck=[2,5,8,12,15,19,21,22,24,26,27,29];nw=[8,19,24,27];br=[1,3,5,9,13,17,20,26,28]}
+  else{let r=(y*12+m)*9301%233280;const rnd=()=>(r=(r*9301+49297)%233280)/233280;ck=[];nw=[];br=[];
+    for(let d=1;d<=last;d++){if(rnd()<.36)ck.push(d);if(rnd()<.3)br.push(d)}nw=ck.filter(()=>rnd()<.3)}
+  const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const past=d=>new Date(y,m,d)<=today;
+  ck.filter(past).forEach((d,i)=>{const p=pins[(d*7+i)%pins.length];add(d,{kind:'ck',p,t:`${9+(d*5)%10}:${String((d*17)%60).padStart(2,'0')}`,n:1+(d%4),nw:nw.includes(d)})});
+  br.filter(past).forEach(d=>{const b=BREWS[d%BREWS.length];add(d,{kind:'br',b,t:`${7+(d*3)%8}:${String((d*23)%60).padStart(2,'0')}`})});
+  JLOG.filter(e=>e.d.startsWith(dk(y,m,1).slice(0,8))).forEach(e=>add(+e.d.slice(8),{kind:'ck',p:e.p,t:e.t,n:e.n,nw:e.nw}));
+  return E}
+function drawJournal(){const now=new Date(),E=monthData(jY,jM),first=new Date(jY,jM,1).getDay(),last=new Date(jY,jM+1,0).getDate();
+  const isNow=jY===now.getFullYear()&&jM===now.getMonth();
+  $('#jMon').textContent=`${MONTHS[jM]} ${jY}`;$('#jNext').disabled=isNow;
+  const all=Object.values(E);$('#jCk').textContent=all.reduce((a,e)=>a+e.ck.length,0);$('#jBr').textContent=all.reduce((a,e)=>a+e.br.length,0);$('#jNw').textContent=all.reduce((a,e)=>a+e.ck.filter(c=>c.nw).length,0);
+  if(jSel==null||jSel>last){const ds=Object.keys(E).map(Number).sort((a,b)=>a-b);jSel=isNow&&E[now.getDate()]?now.getDate():ds.length?ds[ds.length-1]:1}
+  let h='';for(let i=0;i<first;i++)h+='<div class="cd blank"></div>';
+  for(let d=1;d<=last;d++){const e=E[d],fut=new Date(jY,jM,d)>now,c=e&&e.ck[0];
+    h+=`<div class="cd ${isNow&&d===now.getDate()?'today':''} ${d===jSel?'sel':''} ${fut?'fut':''}" data-d="${d}">${d}${c?`<div class="th ${e.ck.some(x=>x.nw)?'nw':''}"><img src="${c.p.photo}" alt=""></div>`:''}${e&&e.br.length?'<i class="bw"></i>':''}</div>`}
+  $('#jGrid').innerHTML=h;
+  $('#jGrid').querySelectorAll('.cd:not(.blank):not(.fut)').forEach(el=>el.addEventListener('click',()=>{jSel=+el.dataset.d;drawJournal()}));
+  const e=E[jSel],wd=WD[new Date(jY,jM,jSel).getDay()];
+  const rows=e?[...e.ck.map(c=>({t:c.t,h:`<div class="t ${c.nw?'nw':''}"><img src="${c.p.photo}" alt=""></div><div><b>${c.p.name}</b><span>${c.t} · Check-in ×${c.n}${c.nw?' · New postcard':''} · +20 XP</span></div>`})),
+    ...e.br.map(b=>({t:b.t,h:`<div class="t brew">Brew</div><div><b>${b.b[0]} · ${b.b[1]}</b><span>${b.t} · ${b.b[2]} · +10 XP</span></div>`}))].sort((a,b)=>a.t.localeCompare(b.t,undefined,{numeric:true})):[];
+  $('#jDay').innerHTML=`<h3>${wd}, ${MONTHS[jM].slice(0,3)} ${jSel}</h3>`+(rows.length?rows.map(r=>`<div class="dr">${r.h}</div>`).join(''):'<p class="none">No check-ins or brews this day</p>')}
+$('#jPrev').addEventListener('click',()=>{if(--jM<0){jM=11;jY--}jSel=null;drawJournal()});
+$('#jNext').addEventListener('click',()=>{if(++jM>11){jM=0;jY++}jSel=null;drawJournal()});
+function openExplorer(){const n=PINS.filter(p=>p.v>0).length;$('#xCafes').textContent=n;$('#xCards').textContent=n;xCity='tpe';drawPostcards();drawBadges();{const d=new Date();jY=d.getFullYear();jM=d.getMonth();jSel=null}drawJournal();xTab('p');$('#explorer').scrollTop=0;$('#explorer').classList.add('on');$('#avatar .n').style.display='none'}
 document.querySelectorAll('#explorer .xtab button').forEach(b=>b.addEventListener('click',()=>xTab(b.dataset.x)));
 $('#avatar').addEventListener('click',openExplorer);
 $('#xClose').addEventListener('click',()=>$('#explorer').classList.remove('on'));
@@ -1152,7 +1219,7 @@ $('#search').addEventListener('click',()=>{/* temporary diagnostic: what iOS rep
   const cs=getComputedStyle($('#sa')),app=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
   toast(`top ${parseFloat(cs.paddingTop)||0} · bottom ${parseFloat(cs.paddingBottom)||0} · ${innerWidth}×${innerHeight} · ${app?'app':'browser'}`,true)});
 document.querySelectorAll('#tab .hit').forEach(h=>h.addEventListener('click',()=>{if(h.dataset.t!=='Explore')toast('Only the Explore tab is in this prototype')}));
-function reset(){stopJar();PINS.forEach((p,i)=>{for(const k in p)delete p[k];Object.assign(p,INIT[i])});T=PINS.find(p=>p.target);floatOpen=true;closeSheets();closeCam();document.querySelectorAll('.full').forEach(f=>f.classList.remove('on'));$('#avatar .n').style.display='none';
+function reset(){stopJar();JLOG.length=0;PINS.forEach((p,i)=>{for(const k in p)delete p[k];Object.assign(p,INIT[i])});T=PINS.find(p=>p.target);floatOpen=true;closeSheets();closeCam();document.querySelectorAll('.full').forEach(f=>f.classList.remove('on'));$('#avatar .n').style.display='none';
   simulated=false;ME=(gps&&!gps.far)?gps.ll:START.slice();glmap&&glmap.jumpTo({center:CENTER,zoom:Z()});phone.classList.remove('hideui');drawPins();updateZones();layoutFloat()}
 $('#reset').addEventListener('click',reset);
 function fit(){const mob=innerWidth<=500,small=innerWidth<=860;let H=874,ty=0,bb=34,gap=46,visH=874;
