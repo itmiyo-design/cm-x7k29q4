@@ -396,6 +396,33 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 #explorer .dr .t.brew{background:#f3e5d3;box-shadow:none;display:grid;place-items:center;font-size:10px;color:#8a6235}
 #explorer .dr b{display:block;font:700 13px Inter,Roboto,sans-serif}#explorer .dr span{font-size:11px;color:#7d8184}
 #explorer .dl .none{font-size:12px;color:#9a9ea0;margin:0 0 12px}
+/* Saved page (heart in the Explorer header) — no design ref yet, built from the brief in the Explorer style */
+#saved{background:#f3f3f1;overflow-y:auto;color:#22262a;font-family:Inter,Roboto,"Noto Sans TC",sans-serif;z-index:32}
+#saved .xh{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:calc(55px + var(--ty)) 16px 10px;background:#f3f3f1}
+#saved .xh h2{margin:0;font:700 18px Inter,Roboto,sans-serif}
+#saved .xb{width:36px;height:36px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;padding:0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+#saved .xh span{width:36px;text-align:right;font-size:13px;color:#7d8184}
+#saved .sf{display:flex;margin:8px 16px 0;padding:4px;background:#e6e6e2;border-radius:12px}
+#saved .sf button{flex:1;border:0;background:none;border-radius:9px;padding:8px 0;font:400 13px Inter,Roboto,sans-serif;color:#7d8184;cursor:pointer}
+#saved .sf button.on{background:#fff;color:#22262a;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+#saved .sc{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 2px;scrollbar-width:none}#saved .sc::-webkit-scrollbar{display:none}
+#saved .sc button{flex:none;border:1px solid #d6d6d2;background:#fff;border-radius:16px;padding:6px 13px;font:500 12px Inter,Roboto,sans-serif;color:#5d6265;cursor:pointer}
+#saved .sc button.on{background:#22282b;border-color:#22282b;color:#fff}
+#saved .sl{margin:12px 16px 0;padding-bottom:20px;min-height:calc(100% - 260px)}
+#saved .sr{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:10px;margin-bottom:8px;transition:opacity .25s}
+#saved .sr.un{opacity:.45}
+#saved .sr .ph{flex:none;width:64px;height:48px;border-radius:8px;overflow:hidden;background:#e4e4e0}
+#saved .sr .ph img{width:100%;height:100%;object-fit:cover;display:block}
+#saved .sr .ph.ev{background:linear-gradient(135deg,#f6c453,#e58a3a);display:grid;place-items:center;color:#fff;font:700 11px Inter,Roboto,sans-serif}
+#saved .sr .tx{flex:1;min-width:0}
+#saved .sr b{display:block;font:700 13px Inter,Roboto,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#saved .sr .ar{display:block;font-size:11px;color:#7d8184;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#saved .tg{display:inline-block;margin-top:5px;border-radius:9px;padding:2px 8px;font:500 10px Inter,Roboto,sans-serif}
+#saved .tg.v{background:#e1ede8;color:var(--g)}#saved .tg.n{background:#eeeeea;color:#7d8184}#saved .tg.e{background:#fdeed6;color:#b86b12}
+#saved .hb{flex:none;width:36px;height:36px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+#saved .hb svg path{transition:fill .2s}
+#saved .empty2{text-align:center;color:#9a9ea0;font-size:13px;padding:40px 0}
+#saved .vm{position:sticky;margin:0 16px;width:calc(100% - 32px);bottom:calc(30px + var(--bb));height:50px;border:0;border-radius:25px;background:var(--g);color:#fff;font:700 15px Inter,Roboto,sans-serif;box-shadow:0 6px 16px rgba(30,60,50,.3);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 #book{background:var(--cream);overflow-y:auto;color:var(--brown)}
 #book .top{position:sticky;top:0;background:var(--cream);padding:calc(58px + var(--ty)) 20px 10px;z-index:2}
 #book .bk{width:40px;height:40px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(60,40,20,.14);cursor:pointer;display:grid;place-items:center}
@@ -613,6 +640,16 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
         <div class="xv on" data-x="p"><div class="cities" id="xCities2"></div><div class="cc"><div class="cch"><b id="ccName"></b><span id="ccNum"></span></div><p class="ccd" id="ccDesc"></p><div class="ccb"><i id="ccBar"></i></div><div class="pg" id="xGrid"></div></div></div>
         <div class="xv" data-x="b" id="xBadges"></div>
         <div class="xv" data-x="j"><div class="mh"><button type="button" id="jPrev" aria-label="Previous month">‹</button><b id="jMon"></b><button type="button" id="jNext" aria-label="Next month">›</button></div><div class="jst"><div><b id="jCk"></b><span>Check-ins</span></div><div><b id="jBr"></b><span>Brews</span></div><div><b id="jNw"></b><span>New postcards</span></div></div><div class="cal"><div class="cw"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div><div class="cg" id="jGrid"></div></div><div class="lgd"><span><i class="a"></i>Café check-in</span><span><i class="b"></i>New postcard</span><span><i class="c"></i>Brew</span></div><div class="dl" id="jDay"></div></div>
+      </div>
+      <div id="saved" class="full">
+        <div class="xh">
+          <button class="xb" id="sBack" type="button" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22282b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <h2>Saved</h2><span id="sCount"></span>
+        </div>
+        <div class="sf" id="sFilter"><button type="button" class="on" data-f="all">All</button><button type="button" data-f="nv">Not visited</button><button type="button" data-f="v">Visited</button></div>
+        <div class="sc" id="sCity"></div>
+        <div class="sl" id="sList"></div>
+        <button class="vm" id="sMap" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>View on map</button>
       </div>
       <div id="book" class="full">
         <div class="top">
@@ -1202,11 +1239,42 @@ function drawJournal(){const now=new Date(),E=monthData(jY,jM),first=new Date(jY
   $('#jDay').innerHTML=`<h3>${wd}, ${MONTHS[jM].slice(0,3)} ${jSel}</h3>`+(rows.length?rows.map(r=>`<div class="dr">${r.h}</div>`).join(''):'<p class="none">No check-ins or brews this day</p>')}
 $('#jPrev').addEventListener('click',()=>{if(--jM<0){jM=11;jY--}jSel=null;drawJournal()});
 $('#jNext').addEventListener('click',()=>{if(++jM>11){jM=0;jY++}jSel=null;drawJournal()});
+/* Saved page — Taipei rows are the live map stores (status + distance follow your check-ins); the rest is demo data */
+const HEART=on=>`<svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z" fill="${on?'#e5487a':'none'}" stroke="#e5487a" stroke-width="${on?0:1.8}"/></svg>`;
+const SAVED=[{pin:'s1'},{pin:'s5'},{pin:'s9'},{pin:'s2'},{pin:'s8'},
+  {name:'WOC Taipei · Nangang Exhibition Center',city:'Taipei',area:'Nangang',ll:[121.6175,25.0566],ev:'Event · Bonus coupon'},
+  {name:'Café · Calligraphy Greenway',city:'Taichung',area:'West District',km:'138 km',v:2},
+  {name:'Café · Park Lane',city:'Taichung',area:'West District',km:'139 km',v:0},
+  {name:'Café · Shennong St',city:'Tainan',area:'West Central',km:'262 km',v:1},
+  {name:'Café · Kiyosumi',city:'Tokyo',area:'Koto',km:'2,100 km',v:0}].map(x=>({...x,on:true}));
+let sF='all',sC='All';
+function sRow(x){const p=x.pin&&PINS.find(q=>q.id===x.pin);
+  return p?{x,name:p.name,city:'Taipei',area:p.area,dst:fmt(dist(ME,[p.lng,p.lat])),v:p.v,photo:p.photo,ll:[p.lng,p.lat]}
+    :{x,name:x.name,city:x.city,area:x.area,dst:x.ll?fmt(dist(ME,x.ll)):x.km,v:x.v||0,ev:x.ev,photo:x.ev?null:STORE_PHOTO,ll:x.ll}}
+function drawSaved(){const rows=SAVED.map(sRow);
+  const cities=['All',...new Set(rows.map(r=>r.city))];
+  $('#sCity').innerHTML=cities.map(c=>`<button type="button" class="${c===sC?'on':''}" data-c="${c}">${c}</button>`).join('');
+  $('#sCity').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{sC=b.dataset.c;drawSaved()}));
+  const list=rows.filter(r=>(sC==='All'||r.city===sC)&&(sF==='all'||(sF==='v'?r.v>0:r.v===0&&!r.ev)));
+  $('#sCount').textContent=SAVED.filter(x=>x.on).length;
+  $('#sList').innerHTML=list.length?list.map(r=>{const i=SAVED.indexOf(r.x);
+    const tag=r.ev?`<span class="tg e">${r.ev}</span>`:r.v>0?`<span class="tg v">Visited ×${r.v}</span>`:'<span class="tg n">Not visited</span>';
+    return `<div class="sr ${r.x.on?'':'un'}"><div class="ph ${r.ev?'ev':''}">${r.photo?`<img src="${r.photo}" alt="">`:'WOC'}</div><div class="tx"><b>${r.name}</b><span class="ar">${r.area} · ${r.dst}</span>${tag}</div><button class="hb" type="button" data-i="${i}" aria-label="${r.x.on?'Remove from saved':'Save'}">${HEART(r.x.on)}</button></div>`}).join('')
+    :'<p class="empty2">Nothing saved here yet</p>';
+  $('#sList').querySelectorAll('.hb').forEach(b=>b.addEventListener('click',()=>{const x=SAVED[+b.dataset.i];x.on=!x.on;toast(x.on?'Saved':'Removed from saved');drawSaved()}))}
+$('#sFilter').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{sF=b.dataset.f;$('#sFilter').querySelectorAll('button').forEach(o=>o.classList.toggle('on',o===b));drawSaved()}));
+$('#sBack').addEventListener('click',()=>$('#saved').classList.remove('on'));
+$('#sMap').addEventListener('click',()=>{const pts=SAVED.filter(x=>x.on).map(sRow).filter(r=>r.ll&&(sC==='All'||r.city===sC));
+  if(!pts.length){toast(sC==='All'?'Nothing saved on this map':`${sC} isn't on this map yet`);return}
+  $('#saved').classList.remove('on');$('#explorer').classList.remove('on');
+  if(glmap){if(pts.length===1)glmap.easeTo({center:pts[0].ll,zoom:ZP(),duration:700});
+    else{const b=new maplibregl.LngLatBounds(pts[0].ll,pts[0].ll);pts.forEach(r=>b.extend(r.ll));glmap.fitBounds(b,{padding:{top:150*scale,bottom:300*scale,left:50*scale,right:50*scale},duration:700})}}
+  toast(`${pts.length} saved place${pts.length>1?'s':''} on the map`)});
 function openExplorer(){const n=PINS.filter(p=>p.v>0).length;$('#xCafes').textContent=n;$('#xCards').textContent=n;xCity='tpe';drawPostcards();drawBadges();{const d=new Date();jY=d.getFullYear();jM=d.getMonth();jSel=null}drawJournal();xTab('p');$('#explorer').scrollTop=0;$('#explorer').classList.add('on');$('#avatar .n').style.display='none'}
 document.querySelectorAll('#explorer .xtab button').forEach(b=>b.addEventListener('click',()=>xTab(b.dataset.x)));
 $('#avatar').addEventListener('click',openExplorer);
 $('#xClose').addEventListener('click',()=>$('#explorer').classList.remove('on'));
-$('#xSaved').addEventListener('click',()=>toast('Saved places · coming in step 5'));
+$('#xSaved').addEventListener('click',()=>{sF='all';sC='All';$('#sFilter').querySelectorAll('button').forEach(o=>o.classList.toggle('on',o.dataset.f==='all'));drawSaved();$('#saved').scrollTop=0;$('#saved').classList.add('on')});
 $('#xChange').addEventListener('click',()=>toast('Change avatar · coming soon'));
 $('#bBack').addEventListener('click',()=>{$('#book').classList.remove('on');stopJar()});
 /* map gestures are handled by MapLibre (see initMap) */
