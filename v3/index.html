@@ -550,6 +550,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 #post.view #pclose{display:block}
 #avatar.bump{animation:bump .5s cubic-bezier(.2,1.8,.4,1)}
 @keyframes bump{40%{transform:scale(1.25)}}
+/* v3: "you're in a store's zone" alert — slides down from the top like a notification */
+#zAlert{position:absolute;left:12px;right:12px;top:calc(54px + var(--ty));z-index:61;display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;border-radius:18px;background:rgba(255,255,255,.97);box-shadow:0 8px 24px rgba(0,0,0,.18);font-family:Inter,Roboto,sans-serif;color:#22262a;cursor:pointer;transform:translateY(-140%);opacity:0;transition:transform .45s cubic-bezier(.2,1.3,.4,1),opacity .25s;pointer-events:none}
+#zAlert.on{transform:none;opacity:1;pointer-events:auto}
+#zAlert img{flex:none;width:46px;height:46px;border-radius:12px;object-fit:cover;box-shadow:0 0 0 2px var(--g)}
+#zAlert div{flex:1;min-width:0}#zAlert b{display:block;font:700 14px Inter,Roboto,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#zAlert span{display:block;font-size:12px;color:var(--g);margin-top:2px;font-weight:500}
+#zAlert i{font:400 22px/1 Inter,Roboto,sans-serif;color:#9a9ea0;font-style:normal}
 #toast{position:absolute;left:50%;top:calc(126px + var(--ty));transform:translate(-50%,-10px);z-index:60;background:rgba(58,47,36,.94);color:#fff;font:14px "Noto Sans TC",Roboto,sans-serif;padding:9px 16px;border-radius:18px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #toast.big{background:var(--acc);font-weight:700}
@@ -573,7 +580,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
     <ol>
       <li>地圖上的小明信片就是地標：線稿＋空郵票格＝還沒收集；彩色＋郵票＋郵戳＝已收集（示範先放了 8 張已收集）</li>
       <li>每家店都有 50 m 的打卡範圍（實線），一直顯示。打開地圖時範圍圈一個個長出來；點開一家，那圈會重新彈出，並有波紋從店往外傳；走進去的瞬間範圍圈閃一下、往外爆一圈，地圖上的明信片開始上下浮動</li>
-      <li>點任一張明信片 → 下方卡片顯示這張明信片（未收集／可收集／已收集三種狀態）和地點資訊；已收集的可按 View postcard 放大看</li><li>同一家店可以重複打卡（測試用）：已收集的店走進範圍後按 Check in again，地標的邊框依造訪次數換成設計稿（frames/frame-N.svg）：1 白框 → 3 綠線框 → 5 銅框＋菱形 → 10 銅框＋星 → 15 銀框＋卷草菱形 → 20 銀框＋卷草星 → 30 金框＋上下卷草 → 50 金框＋卷草星（示範資料各店造訪 0／0／1／3／5／10／15／20／30／50 次）</li><li>點開的店家地標會比旁邊的大 1.3 倍，並移到最上層，不會被重疊的地標蓋住；地圖放大時地標也跟著放大（店家視角約 1.55 倍，最大 2.2 倍），照片看得清楚</li><li>點一張線稿明信片 → 按「Simulate walking in」，或人真的走到店家 50 m 內 → Check in → 明信片滑進來（背面）→ 貼郵票、蓋郵戳 → 翻到正面、線稿顯影成彩色 → 飛進左上頭像（收集冊）</li>
+      <li>點任一張明信片 → 下方卡片顯示這張明信片（未收集／可收集／已收集三種狀態）和地點資訊；已收集的可按 View postcard 放大看</li><li>同一家店可以重複打卡（測試用）：已收集的店走進範圍後按 Check in again，地標的邊框依造訪次數換成設計稿（frames/frame-N.svg）：1 白框 → 3 綠線框 → 5 銅框＋菱形 → 10 銅框＋星 → 15 銀框＋卷草菱形 → 20 銀框＋卷草星 → 30 金框＋上下卷草 → 50 金框＋卷草星（示範資料各店造訪 0／0／1／3／5／10／15／20／30／50 次）</li><li>不論在地圖還是店家頁，只要你的位置一走進任何一家店的範圍：上方滑下提醒「You're at 店名」，那家店的範圍彈一下並往外擴三圈波紋（手機會震動）；點提醒直接打開那家店。測試時可以直接拖曳藍色定位點走進範圍</li><li>點開的店家地標會比旁邊的大 1.3 倍，並移到最上層，不會被重疊的地標蓋住；地圖放大時地標也跟著放大（店家視角約 1.55 倍，最大 2.2 倍），照片看得清楚</li><li>點一張線稿明信片 → 按「Simulate walking in」，或人真的走到店家 50 m 內 → Check in → 明信片滑進來（背面）→ 貼郵票、蓋郵戳 → 翻到正面、線稿顯影成彩色 → 飛進左上頭像（收集冊）</li>
       <li>右下定位鈕：開啟真實定位（離昆陽太遠時會留在示範位置）</li>
       <li>點左上頭像 → 明信片冊：每頁 2×2 個透明套袋，左右滑換頁；已收集的點開可放大、點一下翻面；剛收集的會標 NEW。上方可切回 Journal（行事曆＋咖啡罐）</li>
     </ol>
@@ -717,6 +724,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
         </div></div>
         <div id="pcap"><b id="pcT"></b><span id="pcS"></span></div><button id="pclose" type="button" aria-label="Close">×</button>
       </div>
+      <div id="zAlert" role="button" tabindex="0"><img src="photos/store.jpg" alt=""><div><b id="zaT"></b><span id="zaS"></span></div><i>›</i></div>
       <div id="toast"></div>
       <div class="home-ind"></div>
     </div>
@@ -781,22 +789,28 @@ function updateZones(now=performance.now()){if(!mapOK)return;
    sonar : while you're outside an uncollected store's zone, rings travel from the store to the edge ("come here")
    burst : the moment you step in, a ring bursts outward and the zone flashes darker (+ vibration, + postcard bobs) */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let introT0=null,growT0=null,burstT0=null,fxRun=false;
+let introT0=null,growT0=null,burstT0=null,enT0=null,enP=null,fxRun=false;const EN_MS=1800;
 const clamp=x=>Math.max(0,Math.min(1,x)),eOut=x=>1-Math.pow(1-x,3),eBack=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 function zk(p,now){let k=1;
   if(introT0!=null)k=eOut(clamp((now-introT0-PINS.indexOf(p)*70)/600));
   if(growT0!=null&&mode==='place'&&p===T)k=Math.min(k,eBack(clamp((now-growT0)/650)));
+  if(enT0!=null&&p===enP)k=Math.min(k,eBack(clamp((now-enT0)/650)));
   return Math.max(k,.001)}
 const sonarOn=()=>mode==='place'&&T&&!inZone;
 function fxTick(now){
   if(introT0!=null&&now-introT0>600+PINS.length*70)introT0=null;
   if(growT0!=null&&now-growT0>650)growT0=null;
   if(burstT0!=null&&now-burstT0>900)burstT0=null;
+  if(enT0!=null&&now-enT0>EN_MS)enT0=null;
   const F=[],c=T&&[T.lng,T.lat],f=(r,o,w,fo)=>F.push({type:'Feature',properties:{o,w,fo},geometry:{type:'Polygon',coordinates:[ring(c,Math.max(.5,r))]}});
   if(sonarOn()&&growT0==null)for(const off of [0,.5]){const ph=((now/2200)+off)%1;f(ZONE_R*(.12+.88*ph),.55*Math.pow(1-ph,1.3),2,0)}
   if(burstT0!=null){const k=clamp((now-burstT0)/900);f(ZONE_R*(1+.65*eOut(k)),.85*(1-k),1+4*(1-k),0);f(ZONE_R,0,0,.3*(1-k))}
+  /* v3: entering any store's zone — the zone pops (same spring as tapping a store) and three rings run out from the store */
+  if(enT0!=null&&enP){const cc=[enP.lng,enP.lat],k=(now-enT0)/EN_MS,g=(r,o,w,fo)=>F.push({type:'Feature',properties:{o,w,fo},geometry:{type:'Polygon',coordinates:[ring(cc,Math.max(.5,r))]}});
+    for(const off of [0,.2,.4]){const ph=clamp((k-off)/.6);if(ph>0&&ph<1)g(ZONE_R*(.15+1.05*eOut(ph)),.8*(1-ph),1.5+2.5*(1-ph),0)}
+    g(ZONE_R,0,0,.32*(1-clamp(k*1.4)))}
   if(mapOK){glmap.getSource('fx').setData({type:'FeatureCollection',features:F});updateZones(now)}
-  if(introT0!=null||growT0!=null||burstT0!=null||sonarOn())requestAnimationFrame(fxTick);else{fxRun=false;mapOK&&glmap.getSource('fx').setData({type:'FeatureCollection',features:[]})}}
+  if(introT0!=null||growT0!=null||burstT0!=null||enT0!=null||sonarOn())requestAnimationFrame(fxTick);else{fxRun=false;mapOK&&glmap.getSource('fx').setData({type:'FeatureCollection',features:[]})}}
 function startFx(){if(RM||fxRun)return;fxRun=true;requestAnimationFrame(fxTick)}
 /* a marker drawn at prototype size: the map runs at real pixels, its markers are scaled back up */
 function mkEl(w,h,html){const el=document.createElement('div');el.className='mk';el.style.width=w*scale+'px';el.style.height=h*scale+'px';
@@ -853,7 +867,10 @@ function drawPins(popId){
     MK.push(new maplibregl.Marker({element:el,anchor:'top-left',offset:[-ox*scale,-oy*scale]}).setLngLat([p.lng,p.lat]).addTo(glmap))}
   if(popId)requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.glow.new')?.classList.remove('new')));
   if(meMk)meMk.remove();
-  meMk=new maplibregl.Marker({element:mkEl(50,50,'<div id="me"></div>'),anchor:'center'}).setLngLat(ME).addTo(glmap);meMk.getElement().style.pointerEvents='none';
+  meMk=new maplibregl.Marker({element:mkEl(50,50,'<div id="me"></div>'),anchor:'center',draggable:true}).setLngLat(ME).addTo(glmap);meMk.getElement().style.cursor='grab';
+  /* v3 test aid: drag the blue dot to "walk" anywhere (stops following GPS until Reset) */
+  meMk.on('drag',()=>{simulated=true;const l=meMk.getLngLat();ME=[l.lng,l.lat];updateZones();checkZones()});
+  meMk.on('dragend',()=>{dragEndT=Date.now();updateZone()});
 }
 function tapPin(p){if(Date.now()-dragEndT<300)return;
   if(p.booth)openSheet('#sEvent');else if(!(mode==='place'&&p===T))enterPlace(p)}   /* v3: collected stores open the same sheet */
@@ -944,11 +961,25 @@ function updateZone(){updateZones();if(mode!=='place')return;
   const zl=$('#zl');if(zl){zl.classList.toggle('in',inZone);zl.textContent=got?(inZone?"You're in · check in again":`Visited ${T.v}× · ${fmt(d)} away`):inZone?"You're in · collect now":`Check-in zone · ${fmt(d)} away`}
   $('#demo').style.display=inZone?'none':'block';
   PINS.forEach(q=>{const e=q._el&&q._el.querySelector('.pcm');e&&e.classList.toggle('near',q===T&&inZone)});
-  if(inZone&&!was){if(!RM)burstT0=performance.now();try{navigator.vibrate&&navigator.vibrate([30,60,30])}catch(e){}}
+  /* entering: ripple + vibration now come from checkZones() for every store */
   startFx()}
+/* v3: whenever your location enters ANY store's zone → in-app alert + the zone ripple (map or store view, GPS or simulated) */
+let zoneAt=null,zaT=null;
+function checkZones(){let best=null,bd=1e9;for(const p of PINS){const d=dist(ME,[p.lng,p.lat]);if(d<=ZONE_R&&d<bd){best=p;bd=d}}
+  if(best===zoneAt)return;zoneAt=best;if(!best)return;
+  if(!RM){enP=best;enT0=performance.now();startFx()}
+  try{navigator.vibrate&&navigator.vibrate([30,60,30])}catch(e){}
+  if(mode==='place'&&best===T)return;   /* the open store sheet already says you're in */
+  const a=$('#zAlert');a.dataset.id=best.id;
+  $('#zaT').textContent=`You're at ${best.name}`;
+  $('#zaS').textContent=best.v>0?`Tap to check in again · visit ${best.v+1}`:'Tap to collect your postcard';
+  a.querySelector('img').src=best.photo;a.classList.remove('on');void a.offsetWidth;a.classList.add('on');
+  clearTimeout(zaT);zaT=setTimeout(()=>a.classList.remove('on'),6000)}
+$('#zAlert').addEventListener('click',()=>{const a=$('#zAlert'),p=PINS.find(q=>q.id===a.dataset.id);a.classList.remove('on');clearTimeout(zaT);
+  if(!p)return;document.querySelectorAll('.full').forEach(f=>f.classList.remove('on'));enterPlace(p)});
 function moveMe(to,ms,done){const from=ME.slice(),t0=performance.now();
   (function f(t){const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
-    ME=[from[0]+(to[0]-from[0])*e,from[1]+(to[1]-from[1])*e];meMk&&meMk.setLngLat(ME);updateZones();if(k<1)requestAnimationFrame(f);else done&&done()})(t0)}
+    ME=[from[0]+(to[0]-from[0])*e,from[1]+(to[1]-from[1])*e];meMk&&meMk.setLngLat(ME);updateZones();checkZones();if(k<1)requestAnimationFrame(f);else done&&done()})(t0)}
 $('#demo').addEventListener('click',()=>{$('#demo').style.display='none';simulated=true;moveMe(offsetLL([T.lng,T.lat],-16,-14),900,updateZone)});
 $('#ckBtn').addEventListener('click',()=>{if(!inZone){toast(`Get within ${ZONE_R} m to check in`);return}openPost()});   /* v3: collected stores can be checked in again (testing) */
 $('#ppv').addEventListener('click',()=>{if(T.v>0)viewPost(T);else toast(inZone?'Tap Collect postcard below':`Walk within ${ZONE_R} m to unlock this postcard`)});   /* v3: straight to the postcard (camera flow kept below, unused) */
@@ -958,7 +989,7 @@ function startGPS(quiet){gpsAsked=true;
   if(!quiet)toast('Finding your location…');
   gpsWatch=navigator.geolocation.watchPosition(pos=>{const ll=[pos.coords.longitude,pos.coords.latitude],far=dist(ll,CENTER)>3000,first=!gps;gps={ll,far};
       if(far){if(first&&!quiet)toast(`You're ${fmt(dist(ll,CENTER))} from Kunyang · showing the demo spot`);return}
-      if(!simulated){ME=ll;meMk&&meMk.setLngLat(ME);updateZones();if(first&&!quiet&&glmap)glmap.easeTo({center:ME,zoom:Z(),duration:700});updateZone()}},
+      if(!simulated){ME=ll;meMk&&meMk.setLngLat(ME);updateZones();if(first&&!quiet&&glmap)glmap.easeTo({center:ME,zoom:Z(),duration:700});updateZone();checkZones()}},
     err=>{if(gpsWatch!==null)navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null;
       if(!quiet)toast(err.code===1?'Location is off · allow it in Settings':'Could not get your location')},
     {enableHighAccuracy:true,maximumAge:5000,timeout:20000})}
@@ -1287,7 +1318,7 @@ $('#search').addEventListener('click',()=>{/* temporary diagnostic: what iOS rep
   const cs=getComputedStyle($('#sa')),app=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
   toast(`top ${parseFloat(cs.paddingTop)||0} · bottom ${parseFloat(cs.paddingBottom)||0} · ${innerWidth}×${innerHeight} · ${app?'app':'browser'}`,true)});
 document.querySelectorAll('#tab .hit').forEach(h=>h.addEventListener('click',()=>{if(h.dataset.t!=='Explore')toast('Only the Explore tab is in this prototype')}));
-function reset(){stopJar();JLOG.length=0;PINS.forEach((p,i)=>{for(const k in p)delete p[k];Object.assign(p,INIT[i])});T=PINS.find(p=>p.target);floatOpen=true;closeSheets();closeCam();document.querySelectorAll('.full').forEach(f=>f.classList.remove('on'));$('#avatar .n').style.display='none';
+function reset(){stopJar();JLOG.length=0;zoneAt=null;$('#zAlert').classList.remove('on');PINS.forEach((p,i)=>{for(const k in p)delete p[k];Object.assign(p,INIT[i])});T=PINS.find(p=>p.target);floatOpen=true;closeSheets();closeCam();document.querySelectorAll('.full').forEach(f=>f.classList.remove('on'));$('#avatar .n').style.display='none';
   simulated=false;ME=(gps&&!gps.far)?gps.ll:START.slice();glmap&&glmap.jumpTo({center:CENTER,zoom:Z()});phone.classList.remove('hideui');drawPins();updateZones();layoutFloat()}
 $('#reset').addEventListener('click',reset);
 function fit(){const mob=innerWidth<=500,small=innerWidth<=860;let H=874,ty=0,bb=34,gap=46,visH=874;
