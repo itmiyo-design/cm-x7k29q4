@@ -505,7 +505,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 #explorer .cd .th img{display:block;width:100%;height:100%;object-fit:cover}
 #explorer .cd .th.nw{border:1.5px solid var(--ink)}
 #explorer .cd .bw{width:5px;height:5px;border-radius:50%;background:var(--ink);flex:none}
-#explorer .cd.sel{background:var(--main)}
+#explorer .cd.sel{background:var(--ink)}
 #explorer .cd.sel .nm{color:var(--white);font-weight:700}
 #explorer .cd.sel .th{border:1px solid var(--white)}
 #explorer .cd.sel .bw{background:var(--white)}
@@ -1427,7 +1427,7 @@ const JT=new Date(2026,10,30);   /* demo "today" */
 const BREWS=[['Pour-over · V60','15 g · 250 g · 2:45'],['Espresso','18 g · 36 g · 0:28'],['AeroPress','14 g · 200 g · 1:50'],['Cold brew','60 g · 600 ml · 12 h']];
 let jY,jM,jSel;
 const toNext=v=>{const i=STEPS.indexOf(TIER(v).n),nx=STEPS[i+1];return nx?`${nx-v} visit${nx-v>1?'s':''} to ${TIER(nx).name}${TIER(nx).star?' ★':''}`:'Top frame'};
-function monthData(y,m){if(NEWU)return {};const last=new Date(y,m+1,0).getDate(),E={},pool=cityCards(XCITY[0]).filter(d=>d.v);
+function monthData(y,m){if(NEWU)return {};const last=new Date(y,m+1,0).getDate(),E={},pool=cityCards(XCITY[0]).filter(d=>d.v&&!d.photo),i99=cityCards(XCITY[0])[0];
   const add=(d,e)=>(E[d]=E[d]||{ck:[],br:[]})[e.kind].push(e);
   let ck,nw,br;
   if(y===2026&&m===10){ck=[2,5,8,12,15,19,21,22,24,26,27,29];nw=[8,19,24];br=[1,3,5,9,13,17,20,26,28]}
@@ -1436,18 +1436,18 @@ function monthData(y,m){if(NEWU)return {};const last=new Date(y,m+1,0).getDate()
   const past=d=>new Date(y,m,d)<=JT;
   ck.filter(past).forEach((d,i)=>{const c=pool[(d*3+i)%pool.length],n=Math.max(1,c.v-((y*12+m)%3)-(30-d)%3);add(d,{kind:'ck',c,n,nw:nw.includes(d),t:`${9+(d*5)%9}:${String((d*17)%60).padStart(2,'0')}`})});
   br.filter(past).forEach(d=>{add(d,{kind:'br',b:BREWS[d%BREWS.length],t:`${7+(d*3)%8}:${String((d*23)%60).padStart(2,'0')}`})});
-  if(y===2026&&m===10){E[27]={ck:[{kind:'ck',c:pool[0],n:4,nw:false,t:'10:24'}],br:[{kind:'br',b:BREWS[0],t:'14:05'}]}}   /* matches the design's day detail */
+  if(y===2026&&m===10){E[27]={ck:[{kind:'ck',c:i99,n:4,nw:false,t:'10:24'}],br:[{kind:'br',b:BREWS[0],t:'14:05',nodot:1}]}}   /* matches the design's day detail */
   if(y===JT.getFullYear()&&m===JT.getMonth())JLOG.forEach(e=>add(JT.getDate(),{kind:'ck',c:{name:e.p.name,photo:e.p.photo,v:e.n},n:e.n,nw:e.nw,t:e.t}));
   return E}
 const jThumb=c=>c.photo?`<img src="${c.photo}" alt="">`:'';
 function drawJournal(){const E=monthData(jY,jM),first=new Date(jY,jM,1).getDay(),last=new Date(jY,jM+1,0).getDate();
   const isNow=jY===JT.getFullYear()&&jM===JT.getMonth();
-  $('#jMon').textContent=`${MONTHS[jM]} ${jY}`;$('#jNext').disabled=isNow;
-  const all=Object.values(E);$('#jCk').textContent=all.reduce((a,e)=>a+e.ck.length,0);$('#jBr').textContent=all.reduce((a,e)=>a+e.br.length,0);$('#jNw').textContent=all.reduce((a,e)=>a+e.ck.filter(c=>c.nw).length,0);
+  $('#jMon').textContent=`${MONTHS[jM]} ${jY}`;
+  const all=Object.values(E);$('#jCk').textContent=all.reduce((a,e)=>a+e.ck.length,0);$('#jBr').textContent=all.reduce((a,e)=>a+e.br.filter(b=>!b.nodot).length,0);$('#jNw').textContent=all.reduce((a,e)=>a+e.ck.filter(c=>c.nw).length,0);
   if(jSel==null||jSel>last){const ds=Object.keys(E).map(Number).sort((a,b)=>a-b);jSel=NEWU?JT.getDate():isNow&&jY===2026&&jM===10?27:ds.length?ds[ds.length-1]:1}
   let h='';for(let i=0;i<first;i++)h+='<div class="cd blank"></div>';
   for(let d=1;d<=last;d++){const e=E[d],fut=new Date(jY,jM,d)>JT,c=e&&e.ck[0];
-    h+=`<div class="cd ${isNow&&d===JT.getDate()?'today':''} ${d===jSel?'sel':''} ${fut?'fut':''}" data-d="${d}"><span class="nm">${d}</span>${c?`<div class="th ${c.c.photo?'':'phx'} ${e.ck.some(x=>x.nw)?'nw':''}">${jThumb(c.c)}</div>`:''}${e&&e.br.length?'<i class="bw"></i>':''}</div>`}
+    h+=`<div class="cd ${isNow&&d===JT.getDate()?'today':''} ${d===jSel?'sel':''} ${fut?'fut':''}" data-d="${d}"><span class="nm">${d}</span>${c?`<div class="th ${c.c.photo?'':'phx'} ${e.ck.some(x=>x.nw)?'nw':''}">${jThumb(c.c)}</div>`:''}${e&&e.br.some(b=>!b.nodot)?'<i class="bw"></i>':''}</div>`}
   $('#jGrid').innerHTML=h;
   $('#jGrid').querySelectorAll('.cd:not(.blank):not(.fut)').forEach(el=>el.addEventListener('click',()=>{jSel=+el.dataset.d;drawJournal()}));
   const e=E[jSel],wd=WDL[new Date(jY,jM,jSel).getDay()];
