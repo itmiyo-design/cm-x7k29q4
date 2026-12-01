@@ -815,6 +815,30 @@ v1、v2 不動，只改 `v3/`。
     - Explorer 明信片詳細頁的 Open on map：Morning Ferry → s7、Corner Kettle → s5、Little Tide → s1。
   - 店家卡片輪播會自動只從這 5 間裡挑附近的店。
 
+### 調整：地圖店家依照片改名；徽章換成正式的貼紙圖
+- **問題**：
+  - 地圖上的店換了咖啡店和車站的照片，但店名還是 7-Eleven，對不起來。
+  - 徽章（Badges 頁籤和個人卡的釘選徽章）還是灰底加 X 的佔位圖。使用者提供了 12 款徽章貼紙，每款都有 Earned 和 Locked 兩個版本。
+- **修正**：
+  - **店名和店型**（跟著照片）：
+
+    | 店 | 新店名 | 店型 | 照片 |
+    |---|---|---|---|
+    | s1 | 7-Eleven · Kunyang | City Café | 超商（不變） |
+    | s4 | Goro Goro Coffee | Pour-over bar | Goro Goro |
+    | s5 | À Demain Café | Espresso bar | À Demain |
+    | s7 | Kunyang Station · Exit 1 | Coffee stand | 昆陽捷運站 |
+    | s10 | Old House Café | Pour-over bar | 日式老屋 |
+
+  - **徽章貼紙**：
+    - 24 個 SVG 放在 `v3/badges/`，檔名是 `<名稱>-earned.svg` 和 `<名稱>-locked.svg`，例如 `first-visit-earned.svg`、`5-cafes-locked.svg`。
+    - Badges 頁籤：拿到的顯示 Earned 彩色版，還沒拿到的顯示 Locked 灰色版，取代原本的灰底 X 和虛線圓。
+      - 貼紙畫面是 100×100，圓形只佔約九成，所以畫成 92px 放進原本 84 的位置，看起來和設計稿的圓一樣大。
+      - PINNED 標籤、名稱、日期和進度條都不變。
+    - 新使用者預覽：所有徽章都顯示 Locked 版。
+    - WOC Tokyo 2027 沒有貼紙，維持原本的 `woccup.svg` 圖。
+    - 個人卡上的 3 個釘選徽章改成 First Visit、First Brew、7-day Streak 的彩色貼紙。新使用者預覽時，維持虛線的空位。
+
 ### 4. 收集冊的樣子（做法 A：相簿式插頁）
 - **問題**：點頭像進去後，看到的還是 v2 的 Sticker book，是圓形咖啡貼紙的格子，不像一本明信片冊。
 - **原因**：v3 從 v2 複製過來，`drawBook()` 還是依 v2 的貼紙設計畫的。

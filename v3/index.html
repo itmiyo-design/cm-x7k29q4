@@ -334,7 +334,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 #explorer .xname{font:700 30px/1.17 Roboto,sans-serif;letter-spacing:-.3px;color:var(--text)}
 #explorer .xttl{display:flex;align-items:center;gap:12px;border:0;background:var(--gray-2);border-radius:12px;padding:4px 16px;font:500 12px/14px Roboto,sans-serif;color:var(--text);cursor:pointer}
 #explorer .xpins{display:flex;align-items:center;gap:8px}
-#explorer .xpins .bp{width:28px;height:28px;border-radius:50%;flex:none}
+#explorer .xpins .bp{position:relative;width:28px;height:28px;border-radius:50%;flex:none}
+#explorer .xpins .bp img{position:absolute;left:-2px;top:-2px;width:32px;height:32px}
+#explorer:not(.newu) .xpins .bp{background:none}
+#explorer.newu .xpins .bp img{display:none}
 #explorer .xpins span{font:500 11px Roboto,sans-serif;color:var(--gray-5);white-space:nowrap}
 #explorer .xhr{height:1px;background:var(--gray-3);margin:14px 0}
 #explorer .xsts{display:flex;justify-content:space-between;padding:0 12px}
@@ -491,6 +494,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 #explorer .bd{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:8px;cursor:pointer}
 #explorer .bd .im{position:relative;width:84px;height:84px}
 #explorer .bd .im .c{position:absolute;inset:0;border-radius:50%}
+#explorer .bd .im .stk{position:absolute;left:-4px;top:-4px;width:92px;height:92px}   /* 100×100 sticker art: circle fills ~90%, so drawn a bit larger than the 84 slot */
 #explorer .bd .im .c.woc{background:#6993BC}
 #explorer .bd .im .c.woc .wocb{left:-1.3px;top:-11.3px;width:87.3px}
 #explorer .bd.todo .im .c{background-color:var(--gray-1);border:1.2px dashed var(--gray-3);box-sizing:border-box}
@@ -844,7 +848,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
             <div class="xinfo">
               <div class="xname">June</div>
               <button class="xttl" id="xTitle" type="button">Café Wanderer<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3.5l3 3 3-3"/></svg></button>
-              <div class="xpins"><i class="bp phx"></i><i class="bp phx"></i><i class="bp phx"></i><span id="xToNext">380 XP to Lv 4</span></div>
+              <div class="xpins"><i class="bp phx"><img src="badges/first-visit-earned.svg" alt="First Visit"></i><i class="bp phx"><img src="badges/first-brew-earned.svg" alt="First Brew"></i><i class="bp phx"><img src="badges/7-day-streak-earned.svg" alt="7-day Streak"></i><span id="xToNext">380 XP to Lv 4</span></div>
             </div>
           </div>
           <div class="xhr"></div>
@@ -997,11 +1001,11 @@ const CENTER=[121.5914,25.0512],START=KUNYANG.slice();   /* view: all 10 stores 
 const ZONE_R=50;   /* check-in radius in metres (stores are 25–100 m apart, so 120 m would overlap everything) */
 const STORE_PHOTO='photos/store.jpg';   /* placeholder front for every postcard */
 const PINS=[
- {id:'s1',tag:'Light roast',hours:'9–17',lng:121.5940408,lat:25.050243,rot:-5,name:'7-Eleven · Kunyang',area:'448 Zhongxiao E Rd Sec 6',target:true},
- {id:'s4',photo:'photos/goro-goro.jpg',tag:'Pour-over bar',hours:'8–18',lng:121.5941906,lat:25.0491456,rot:-3,name:'7-Eleven · Kunyang South',area:'Kunyang St · Nangang',v:30,got:'Sep 14',cup:'togo'},
- {id:'s5',photo:'photos/a-demain.jpg',tag:'Espresso bar',hours:'10–20',lng:121.5923298,lat:25.0533189,rot:5,name:'7-Eleven · Kunyang North',area:'Nangang · Taipei',v:10,got:'Nov 8',cup:'espresso'},
- {id:'s7',photo:'photos/kunyang-station.jpg',tag:'Pour-over bar',hours:'7–19',lng:121.5890897,lat:25.0490771,rot:3,name:'7-Eleven · Xiongqiang',area:'276 Zhongxiao E Rd Sec 6',v:3,got:'Nov 18',cup:'togo'},
- {id:'s10',photo:'photos/japanese-house.jpg',tag:'Pour-over bar',hours:'10–18',lng:121.5897932,lat:25.0531854,rot:-5,name:'7-Eleven · Kunyang West',area:'Nangang · Taipei',v:15,got:'Nov 3',cup:'iced'}
+ {id:'s1',tag:'City Café',hours:'9–17',lng:121.5940408,lat:25.050243,rot:-5,name:'7-Eleven · Kunyang',area:'448 Zhongxiao E Rd Sec 6',target:true},
+ {id:'s4',photo:'photos/goro-goro.jpg',tag:'Pour-over bar',hours:'8–18',lng:121.5941906,lat:25.0491456,rot:-3,name:'Goro Goro Coffee',area:'Kunyang St · Nangang',v:30,got:'Sep 14',cup:'togo'},
+ {id:'s5',photo:'photos/a-demain.jpg',tag:'Espresso bar',hours:'10–20',lng:121.5923298,lat:25.0533189,rot:5,name:'À Demain Café',area:'Nangang · Taipei',v:10,got:'Nov 8',cup:'espresso'},
+ {id:'s7',photo:'photos/kunyang-station.jpg',tag:'Coffee stand',hours:'7–19',lng:121.5890897,lat:25.0490771,rot:3,name:'Kunyang Station · Exit 1',area:'276 Zhongxiao E Rd Sec 6',v:3,got:'Nov 18',cup:'togo'},
+ {id:'s10',photo:'photos/japanese-house.jpg',tag:'Pour-over bar',hours:'10–18',lng:121.5897932,lat:25.0531854,rot:-5,name:'Old House Café',area:'Nangang · Taipei',v:15,got:'Nov 3',cup:'iced'}
 ].map(p=>({v:0,photo:STORE_PHOTO,...p})).sort((a,b)=>b.lat-a.lat);   /* north first → southern cards sit on top */
 const INIT=PINS.map(p=>({...p}));
 const stk=(c,cls='')=>`<div class="stk ${cls}">${CUPS[c]}</div>`;
@@ -1505,6 +1509,9 @@ function drawPostcards(){drawCities();const c=XCITY.find(c=>c.k===xCity),cards=c
   $('#xGrid').querySelectorAll('.xc').forEach(el=>el.addEventListener('click',()=>{const d=cards[+el.dataset.i];
     if(d.v)openPcd(d);else toast(`Not collected yet · ${d.km} away`)}))}
 /* Explorer · Badges tab — demo data following design "Try" (badge art: grey X placeholders except WOC) */
+const BSTK=new Set(['first-visit','5-cafes','3-cities','10-cafes','regular','night-owl','island-hopper','first-brew','7-day-streak','50-brews','pour-over-pro','early-bird']);
+const bslug=n=>n.toLowerCase().replace(/é/g,'e').replace(/ /g,'-');
+const bimg=(n,ok)=>BSTK.has(bslug(n))?`<img class="stk" src="badges/${bslug(n)}-${ok?'earned':'locked'}.svg" alt="">`:'';
 const WOCB='<img class="wocb" src="woccup.svg" alt=""><span class="wocl">WOC 2027</span>';
 const BADGES=[{t:'Café hopping',sub:'Earned by visiting cafés',b:[
     {n:'First Visit',got:'Oct 2',pin:1},{n:'5 Cafés',got:'Oct 19'},{n:'3 Cities',got:'Nov 8'},{n:'WOC Tokyo 2027',got:'Nov 21',woc:1},
@@ -1515,7 +1522,7 @@ let lbPinned=false;
 function drawBadges(){
   const lb=`<div class="xcard lb"><div class="art">${WOCB}</div><div class="tx"><span class="k">LATEST BADGE</span><b>WOC Tokyo 2027</b><span class="s">Earned Nov 21 · World of Coffee</span><button type="button" id="lbPin" class="${lbPinned?'on':''}">${lbPinned?'Pinned':'Pin to profile'}</button></div></div>`;
   $('#xBadges').innerHTML=lb+BADGES.map(g0=>{const g=NEWU?{...g0,b:g0.b.map(x=>({n:x.n,v:0,g:x.g||1,how:x.how}))}:g0;return `<div class="bgs"><div class="bgh"><div><b>${g.t}</b><span>${g.sub}</span></div><span>${g.b.filter(x=>x.got).length} / ${g.b.length}</span></div><div class="bgg">${g.b.map(x=>{const ok=!!x.got;
-    return `<div class="bd ${ok?'':'todo'}" data-t="${ok?`${x.n} · earned ${x.got}`:`${x.n} · ${x.how||`${x.g-x.v} more to go`}`}"><div class="im"><i class="c ${x.woc?'woc':'phx'}">${x.woc?WOCB:''}</i>${x.pin||(x.woc&&lbPinned)?'<span class="pnd">PINNED</span>':''}</div><b>${x.n}</b>${ok?`<span>Earned · ${x.got}</span>`:`<div class="pr"><i><u style="width:${x.v/x.g*100}%"></u></i>${x.v}/${x.g}</div>`}</div>`}).join('')}</div></div>`}).join('');
+    return `<div class="bd ${ok?'':'todo'}" data-t="${ok?`${x.n} · earned ${x.got}`:`${x.n} · ${x.how||`${x.g-x.v} more to go`}`}"><div class="im">${x.woc?`<i class="c woc">${WOCB}</i>`:bimg(x.n,ok)||'<i class="c phx"></i>'}${x.pin||(x.woc&&lbPinned)?'<span class="pnd">PINNED</span>':''}</div><b>${x.n}</b>${ok?`<span>Earned · ${x.got}</span>`:`<div class="pr"><i><u style="width:${x.v/x.g*100}%"></u></i>${x.v}/${x.g}</div>`}</div>`}).join('')}</div></div>`}).join('');
   $('#xBadges').querySelectorAll('.bd').forEach(e=>e.addEventListener('click',()=>toast(e.dataset.t)));
   $('#lbPin').addEventListener('click',()=>{lbPinned=!lbPinned;drawBadges();toast(lbPinned?'WOC Tokyo 2027 pinned to your profile':'Unpinned')})}
 /* Explorer · Journal tab — demo data following design "Try" (Nov 2026; "today" is Nov 30, 2026); other months are seeded; check-ins made on the map land on today */
