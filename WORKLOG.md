@@ -688,6 +688,35 @@ v1、v2 不動，只改 `v3/`。
   - 虛線的「還沒拿到 / 還沒收集」樣式不受影響。
   - 第 1、2、4 項維持原本做法。
 
+### 新增：Explorer 空狀態的定位小卡＋定位權限的兩個面板
+- **問題**：
+  - 空狀態底部的「Location is off — needed to check in. Turn on」只是一條灰色橫條，點了只會把橫條藏起來，沒有真的去開定位。
+  - 也沒有說明為什麼需要定位，或者拒絕過之後要怎麼重新打開。
+  - 設計稿：Try · Empty state · new location card、Try · Location pre-permission、Try · Location denied → Settings。
+- **修正**：
+  - **定位小卡**：
+    - 拿掉原本的橫條，在「Find cafés nearby」按鈕上方放一張小卡（--gray-1 底、圓角 16、內距 14）。
+    - 左邊是 40 的白色圓形，裡面放定位圖示；中間是「Turn on location」（14 粗體）和「Needed to check in at cafés.」（12，--gray-5）；右邊是 --ink 底的「Turn on」小按鈕。
+    - 已經允許定位時，這張小卡不顯示。
+    - 三步驟那一列照新稿加左右內距 12，每格寬 60。
+  - **說明面板**（還沒問過權限、或還不知道狀態時）：
+    - 背景變暗，白色面板從下方滑出（上方圓角 28，頂端有拉桿；內距 10 / 24 / 34，間距 16）。
+    - 內容依序是：140 的圓形地圖（先用佔位圖，白框加淡陰影）和中間的定位針、「Check in with your location」、說明文字、--gray-1 底的提示「Next, iOS will ask…」、Continue、Not now。
+    - 按 Continue：先關掉面板，再呼叫瀏覽器的定位請求（`navigator.geolocation.getCurrentPosition`）。
+      - 允許：小卡消失，跳「Location on」，並開始跟隨目前位置。
+      - 拒絕：直接打開下一個設定引導面板。
+  - **設定引導面板**（已經拒絕過時）：
+    - 點 Turn on 直接打開這個面板。
+    - 內容依序是：72 的 --gray-2 圓形加「定位關閉」圖示、「Location is turned off」、說明、--gray-1 底的三步驟（白色圓形數字：Open Settings / Tap Location / Choose “While Using the App”）、Open Settings、Not now。
+    - 網頁沒辦法直接打開 iPhone 的設定，所以 Open Settings 會關掉面板，並用 toast 提示去哪裡開。
+  - **關閉方式**：點暗處、點拉桿、點 Not now、或往下滑。
+  - **權限狀態**：
+    - 用 Permissions API 讀目前是「允許 / 拒絕 / 還沒問」，狀態改變時跟著更新。
+    - 地圖上原本的 GPS 成功或被拒絕時，也會同步這個狀態。
+  - **量測結果**：說明面板頂端 395（設計稿 394），設定引導面板高 468（和設計稿相同）。
+- **和設計稿的差異**：
+  - 設計稿標註的定位小卡高 82（說明文字的框高兩行），但畫出來只有一行；程式依畫面做成一行，小卡高 68，所以下方按鈕的位置比標註高 14px。
+
 ### 4. 收集冊的樣子（做法 A：相簿式插頁）
 - **問題**：點頭像進去後，看到的還是 v2 的 Sticker book，是圓形咖啡貼紙的格子，不像一本明信片冊。
 - **原因**：v3 從 v2 複製過來，`drawBook()` 還是依 v2 的貼紙設計畫的。
