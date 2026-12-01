@@ -372,7 +372,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 #explorer .city .stp svg.rg{position:absolute;inset:0;transform:rotate(-90deg)}
 #explorer .city .lm{position:absolute;left:6px;top:6px;width:52px;height:52px;border-radius:50%;background:var(--gray-2);display:grid;place-items:center}
 #explorer .city.on .lm{background:var(--white)}
-#explorer .city .lm i{width:26px;height:26px;border-radius:4px}
+#explorer .city .lm img{display:block;width:52px;height:52px}
 #explorer .city.lock .lm i{opacity:.35}
 #explorer .city .lk{position:absolute;left:44px;top:44px;width:20px;height:20px;border-radius:50%;background:var(--white);display:grid;place-items:center}
 #explorer .city .tag{position:absolute;left:-2px;top:-2px;background:var(--white);border-radius:6px;padding:2px 5px;font:500 8px/9px Roboto,sans-serif;letter-spacing:.64px;color:var(--text)}
@@ -1481,8 +1481,8 @@ function xTab(k){document.querySelectorAll('#explorer .xtab button').forEach(b=>
 /* Explorer · Postcards tab — demo data following design "Try" (Taipei 7/12 …) */
 const XCITY=[{k:'tpe',name:'Taipei',total:12,reward:['Title · Taipei Local','Special postcard'],
     got:[],todo:[]},   /* filled from the map stores by tpeSync() */
-  {k:'txg',name:'Taichung',total:8,reward:['Title · Taichung Local','Special postcard'],got:[['Calligraphy Café',2,'West District','','Sep 20, 2026','Oct 11, 2026']]},
-  {k:'tnn',name:'Tainan',total:6,reward:['Title · Tainan Local','Special postcard'],got:[['Shennong Coffee',1,'West Central','','Aug 9, 2026','Aug 9, 2026']]},
+  {k:'txg',name:'Taichung',total:8,reward:['Title · Taichung Local','Special postcard'],got:[['Old Taichung Station',2,'Central District','photos/taichung-station.jpg','Sep 20, 2026','Oct 11, 2026']]},
+  {k:'tnn',name:'Tainan',total:6,reward:['Title · Tainan Local','Special postcard'],got:[['Tainan Confucius Temple',1,'West Central','photos/tainan-temple.jpg','Aug 9, 2026','Aug 9, 2026']]},
   {k:'khh',name:'Kaohsiung',total:6,reward:['Title · Kaohsiung Local','Special postcard'],got:[]},
   {k:'tyo',name:'Tokyo',total:10,reward:['Title · Tokyo Local','Special postcard'],got:[],tag:'EXPO'}];
 let xCity='tpe';
@@ -1510,7 +1510,7 @@ function cardHTML(d,i){
   const t=TIER(d.v);
   return `<div class="xc ${t.cls}" data-i="${i}"><div class="fm"><div class="art ${d.photo?'':'phx'}">${d.photo?`<img src="${d.photo}" alt="">`:''}</div>${t.star?STAR(t.sc):''}<span class="n">×${d.v}</span></div><div class="cap"><div class="nm">${d.name}</div><div class="mt"><i></i><b>${t.name}${t.star?' ★':''}</b>· ${d.area}</div></div></div>`}
 function drawCities(){tpeSync();$('#xCities2').innerHTML=XCITY.map(c=>{const g=c.got.length,on=c.k===xCity,lock=!g,C=2*Math.PI*30.08;
-  return `<button type="button" class="city ${on?'on':''} ${lock?'lock':''}" data-k="${c.k}"><div class="stp"><svg class="rg" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30.08" fill="none" stroke="var(--gray-3)" stroke-width="3.84"/>${g?`<circle cx="32" cy="32" r="30.08" fill="none" stroke="${on?'var(--main)':'var(--olive)'}" stroke-width="3.84" stroke-dasharray="${C*g/c.total} ${C}"/>`:''}</svg><div class="lm"><i class="phx"></i></div>${lock?`<span class="lk">${LOCK}</span>`:''}${c.tag?`<span class="tag">${c.tag}</span>`:''}</div><b>${c.name}</b><span>${g}/${c.total}</span></button>`}).join('');
+  return `<button type="button" class="city ${on?'on':''} ${lock?'lock':''}" data-k="${c.k}"><div class="stp"><svg class="rg" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30.08" fill="none" stroke="var(--gray-3)" stroke-width="3.84"/>${g?`<circle cx="32" cy="32" r="30.08" fill="none" stroke="${on?'var(--main)':'var(--olive)'}" stroke-width="3.84" stroke-dasharray="${C*g/c.total} ${C}"/>`:''}</svg><div class="lm"><img src="landmarks/${c.k==='tpe'?'taipei':c.k==='txg'?'taichung':c.k==='tnn'?'tainan':c.k==='khh'?'kaohsiung':'tokyo'}.svg" alt=""></div>${lock?`<span class="lk">${LOCK}</span>`:''}${c.tag?`<span class="tag">${c.tag}</span>`:''}</div><b>${c.name}</b><span>${g}/${c.total}</span></button>`}).join('');
   $('#xCities2').querySelectorAll('.city').forEach(b=>b.addEventListener('click',()=>{xCity=b.dataset.k;drawPostcards()}))}
 function drawPostcards(){drawCities();const c=XCITY.find(c=>c.k===xCity),cards=cityCards(c),g=c.got.length;
   $('#ccName').textContent=c.name;$('#ccNum').textContent=`${g} of ${c.total} collected`;
@@ -1544,7 +1544,7 @@ const JT=new Date(2026,10,30);   /* demo "today" */
 const BREWS=[['Pour-over · V60','15 g · 250 g · 2:45'],['Espresso','18 g · 36 g · 0:28'],['AeroPress','14 g · 200 g · 1:50'],['Cold brew','60 g · 600 ml · 12 h']];
 let jY,jM,jSel;
 const toNext=v=>{const i=STEPS.indexOf(TIER(v).n),nx=STEPS[i+1];return nx?`${nx-v} visit${nx-v>1?'s':''} to ${TIER(nx).name}${TIER(nx).star?' ★':''}`:'Top frame'};
-function monthData(y,m){if(NEWU)return {};const last=new Date(y,m+1,0).getDate(),E={},cs0=(tpeSync(),cityCards(XCITY[0]).filter(d=>d.v)),pool=cs0.map(d=>({...d,photo:''})),i99=cs0[0];
+function monthData(y,m){if(NEWU)return {};const last=new Date(y,m+1,0).getDate(),E={},cs0=(tpeSync(),cityCards(XCITY[0]).filter(d=>d.v)),pool=cs0,i99=cs0[0];
   const add=(d,e)=>(E[d]=E[d]||{ck:[],br:[]})[e.kind].push(e);
   let ck,nw,br;
   if(y===2026&&m===10){ck=[2,5,8,12,15,19,21,22,24,26,27,29];nw=[8,19,24];br=[1,3,5,9,13,17,20,26,28]}
@@ -1569,7 +1569,7 @@ function drawJournal(){const E=monthData(jY,jM),first=new Date(jY,jM,1).getDay()
   $('#jGrid').querySelectorAll('.cd:not(.blank):not(.fut)').forEach(el=>el.addEventListener('click',()=>{jSel=+el.dataset.d;drawJournal()}));
   const e=E[jSel],wd=WDL[new Date(jY,jM,jSel).getDay()];
   const rows=e?[...e.ck.map(c=>({t:c.t,h:`<span class="tm">${c.t}</span><div class="t ${c.c.photo?'':'phx'}">${jThumb(c.c)}</div><div class="tx"><b>${c.c.name}</b><span>Visit ×${c.n} · +20 XP</span><i>${c.nw?'New postcard':toNext(c.n)}</i></div>`})),
-    ...e.br.map(b=>({t:b.t,h:`<span class="tm">${b.t}</span><div class="t phx"></div><div class="tx"><b>${b.b[0]}</b><span>${b.b[1]} · +10 XP</span><i>Brew</i></div>`}))].sort((a,b)=>a.t.localeCompare(b.t,undefined,{numeric:true})):[];
+    ...e.br.map(b=>({t:b.t,h:`<span class="tm">${b.t}</span><div class="tx"><b>${b.b[0]}</b><span>${b.b[1]} · +10 XP</span><i>Brew</i></div>`}))].sort((a,b)=>a.t.localeCompare(b.t,undefined,{numeric:true})):[];
   const xp=e?e.ck.length*20+e.br.length*10:0;
   $('#jDay').innerHTML=`<div class="hd"><b>${wd}, ${MONTHS[jM].slice(0,3)} ${jSel}</b>${xp?`<span>+${xp} XP</span>`:''}</div>`+(rows.length?rows.map(r=>`<div class="dr">${r.h}</div>`).join(''):'<p class="none">No check-ins or brews this day</p>')}
 $('#jPrev').addEventListener('click',()=>{if(--jM<0){jM=11;jY--}jSel=null;drawJournal()});

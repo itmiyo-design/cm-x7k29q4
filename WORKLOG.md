@@ -874,6 +874,23 @@ v1、v2 不動，只改 `v3/`。
     - 27 日的紀錄改成 Goro Goro Coffee（有照片）。
     - 沒有任何收集店時不會出錯。
 
+### 調整：城市圖示、台中台南照片、日曆放照片、沖煮紀錄拿掉圖片欄
+- **問題**：
+  - Postcards 頁籤的城市圓圈裡還是灰底加 X 的佔位圖。
+  - 台中、台南的明信片沒有照片。
+  - Journal 日曆的小圖大多是佔位圖。
+  - 沖煮紀錄有一格空白的圖片欄位。
+- **修正**：
+  - **城市圖示**：
+    - 使用者提供 5 個地標 SVG，放在 `v3/landmarks/`。
+    - 對應：taipei（Landmark-4，101 塔）、taichung（Landmark-3，歌劇院波浪屋頂）、tainan（Landmark-2，廟宇屋頂）、kaohsiung（Landmark-1）、tokyo（Landmark，東京鐵塔）。
+    - 這幾個 SVG 本身就有 52 的圓底，還沒去過的城市圖示本身就是淡化版，所以直接放進原本的地標位置。
+  - **台中、台南明信片**：
+    - 加上使用者提供的照片 `photos/taichung-station.jpg`、`photos/tainan-temple.jpg`。
+    - 店名跟著照片改成 Old Taichung Station（Central District）和 Tainan Confucius Temple（West Central）。
+  - **Journal 日曆**：打卡日的小圖和當天紀錄的小圖，都改用地圖店家的照片，不再是佔位圖。
+  - **沖煮紀錄**：拿掉左邊的圖片欄位，時間後面直接接沖煮名稱。
+
 ### 4. 收集冊的樣子（做法 A：相簿式插頁）
 - **問題**：點頭像進去後，看到的還是 v2 的 Sticker book，是圓形咖啡貼紙的格子，不像一本明信片冊。
 - **原因**：v3 從 v2 複製過來，`drawBook()` 還是依 v2 的貼紙設計畫的。
