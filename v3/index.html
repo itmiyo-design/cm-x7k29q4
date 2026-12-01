@@ -182,7 +182,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 .pcm .hd{position:absolute;left:0;top:0;width:60px;height:64px;zoom:3;transform:scale(.33334);transform-origin:0 0}   /* drawn at 3× then shrunk → frames stay sharp when the marker grows */
 .pcm .fu,.pcm .card{position:absolute;inset:0;transform-origin:30px 57px}
 .pcm .fu{transition:transform .35s cubic-bezier(.2,1.5,.4,1)}
-.pcm.sel .fu{transform:scale(1.3)}
+.pcm.sel .fu{transform:scale(1.4)}
 .pcm .card{transform:rotate(var(--r)) scale(.92);transition:transform .4s cubic-bezier(.2,1.6,.4,1)}
 .pcm .fr{position:absolute;left:0;width:60px;pointer-events:none;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.18))}   /* ornament shadows moved out of the SVGs into CSS */
 .pcm .ph{position:absolute;left:7.1px;top:17.34px;width:45.65px;height:29.49px;overflow:hidden;border-radius:3.4px;background:#fbf7f0;isolation:isolate}
@@ -203,43 +203,52 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 /* real map */
 #gl{position:absolute;left:0;top:0;width:402px;height:874px;transform-origin:0 0}
 .mk{cursor:pointer}.mki{position:absolute;left:0;top:0;transform-origin:0 0}
-.mk.zl{background:#fff;color:#2f3b36;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.14);pointer-events:none;cursor:default}
-.mk.zl.in{background:var(--g);color:#fff}
+.mk.zl{background:#fff;color:#1A1A1A;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.1);pointer-events:none;cursor:default}
 #attr{position:absolute;left:14px;top:calc(130px + var(--ty));z-index:2;font:9px Roboto,sans-serif;color:rgba(90,70,50,.55);text-decoration:none;pointer-events:auto}
 /* check-in card (live text instead of a Figma picture) */
-/* v3 place sheet: the store's postcard sticks out of the top, info + one action below */
-#sPlace{height:calc(244px + var(--bb) + var(--ob));overflow:visible;transform:translateY(calc(100% + 80px))}   /* closed: push the sticking-out postcard off screen too */
+/* v3 place: swipeable store cards — design "Swipe v2" (Figma 9802:28988 …). Cards 330 wide, next card peeks at the right edge */
+#sPlace{--main:#3E7D66;--ink:#3A3A3A;--text:#1A1A1A;--white:#FFFFFF;--gray-1:#F7F7F5;--gray-2:#EBE8E3;--gray-3:#DEDBD5;--gray-4:#C1BDB0;--gray-5:#75736E;
+  height:auto;background:none;box-shadow:none;border:0;border-radius:0;overflow:visible;padding-bottom:calc(40px + var(--ob));transform:translateY(calc(100% + 60px));font-family:Roboto,sans-serif;color:var(--text);pointer-events:none}
 #sPlace.on{transform:none}
-#sPlace .grab{position:absolute;left:183px;top:10px;width:36px;height:5px;border-radius:3px;background:#dedede}
-#ppv{position:absolute;left:20px;top:-48px;width:172px;height:116px;padding:5px;background:#fff;border-radius:4px;box-shadow:0 10px 24px rgba(60,40,20,.25);transform:rotate(-3deg);cursor:pointer}
-#ppv .ph{position:relative;width:100%;height:100%;overflow:hidden;border-radius:2px;background:#fbf7f0;isolation:isolate}
-#ppv .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15);transition:filter .6s}
-#ppv .ph img.sk{filter:grayscale(1) invert(1) blur(1.3px);mix-blend-mode:color-dodge;transition:opacity .6s}
-#ppv .ph::after{content:"";position:absolute;inset:0;background:rgba(247,239,227,.45);mix-blend-mode:multiply;transition:opacity .6s}
-#ppv .stp{position:absolute;right:12px;top:12px;width:22px;height:26px;border:1.5px dashed rgba(70,58,44,.6);border-radius:2px;background:rgba(255,255,255,.6)}
-#ppv .pm{display:none}
-#ppv .lk{position:absolute;left:12px;bottom:11px;font:700 10px/18px Roboto,sans-serif;letter-spacing:.6px;color:#6e5d4a;background:rgba(255,255,255,.85);padding:0 7px;border-radius:9px}
-#ppv.got .ph img{filter:none}#ppv.got .ph img.sk,#ppv.got .ph::after{opacity:0}
-#ppv.got .stp{border:2px dotted #fff;background:var(--g)}
-#ppv.got .pm{display:block;position:absolute;right:24px;top:6px;width:40px;height:40px;color:#26332e;opacity:.8}
-#ppv.got .lk{background:rgba(255,255,255,.92);color:var(--g)}
-#sPlace.in #ppv{animation:bob 1.6s ease-in-out infinite}
-#sPlace.in #ppv .ph::after{opacity:.3}
-@keyframes bob{50%{transform:rotate(-3deg) translateY(-6px);box-shadow:0 16px 28px rgba(60,40,20,.22)}}
-#sPlace .pst{position:absolute;left:208px;right:16px;top:22px}
-#plChip{display:inline-block;font:700 10px/22px Roboto,sans-serif;letter-spacing:.6px;padding:0 9px;border-radius:11px;background:#efefef;color:#8d8d8d;white-space:nowrap}
-#sPlace.in #plChip{background:#e3f0ea;color:var(--g)}#sPlace.got #plChip{background:var(--g);color:#fff}
-#plNo{display:block;margin-top:7px;font:500 13px Roboto,sans-serif;color:#9a9a9a}
-#plName{position:absolute;left:20px;right:16px;top:88px;font:700 21px Roboto,sans-serif;color:#2f3b36;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#plArea{position:absolute;left:20px;right:16px;top:118px;font:14px Roboto,sans-serif;color:#8d8d8d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#plSub{position:absolute;left:20px;right:16px;top:142px;display:flex;align-items:center;gap:6px;font:500 14px Roboto,sans-serif;color:#6b6b6b;white-space:nowrap}
-#plSub svg{flex:none;width:16px;height:16px}
-#sPlace.in #plSub,#sPlace.got #plSub{color:var(--g)}
-#ckBtn{position:absolute;left:20px;top:180px;width:362px;height:48px;border:0;border-radius:24px;background:#ececec;color:#a3a3a3;font:500 16px Roboto,sans-serif;cursor:pointer;transition:background .3s,color .3s}
-#sPlace.in #ckBtn{background:var(--g);color:#fff}
-#sPlace.got #ckBtn{background:#fff;color:var(--g);box-shadow:inset 0 0 0 1.5px var(--g)}
-#sPlace.got.in #ckBtn{background:var(--g);color:#fff;box-shadow:none}
-#demo{top:auto!important;bottom:calc(244px + var(--bb) + var(--ob) + 12px)}
+#pcar{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-left:16px;padding:40px 0 16px 16px;margin-bottom:-16px;scrollbar-width:none;overscroll-behavior-x:contain;pointer-events:auto}
+#pcar::-webkit-scrollbar{display:none}
+#pcar::after{content:"";flex:none;width:44px}   /* lets the last card snap to the left edge */
+.plc{position:relative;flex:none;width:330px;height:245px;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;background:var(--white);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:10px;filter:drop-shadow(0 6px 10px rgba(26,31,26,.12))}
+.plc .top{display:flex;gap:12px;align-items:flex-start;height:44px}
+.plc .sp{flex:none;width:118px}
+.plc .st{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.plc .pill{border-radius:10px;padding:3px 9px;font:700 9px/11px Roboto,sans-serif;letter-spacing:.72px;white-space:nowrap;background:var(--main);color:var(--white)}
+.plc.new .pill{background:none;color:var(--main);box-shadow:inset 0 0 0 1.2px var(--main);padding:4.2px 10.2px}
+.plc .st small{font:400 11px/13px Roboto,sans-serif;color:var(--gray-5)}
+.plc .sv{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:var(--gray-1);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.plc .sv path{fill:none;stroke:currentColor;stroke-width:1.44}
+.plc .sv.on path{fill:currentColor;stroke:none}
+.plc .ttl{display:flex;flex-direction:column;gap:3px;min-width:0}
+.plc .ttl b{font:700 20px/23px Roboto,sans-serif;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plc .ttl span{font:400 12px/14px Roboto,sans-serif;color:var(--gray-5)}
+.plc .ds{display:flex;align-items:center;gap:6px;font:500 13px/15px Roboto,sans-serif;color:var(--main);white-space:nowrap}
+.plc .ch{display:flex;gap:6px}
+.plc .ch span{background:var(--gray-1);border-radius:10px;padding:4px 9px;font:500 11px/13px Roboto,sans-serif;color:var(--ink);white-space:nowrap}
+.plc .ac{display:flex;align-items:center;gap:10px;padding-top:4px}
+.plc .nv{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--gray-1);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.plc .ck{flex:1;min-width:0;height:46px;border-radius:24px;border:0;background:var(--ink);color:var(--white);font:700 15px/18px Roboto,sans-serif;cursor:pointer;white-space:nowrap}
+.plc .ck.far{background:none;color:var(--main);box-shadow:inset 0 0 0 1.5px var(--main);font-size:13px}
+/* postcard thumbnail: 124×86, tilted, sticking out of the top-left corner */
+.plc .pcf{position:absolute;left:6px;top:-32px;width:124px;height:86px;border-radius:8px;background:var(--white);transform:rotate(-5.87deg);filter:drop-shadow(0 4px 5px rgba(26,26,20,.18));cursor:pointer}
+.plc .pcf .im{position:absolute;left:4px;top:4px;right:4px;bottom:4px;border-radius:5px;overflow:hidden;background:#E3E3E3}
+.plc .pcf .im img{display:block;width:100%;height:100%;object-fit:cover}
+.plc .pcf .tv{position:absolute;left:8px;top:63px;background:rgba(255,255,255,.92);border-radius:8px;padding:3px 7px;font:700 8px/9px Roboto,sans-serif;letter-spacing:.8px;color:var(--main)}
+.plc .pcf .st2{position:absolute;left:50%;top:-10px;width:20px;height:20px;margin-left:-10px;overflow:visible}
+.plc.t3 .pcf::after{content:"";position:absolute;left:2px;top:2px;right:2px;bottom:2px;border:1px solid var(--main);border-radius:6.5px;pointer-events:none}
+.plc.t5 .pcf{background:linear-gradient(145.26deg,#7A4A22 14.286%,#D9A066 46.429%,#E8B983 53.571%,#8C5A2B 85.714%)}
+.plc.t15 .pcf{background:linear-gradient(145.26deg,#5F6872 14.286%,#B9C1C8 44.286%,#E4E8EB 53.571%,#6C757E 85.714%)}
+.plc.t30 .pcf{background:linear-gradient(145.26deg,#A8761A 14.286%,#F2CF6B 46.429%,#FBE6A2 53.571%,#B8862A 85.714%)}
+.plc.new .pcf{background:#FBF1E2;box-shadow:inset 0 0 0 1.2px #D9C7AE;border:1.2px dashed #D9C7AE;box-sizing:border-box}
+.plc.new .pcf b{position:absolute;left:0;right:0;top:24px;text-align:center;font:700 26px/30px Roboto,sans-serif;color:#CDB89A}
+#plDots{position:absolute;left:0;right:0;bottom:calc(20px + var(--ob));display:flex;justify-content:center;gap:6px;pointer-events:auto}
+#plDots i{width:6px;height:6px;border-radius:3px;background:var(--gray-4);transition:width .25s,background .25s}
+#plDots i.on{width:18px;background:var(--ink)}
+#demo{top:auto!important;bottom:calc(345px + var(--ob))}
 /* camera → AI cutout */
 #cam{position:absolute;inset:0;z-index:40;background:#111;display:none;color:#fff;font-family:"Noto Sans TC",Roboto,sans-serif}
 #cam.on{display:block}
@@ -803,9 +812,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
         <h3>Picks</h3><p class="sub">Swipe to explore collections</p>
         <div class="pkrow"><div class="pc big tap" id="pCard"></div><div class="pc big alt"></div><div class="pc big alt2"></div></div>
         <div class="d3"><i class="on"></i><i></i><i></i></div></div>
-      <div id="sPlace" class="sheet" ><i class="grab"></i><div id="ppv" role="button" aria-label="Postcard"></div>
-        <div class="pst"><span id="plChip"></span><b id="plNo"></b></div>
-        <b id="plName"></b><span id="plArea"></span><span id="plSub"></span><button id="ckBtn" type="button">Check in</button></div>
+      <div id="sPlace" class="sheet" ><div id="pcar"></div><div id="plDots"></div></div>
       <button id="demo" type="button">▶ Simulate walking in</button>
       <div id="detail" class="full"><div class="hero"><button class="bk" id="dBack" type="button" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3e7d66" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
           <span class="pill">EDITOR'S PICKS · TAIPEI</span><h2>Taipei coffee crawl</h2><p>Six Taipei classics plus your test spot, picked by the Acaia team.</p></div>
@@ -980,16 +987,16 @@ const CENTER=[121.5914,25.0512],START=KUNYANG.slice();   /* view: all 10 stores 
 const ZONE_R=50;   /* check-in radius in metres (stores are 25–100 m apart, so 120 m would overlap everything) */
 const STORE_PHOTO='photos/store.jpg';   /* placeholder front for every postcard */
 const PINS=[
- {id:'s1',lng:121.5940408,lat:25.050243,rot:-5,name:'7-Eleven · Kunyang',area:'448 Zhongxiao E Rd Sec 6',target:true},
- {id:'s2',lng:121.593968,lat:25.050856,rot:4,name:'7-Eleven · Kunyang St',area:'Kunyang St · Nangang',v:20,got:'Oct 2',cup:'latte'},
- {id:'s3',lng:121.5941708,lat:25.0502456,rot:6,name:'FamilyMart · New Kunyang',area:'145 Kunyang St',v:5,got:'Nov 12',cup:'drip'},
- {id:'s4',lng:121.5941906,lat:25.0491456,rot:-3,name:'7-Eleven · Kunyang South',area:'Kunyang St · Nangang',v:30,got:'Sep 14',cup:'togo'},
- {id:'s5',lng:121.5923298,lat:25.0533189,rot:5,name:'7-Eleven · Kunyang North',area:'Nangang · Taipei',v:10,got:'Nov 8',cup:'espresso'},
- {id:'s6',lng:121.5920672,lat:25.0540037,rot:-6,name:'7-Eleven · Chenggong Rd',area:'Chenggong Rd Sec 1',v:50,got:'Aug 30',cup:'drip'},
- {id:'s7',lng:121.5890897,lat:25.0490771,rot:3,name:'7-Eleven · Xiongqiang',area:'276 Zhongxiao E Rd Sec 6',v:3,got:'Nov 18',cup:'togo'},
- {id:'s8',lng:121.5929112,lat:25.0545154,rot:-4,name:'Hi-Life · Chenggong Rd',area:'Chenggong Rd Sec 1'},
- {id:'s9',lng:121.5930695,lat:25.0545407,rot:5,name:'FamilyMart · Chenggong Rd',area:'Chenggong Rd Sec 1',v:1,got:'Nov 24',cup:'latte'},
- {id:'s10',lng:121.5897932,lat:25.0531854,rot:-5,name:'7-Eleven · Kunyang West',area:'Nangang · Taipei',v:15,got:'Nov 3',cup:'iced'}
+ {id:'s1',tag:'Light roast',hours:'9–17',lng:121.5940408,lat:25.050243,rot:-5,name:'7-Eleven · Kunyang',area:'448 Zhongxiao E Rd Sec 6',target:true},
+ {id:'s2',tag:'Espresso bar',hours:'10–20',lng:121.593968,lat:25.050856,rot:4,name:'7-Eleven · Kunyang St',area:'Kunyang St · Nangang',v:20,got:'Oct 2',cup:'latte'},
+ {id:'s3',tag:'Pour-over bar',hours:'8–18',lng:121.5941708,lat:25.0502456,rot:6,name:'FamilyMart · New Kunyang',area:'145 Kunyang St',v:5,got:'Nov 12',cup:'drip'},
+ {id:'s4',tag:'Pour-over bar',hours:'8–18',lng:121.5941906,lat:25.0491456,rot:-3,name:'7-Eleven · Kunyang South',area:'Kunyang St · Nangang',v:30,got:'Sep 14',cup:'togo'},
+ {id:'s5',tag:'Espresso bar',hours:'10–20',lng:121.5923298,lat:25.0533189,rot:5,name:'7-Eleven · Kunyang North',area:'Nangang · Taipei',v:10,got:'Nov 8',cup:'espresso'},
+ {id:'s6',tag:'Light roast',hours:'9–17',lng:121.5920672,lat:25.0540037,rot:-6,name:'7-Eleven · Chenggong Rd',area:'Chenggong Rd Sec 1',v:50,got:'Aug 30',cup:'drip'},
+ {id:'s7',tag:'Pour-over bar',hours:'7–19',lng:121.5890897,lat:25.0490771,rot:3,name:'7-Eleven · Xiongqiang',area:'276 Zhongxiao E Rd Sec 6',v:3,got:'Nov 18',cup:'togo'},
+ {id:'s8',tag:'Light roast',hours:'9–17',lng:121.5929112,lat:25.0545154,rot:-4,name:'Hi-Life · Chenggong Rd',area:'Chenggong Rd Sec 1'},
+ {id:'s9',tag:'Espresso bar',hours:'8–20',lng:121.5930695,lat:25.0545407,rot:5,name:'FamilyMart · Chenggong Rd',area:'Chenggong Rd Sec 1',v:1,got:'Nov 24',cup:'latte'},
+ {id:'s10',tag:'Pour-over bar',hours:'10–18',lng:121.5897932,lat:25.0531854,rot:-5,name:'7-Eleven · Kunyang West',area:'Nangang · Taipei',v:15,got:'Nov 3',cup:'iced'}
 ].map(p=>({v:0,photo:STORE_PHOTO,...p})).sort((a,b)=>b.lat-a.lat);   /* north first → southern cards sit on top */
 const INIT=PINS.map(p=>({...p}));
 const stk=(c,cls='')=>`<div class="stk ${cls}">${CUPS[c]}</div>`;
@@ -1082,9 +1089,9 @@ function initMap(){
   glmap.on('click',e=>{const t=e.originalEvent&&e.originalEvent.target;if(t&&t.closest&&t.closest('.mk'))return;if(mode==='place')closeSheets()});
 }
 /* v3: postcards grow as you zoom in (≈×1.55 at a store's zoom, max ×2.2) so the photo can be read */
-function setZk(){if(!glmap)return;const k=Math.max(.8,Math.min(2.2,Math.pow(2,(glmap.getZoom()-Z())*.35)));$('#gl').style.setProperty('--zk',k.toFixed(3))}
+function setZk(){if(!glmap)return;const k=Math.max(.8,Math.min(2.2,Math.pow(2,(glmap.getZoom()-Z())*.35)));$('#gl').style.setProperty('--zk',k.toFixed(3));if(zlMk)zlMk.setOffset(zlOff())}
 /* v3: the store you opened is bigger than its neighbours and sits on top of any card it overlaps */
-function markSel(){PINS.forEach(q=>{if(!q._el||!q.photo)return;const on=mode==='place'&&q===T;q._el.style.zIndex=on?5:'';const e=q._el.querySelector('.pcm');e&&e.classList.toggle('sel',on)})}
+function markSel(){PINS.forEach(q=>{if(!q._el||!q.photo)return;const on=mode==='place'&&q===T;q._el.style.zIndex=on?5:'';{const f=q._el.firstElementChild;if(f){f.style.opacity=mode==='place'&&!on?.4:'';f.style.transition='opacity .3s'}}const e=q._el.querySelector('.pcm');e&&e.classList.toggle('sel',on)})}
 function drawPins(popId){
   if(!glmap)return;
   MK.forEach(m=>m.remove());MK.length=0;
@@ -1166,31 +1173,57 @@ $('#dMap').addEventListener('click',()=>{$('#detail').classList.remove('on');clo
 /* place: check-in zone, real location + simulate */
 let T=PINS.find(p=>p.target),inZone=false,simulated=false,gpsWatch=null,gps=null,gpsAsked=false;
 const HIDE=['#event','#picks','#locate','#float','#tab'];
-function enterPlace(p){closeSheets();T=p;mode='place';inZone=false;if(!RM)growT0=performance.now();
-  if(glmap)glmap.easeTo({center:[p.lng,p.lat],zoom:ZP(),offset:[0,-110*scale],duration:650});
-  const no=ALB().indexOf(p)+1;
-  $('#plName').textContent=p.name;$('#plArea').textContent=`${p.area} · Nangang, Taipei`;$('#plNo').textContent=`Postcard No. ${String(no).padStart(2,'0')} of ${PINS.length}`;
-  $('#ppv').innerHTML=`<div class="ph"><img src="${p.photo}" alt=""><img class="sk" src="${p.photo}" alt=""></div><i class="stp"></i>${PM}<span class="lk"></span>`;
-  showZone(true);$('#sPlace').classList.add('on');HIDE.forEach(s=>$(s).style.visibility='hidden');updateZone();
-  markSel();if(!gpsAsked)startGPS(true)}
+function enterPlace(p){closeSheets();mode='place';inZone=false;if(!RM)growT0=performance.now();
+  PL=nearList(p);plI=-1;
+  $('#pcar').innerHTML=PL.map((q,i)=>plCard(q,i)).join('');$('#plDots').innerHTML=PL.map(()=>'<i></i>').join('');
+  $('#pcar').scrollLeft=0;
+  $('#sPlace').classList.add('on');HIDE.forEach(s=>$(s).style.visibility='hidden');
+  plSel(0);if(!gpsAsked)startGPS(true)}
+/* first card = the store you tapped, then up to 5 similar stores within 3 km: same tag first, else nearest; not-collected first, then by distance */
+let PL=[],plI=0;
+function nearList(p){const D=q=>dist([p.lng,p.lat],[q.lng,q.lat]),c=PINS.filter(q=>q!==p&&q.photo&&D(q)<=3000);
+  const pick=[...c.filter(q=>q.tag===p.tag).sort((a,b)=>D(a)-D(b)),...c.filter(q=>q.tag!==p.tag).sort((a,b)=>D(a)-D(b))].slice(0,5);
+  pick.sort((a,b)=>((a.v>0)-(b.v>0))||D(a)-D(b));return [p,...pick]}
+const SAVEDK='v3-saved';let SVD;try{SVD=new Set(JSON.parse(localStorage.getItem(SAVEDK)||'null')||['s1','s5','s9','s2','s8'])}catch(e){SVD=new Set(['s1','s5','s9','s2','s8'])}
+const saveSVD=()=>{try{localStorage.setItem(SAVEDK,JSON.stringify([...SVD]))}catch(e){}};
+const HRT='<svg width="18" height="16" viewBox="0 0 18 16" aria-hidden="true"><path d="M9 14.4C3.88 10.88 1.8 8.48 1.8 5.44 1.8 3.2 3.4 1.6 5.48 1.6c1.44 0 2.72.8 3.52 2.08.8-1.28 2.08-2.08 3.52-2.08 2.08 0 3.68 1.6 3.68 3.84 0 3.04-2.08 5.44-7.2 8.96z"/></svg>';
+const PINI='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 14.8C4.4 10.4 3.2 8.48 3.2 6.4a4.8 4.8 0 0 1 9.6 0c0 2.08-1.2 4-4.8 8.4z" stroke="currentColor" stroke-width="1.44"/><circle cx="8" cy="6.4" r="1.76" fill="currentColor"/></svg>';
+const NAVI='<svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2 8.5L16 2 9.5 16 8 10z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+function plCard(q,i){const got=q.v>0,t=got?TIER(q.v):null,no=ALB().indexOf(q)+1;
+  const pcf=got?`<div class="pcf" data-act="view"><div class="im"><img src="${q.photo}" alt=""></div>${t.star?STAR(t.sc).replace('class="st"','class="st2"'):''}<span class="tv">TAP TO VIEW</span></div>`:`<div class="pcf" data-act="view"><b>?</b></div>`;
+  return `<div class="plc ${got?t.cls:'new'}" data-i="${i}">${pcf}<div class="top"><i class="sp"></i><div class="st"><span class="pill">${got?`COLLECTED ×${q.v}`:'NEW POSTCARD'}</span><small>${got?`Postcard ${no} of 12`:'Not collected yet'}</small></div><button type="button" class="sv ${SVD.has(q.id)?'on':''}" data-act="save" aria-label="Save">${HRT}</button></div>
+    <div class="ttl"><b>${q.name}</b><span>Nangang · Taipei</span></div><div class="ds">${PINI}<span class="dt"></span></div>
+    <div class="ch"><span>Open · ${q.hours}</span><span>${q.tag}</span></div>
+    <div class="ac"><button type="button" class="nv" data-act="nav" aria-label="Directions">${NAVI}</button><button type="button" class="ck" data-act="ck"></button></div></div>`}
+/* live bits of every card: distance line + check-in button (in zone → solid "Check in", else "Walk N closer") */
+function plUpdate(){document.querySelectorAll('#pcar .plc').forEach(c=>{const q=PL[+c.dataset.i];if(!q)return;const d=dist(ME,[q.lng,q.lat]),inz=d<=ZONE_R;
+  c.querySelector('.dt').textContent=q.v>0?`${q.v} visit${q.v>1?'s':''} so far · ${fmt(d)} away`:`${fmt(d)} away`;
+  const b=c.querySelector('.ck');b.classList.toggle('far',!inz);b.textContent=inz?'Check in':`Walk ${fmt(d-ZONE_R)} closer to check in`})}
+function plSel(i){if(i===plI||!PL[i])return;plI=i;T=PL[i];
+  document.querySelectorAll('#plDots i').forEach((d,k)=>d.classList.toggle('on',k===i));
+  if(glmap)glmap.easeTo({center:[T.lng,T.lat],zoom:Z(),offset:[0,-107*scale],duration:650});   /* overview zoom; the store sits in the middle of the map above the cards */
+  showZone(true);markSel();updateZone()}
+{let st;$('#pcar').addEventListener('scroll',()=>{const c=$('#pcar'),i=Math.round(c.scrollLeft/342);clearTimeout(st);st=setTimeout(()=>plSel(Math.max(0,Math.min(PL.length-1,i))),60)},{passive:true})}
+$('#pcar').addEventListener('click',e=>{const c=e.target.closest('.plc');if(!c)return;const i=+c.dataset.i,q=PL[i],a=e.target.closest('[data-act]'),act=a&&a.dataset.act;
+  if(act==='save'){SVD.has(q.id)?SVD.delete(q.id):SVD.add(q.id);saveSVD();a.classList.toggle('on',SVD.has(q.id));toast(SVD.has(q.id)?'Saved':'Removed from saved');return}
+  if(act==='nav'){window.open(`https://maps.apple.com/?daddr=${q.lat},${q.lng}`,'_blank');return}
+  if(i!==plI){$('#pcar').scrollTo({left:i*342,behavior:'smooth'});return}
+  if(act==='view'){if(q.v>0)viewPost(q);else toast(`Walk within ${ZONE_R} m to collect this postcard`);return}
+  if(act==='ck'){if(dist(ME,[q.lng,q.lat])<=ZONE_R)openPost();else toast(`Get within ${ZONE_R} m to check in`)}});
 function exitPlace(){PINS.forEach(q=>{const e=q._el&&q._el.querySelector('.pcm');e&&e.classList.remove('near')});mode='map';markSel();$('#sPlace').classList.remove('on');showZone(false);$('#demo').style.display='none';HIDE.forEach(s=>$(s).style.visibility='')}
 function showZone(on){
   if(zlMk){zlMk.remove();zlMk=null}
   if(!mapOK)return;
   updateZones();
   if(on){const el=document.createElement('div');el.className='mk zl';el.id='zl';
-    el.style.font=`500 ${12*scale}px Roboto,sans-serif`;el.style.padding=`${3*scale}px ${10*scale}px`;el.style.borderRadius=11*scale+'px';
-    zlMk=new maplibregl.Marker({element:el,anchor:'bottom',offset:[0,-4*scale]}).setLngLat(offsetLL([T.lng,T.lat],0,ZONE_R)).addTo(glmap)}}
+    el.style.font=`500 ${12*scale}px Roboto,sans-serif`;el.style.padding=`${6*scale}px ${12*scale}px`;el.style.borderRadius=14*scale+'px';
+    zlMk=new maplibregl.Marker({element:el,anchor:'bottom',offset:zlOff()}).setLngLat([T.lng,T.lat]).addTo(glmap)}}
+/* the label floats just above the selected (×1.4) postcard marker, whatever the zoom */
+function zlOff(){const k=parseFloat(getComputedStyle($('#gl')).getPropertyValue('--zk'))||1;return [0,-(57*1.4*k+8)*scale]}
 function updateZone(){updateZones();if(mode!=='place')return;
   const d=dist(ME,[T.lng,T.lat]),was=inZone,got=T.v>0;inZone=d<=ZONE_R;
-  const sp=$('#sPlace');sp.classList.toggle('in',inZone);sp.classList.toggle('got',got);$('#ppv').classList.toggle('got',got);
-  const vs=n=>`${n} visit${n>1?'s':''}`;
-  $('#plChip').textContent=got?(inZone?`VISIT ${T.v+1} READY`:`COLLECTED · ${vs(T.v).toUpperCase()}`):inZone?'READY TO COLLECT':'NOT COLLECTED YET';
-  const pin=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`;
-  $('#plSub').innerHTML=pin+(got?(inZone?"You're inside the zone · check in again":`${vs(T.v)} so far · ${fmt(d)} away`):inZone?"You're inside the check-in zone":`${fmt(d)} away · check-in zone ${ZONE_R} m`);
-  const lk=$('#ppv .lk');if(lk)lk.textContent=got?'TAP TO VIEW':inZone?'READY':'LOCKED';
-  $('#ckBtn').textContent=got?(inZone?`Check in again · visit ${T.v+1}`:`Walk ${fmt(d-ZONE_R)} closer to check in again`):inZone?'Collect postcard':`Walk ${fmt(d-ZONE_R)} closer to collect`;
-  const zl=$('#zl');if(zl){zl.classList.toggle('in',inZone);zl.textContent=got?(inZone?"You're in · check in again":`Visited ${T.v}× · ${fmt(d)} away`):inZone?"You're in · collect now":`Check-in zone · ${fmt(d)} away`}
+  plUpdate();
+  const zl=$('#zl');if(zl){zl.classList.toggle('in',inZone);zl.textContent=got?`Visited ${T.v}× · ${fmt(d)} away`:`New · ${fmt(d)} away`}
   $('#demo').style.display=inZone?'none':'block';
   PINS.forEach(q=>{const e=q._el&&q._el.querySelector('.pcm');e&&e.classList.toggle('near',q===T&&inZone)});
   /* entering: ripple + vibration now come from checkZones() for every store */
@@ -1213,8 +1246,6 @@ function moveMe(to,ms,done){const from=ME.slice(),t0=performance.now();
   (function f(t){const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
     ME=[from[0]+(to[0]-from[0])*e,from[1]+(to[1]-from[1])*e];meMk&&meMk.setLngLat(ME);updateZones();checkZones();if(k<1)requestAnimationFrame(f);else done&&done()})(t0)}
 $('#demo').addEventListener('click',()=>{$('#demo').style.display='none';simulated=true;moveMe(offsetLL([T.lng,T.lat],-16,-14),900,updateZone)});
-$('#ckBtn').addEventListener('click',()=>{if(!inZone){toast(`Get within ${ZONE_R} m to check in`);return}openPost()});   /* v3: collected stores can be checked in again (testing) */
-$('#ppv').addEventListener('click',()=>{if(T.v>0)viewPost(T);else toast(inZone?'Tap Collect postcard below':`Walk within ${ZONE_R} m to unlock this postcard`)});   /* v3: straight to the postcard (camera flow kept below, unused) */
 /* real location (watchPosition). Far from Kunyang → keep the demo spot */
 function startGPS(quiet){gpsAsked=true;
   if(!navigator.geolocation){if(!quiet)toast('Location is not available here');return}
