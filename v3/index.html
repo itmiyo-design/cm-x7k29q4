@@ -336,40 +336,62 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 #explorer .xgoal .go{flex:none;color:var(--ink)}
 /* underline tabs */
 #explorer .xtab{display:flex;border-bottom:1px solid var(--gray-3)}
-#explorer .xtab button{flex:1;border:0;background:none;padding:12px 0;margin-bottom:-1px;border-bottom:2px solid transparent;font:500 13px/15px Roboto,sans-serif;color:var(--gray-4);cursor:pointer;transition:color .2s,border-color .2s}
+#explorer .xtab button{flex:1;border:0;background:none;padding:12px 0;border-bottom:2px solid transparent;font:500 13px/15px Roboto,sans-serif;color:var(--gray-4);cursor:pointer;transition:color .2s,border-color .2s}
 #explorer .xtab button.on{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
 #explorer .xv{display:none}#explorer .xv.on{display:block}
 #explorer .soon{margin-top:10px;border:1.5px dashed #d2d2cd;border-radius:16px;padding:40px 20px;text-align:center;color:#9a9ea0;font-size:13px}
-/* Explorer · Postcards tab */
-#explorer .cities{display:flex;gap:14px;overflow-x:auto;margin:0 -16px;padding:2px 16px 4px;scrollbar-width:none}#explorer .cities::-webkit-scrollbar{display:none}
-#explorer .city{flex:none;width:52px;text-align:center;cursor:pointer;border:0;background:none;padding:0;font-family:inherit}
-#explorer .city .ci{width:52px;height:52px;border-radius:50%;background:#dfeae5;display:grid;place-items:center;box-sizing:border-box;border:2px solid transparent;transition:border-color .2s}
-#explorer .city.on .ci{border-color:#22282b}
-#explorer .city.off .ci{background:#ececea;filter:grayscale(1);opacity:.55}
-#explorer .city b{display:block;margin-top:6px;font:700 12px Inter,Roboto,sans-serif;color:#22262a;white-space:nowrap}
-#explorer .city span{font-size:11px;color:#8a8e90}
-#explorer .city.off b,#explorer .city.off span{color:#b7babb;font-weight:400}
-#explorer .cc{margin-top:14px;background:#fff;border-radius:16px;padding:14px 12px 16px}
-#explorer .cch{display:flex;justify-content:space-between;align-items:baseline;padding:0 2px}
-#explorer .cch b{font:700 16px Inter,Roboto,sans-serif}#explorer .cch span{font:700 13px Inter,Roboto,sans-serif;color:#7d8184}
-#explorer .ccd{margin:8px 2px 0;font-size:11px;line-height:1.4;color:#7d8184}
-#explorer .ccb{height:5px;border-radius:3px;background:#e7e7e3;margin:10px 2px 14px;overflow:hidden}#explorer .ccb i{display:block;height:100%;background:var(--g);border-radius:3px;transition:width .6s}
-#explorer .pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}
-#explorer .xc{cursor:pointer;min-width:0}
-#explorer .xc .fm{position:relative;aspect-ratio:108/72;border-radius:6px;padding:3px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.14)}
-#explorer .xc .fm img{display:block;width:100%;height:100%;object-fit:cover;border-radius:3px}
-#explorer .xc .n{position:absolute;left:6px;top:5px;background:#fff;border-radius:7px;font:700 9px/1 Inter,Roboto,sans-serif;padding:3px 5px;color:#22262a;box-shadow:0 1px 2px rgba(0,0,0,.15)}
-#explorer .xc .nm{margin-top:6px;font:500 11px Inter,Roboto,sans-serif;color:#22262a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#explorer .xc.todo .fm{background:#efefec;border:1.5px dashed #c9c9c4;box-shadow:none;padding:0;display:grid;place-items:center;font:700 16px Inter,Roboto,sans-serif;color:#b2b4b4}
-#explorer .xc.todo .nm{color:#a5a8a9;font-weight:400}
-/* level frames — CSS stand-ins (1 white · 3 green line · 5 bronze · 10 bronze+star · 15 silver+diamond · 20 silver+star · 30 gold+diamond+bottom · 50 gold+star+bottom) */
-#explorer .lv3 .fm{background:var(--g)}
-#explorer .lv5 .fm,#explorer .lv10 .fm{background:linear-gradient(135deg,#7a4a22,#d9a066 45%,#e8b983 55%,#8c5a2b)}
-#explorer .lv15 .fm,#explorer .lv20 .fm{background:linear-gradient(135deg,#5f6872,#b9c1c8 42%,#e4e8eb 55%,#6c757e)}
-#explorer .lv30 .fm,#explorer .lv50 .fm{background:linear-gradient(135deg,#a8761a,#f2cf6b 45%,#fbe6a2 55%,#b8862a)}
-#explorer .lv15 .fm,#explorer .lv20 .fm,#explorer .lv30 .fm,#explorer .lv50 .fm{padding:4px}
-#explorer .xc .or{position:absolute;left:50%;top:-7px;width:13px;height:13px;transform:translateX(-50%);filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
-#explorer .xc .or.b{top:auto;bottom:-6px}
+/* Explorer · Postcards tab — design "Try" (Figma 9759:68159 city stamps, 9759:68551 collection) */
+#explorer .xv[data-x=p].on{display:flex;flex-direction:column;gap:20px}
+#explorer .cities{display:flex;gap:8px;overflow-x:auto;margin-right:-16px;padding-right:16px;scrollbar-width:none}#explorer .cities::-webkit-scrollbar{display:none}
+#explorer .city{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px 0;border:0;background:none;cursor:pointer;font-family:inherit}
+#explorer .city .stp{position:relative;width:64px;height:64px}
+#explorer .city .stp svg.rg{position:absolute;inset:0;transform:rotate(-90deg)}
+#explorer .city .lm{position:absolute;left:6px;top:6px;width:52px;height:52px;border-radius:50%;background:var(--gray-2);display:grid;place-items:center}
+#explorer .city.on .lm{background:var(--white)}
+#explorer .city .lm i{width:26px;height:26px;border-radius:4px}
+#explorer .city.lock .lm i{opacity:.35}
+#explorer .city .lk{position:absolute;left:44px;top:44px;width:20px;height:20px;border-radius:50%;background:var(--white);display:grid;place-items:center}
+#explorer .city .tag{position:absolute;left:-2px;top:-2px;background:var(--white);border-radius:6px;padding:2px 5px;font:500 8px/9px Roboto,sans-serif;letter-spacing:.64px;color:var(--text)}
+#explorer .city b{font:500 12px/14px Roboto,sans-serif;color:var(--text);white-space:nowrap}
+#explorer .city.on b{font-weight:700}
+#explorer .city.lock b{color:var(--gray-5)}
+#explorer .city span{font:400 10px/12px Roboto,sans-serif;color:var(--gray-5)}
+#explorer .xcol{display:flex;flex-direction:column;gap:12px}
+#explorer .cch{display:flex;justify-content:space-between;align-items:flex-end}
+#explorer .cch b{font:700 26px/30px Roboto,sans-serif;letter-spacing:-.26px;color:var(--ink)}
+#explorer .cch span{font:500 12px/14px Roboto,sans-serif;color:var(--gray-5)}
+#explorer .seg.w{padding:0}#explorer .seg.w i{flex:1;width:auto;min-width:1px}
+#explorer .rwd{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:500 10px/12px Roboto,sans-serif;letter-spacing:1px;color:var(--gray-5)}
+#explorer .rwd span{background:var(--white);border-radius:10px;padding:3px 8px;font:500 11px/13px Roboto,sans-serif;letter-spacing:0;color:var(--ink)}
+#explorer .pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+#explorer .xc{display:flex;flex-direction:column;gap:8px;padding-top:12px;min-width:0;cursor:pointer}
+#explorer .xc .fm{position:relative;height:122px;border-radius:10px;background:var(--white);filter:drop-shadow(0 3px 5px rgba(94,69,33,.12))}
+#explorer .xc .art{position:absolute;left:4px;top:4px;right:4px;bottom:4px;border-radius:7px;overflow:hidden}
+#explorer .xc .art img{display:block;width:100%;height:100%;object-fit:cover}
+#explorer .xc .art.phx{background-color:var(--gray-2)}
+#explorer .xc .n{position:absolute;left:10px;top:10px;background:var(--white);opacity:.95;border-radius:8px;padding:2px 7px;font:500 11px/13px Roboto,sans-serif;color:var(--text)}
+#explorer .xc .st{position:absolute;left:50%;top:-8px;width:18px;height:18px;margin-left:-9px;overflow:visible}
+#explorer .t3 .fm::after{content:"";position:absolute;left:2px;top:2px;right:2px;bottom:2px;border:1px solid var(--main);border-radius:8.5px;pointer-events:none}
+#explorer .t5 .fm{background:linear-gradient(145.72deg,#7A4A22 14.286%,#D9A066 46.429%,#E8B983 53.571%,#8C5A2B 85.714%)}
+#explorer .t15 .fm{background:linear-gradient(145.72deg,#5F6872 14.286%,#B9C1C8 44.286%,#E4E8EB 53.571%,#6C757E 85.714%)}
+#explorer .t30 .fm{background:linear-gradient(145.72deg,#A8761A 14.286%,#F2CF6B 46.429%,#FBE6A2 53.571%,#B8862A 85.714%)}
+#explorer .xc .cap{display:flex;flex-direction:column;gap:3px;min-width:0}
+#explorer .xc .nm{font:700 13px/15px Roboto,sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#explorer .xc .mt{display:flex;align-items:center;gap:6px;font:400 11px/13px Roboto,sans-serif;color:var(--gray-5);white-space:nowrap}
+#explorer .xc .mt i{width:8px;height:8px;border-radius:50%;flex:none;background:var(--gray-3)}
+#explorer .xc .mt b{font-weight:500;color:var(--gray-5)}
+#explorer .t3 .mt i{background:var(--main)}#explorer .t3 .mt b{color:var(--main)}
+#explorer .t5 .mt i{background:linear-gradient(135deg,#7A4A22,#D9A066 45%,#E8B983 55%,#8C5A2B)}#explorer .t5 .mt b{color:#8C5A2B}
+#explorer .t15 .mt i{background:linear-gradient(135deg,#5F6872,#B9C1C8 42%,#E4E8EB 55%,#6C757E)}#explorer .t15 .mt b{color:#5F6872}
+#explorer .t30 .mt i{background:linear-gradient(135deg,#A8761A,#F2CF6B 45%,#FBE6A2 55%,#B8862A)}#explorer .t30 .mt b{color:#A8761A}
+/* not collected: dashed postcard back with "?" */
+#explorer .xc.todo .fm{background:var(--gray-2);border:1.2px dashed var(--gray-4);filter:none;box-sizing:border-box}
+#explorer .xc.todo .fm .sb{position:absolute;right:11.8px;top:10.8px;width:26px;height:32px;border:1.2px dashed var(--gray-4);border-radius:3px;box-sizing:border-box}
+#explorer .xc.todo .fm .vl{position:absolute;left:96.8px;top:24.8px;width:1px;height:70px;background:var(--gray-4)}
+#explorer .xc.todo .fm .hl{position:absolute;left:104.8px;width:60px;height:1px;background:var(--gray-4)}
+#explorer .xc.todo .fm .q{position:absolute;left:36.8px;top:34.8px;font:700 34px/40px Roboto,sans-serif;letter-spacing:-.34px;color:var(--gray-4)}
+#explorer .xc.todo .nm{font-weight:500;color:var(--gray-5)}
+#explorer .xc.todo .mt{color:var(--gray-5)}
 /* Explorer · Badges tab */
 #explorer .bgh{display:flex;justify-content:space-between;align-items:baseline;margin:4px 0 12px}
 #explorer .bgh b{font:700 17px Inter,Roboto,sans-serif}#explorer .bgh span{font-size:13px;color:#7d8184}
@@ -676,7 +698,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
           <svg class="go" width="10" height="14" viewBox="0 0 10 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2l5 5-5 5"/></svg>
         </div>
         <div class="xtab" role="tablist"><button type="button" class="on" data-x="p">Postcards</button><button type="button" data-x="b">Badges</button><button type="button" data-x="j">Journal</button></div>
-        <div class="xv on" data-x="p"><div class="cities" id="xCities2"></div><div class="cc"><div class="cch"><b id="ccName"></b><span id="ccNum"></span></div><p class="ccd" id="ccDesc"></p><div class="ccb"><i id="ccBar"></i></div><div class="pg" id="xGrid"></div></div></div>
+        <div class="xv on" data-x="p"><div class="cities" id="xCities2"></div><div class="xcol"><div class="cch"><b id="ccName"></b><span id="ccNum"></span></div><div class="seg w" id="ccSeg"></div><div class="rwd" id="ccRwd"></div><div class="pg" id="xGrid"></div></div></div>
         <div class="xv" data-x="b" id="xBadges"></div>
         <div class="xv" data-x="j"><div class="mh"><button type="button" id="jPrev" aria-label="Previous month">‹</button><b id="jMon"></b><button type="button" id="jNext" aria-label="Next month">›</button></div><div class="jst"><div><b id="jCk"></b><span>Check-ins</span></div><div><b id="jBr"></b><span>Brews</span></div><div><b id="jNw"></b><span>New postcards</span></div></div><div class="cal"><div class="cw"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div><div class="cg" id="jGrid"></div></div><div class="lgd"><span><i class="a"></i>Café check-in</span><span><i class="b"></i>New postcard</span><span><i class="c"></i>Brew</span></div><div class="dl" id="jDay"></div></div>
       </div>
@@ -1226,31 +1248,36 @@ function showView(v){$('#book').scrollTop=0;document.querySelectorAll('#book .se
 document.querySelectorAll('#book .seg button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.v)));
 /* v3: the avatar opens the Explorer page (the old postcard album #book stays in the code until its parts move over) */
 function xTab(k){document.querySelectorAll('#explorer .xtab button').forEach(b=>b.classList.toggle('on',b.dataset.x===k));document.querySelectorAll('#explorer .xv').forEach(v=>v.classList.toggle('on',v.dataset.x===k))}
-/* Explorer · Postcards tab — Taipei is live (the 10 map stores + 2 not on this map yet); other cities are demo data */
-const TOWER='<svg width="26" height="30" viewBox="0 0 26 30" fill="none"><path d="M13 1v5M9.5 8h7l-1 6h-5zM8.5 14h9l-1.2 9h-6.6zM6 23h14v2H6zM4 26h18v3H4z" fill="#3e7d66" stroke="#3e7d66" stroke-width="1" stroke-linejoin="round"/></svg>';
-const ORN={diamond:'<svg class="or" viewBox="0 0 12 12"><path d="M6 .5L11 6 6 11.5 1 6z" fill="FILL" stroke="#fff" stroke-width="1.2"/></svg>',star:'<svg class="or" viewBox="0 0 12 12"><path d="M6 .6l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.7 2.7 10.6l.8-3.7L.7 4.4l3.7-.4z" fill="FILL" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></svg>'};
-const MET={5:'#c8894f',10:'#c8894f',15:'#9aa3ab',20:'#9aa3ab',30:'#d9ad3e',50:'#d9ad3e'};
-const CITIES=[{k:'tpe',name:'Taipei',total:12,extra:['Café · Songshan','Café · Xinyi']},
-  {k:'txg',name:'Taichung',total:8,demo:[{name:'Café · Calligraphy Greenway',v:2}]},
-  {k:'tnn',name:'Tainan',total:6,demo:[{name:'Café · Shennong St',v:1}]},
-  {k:'khh',name:'Kaohsiung',total:6,demo:[]},{k:'tyo',name:'Tokyo',total:10,demo:[]}];
+/* Explorer · Postcards tab — demo data following design "Try" (Taipei 7/12 …) */
+const XCITY=[{k:'tpe',name:'Taipei',total:12,reward:['Title · Taipei Local','Special postcard'],
+    got:[['i99 Coffee · Jingmei',4,'Wenshan','photos/i99-jingmei.jpg'],['Lantern Roasters',33,'Da’an'],['Slow Hour Café',17,'Zhongshan'],['Paper Moon Coffee',12,'Xinyi'],['Morning Ferry',6,'Tamsui'],['Corner Kettle',2,'Songshan'],['Little Tide',1,'Beitou']],
+    todo:['0.6 km','1.3 km','2.0 km','3.4 km','5.1 km']},
+  {k:'txg',name:'Taichung',total:8,reward:['Title · Taichung Local','Special postcard'],got:[['Calligraphy Café',2,'West District']]},
+  {k:'tnn',name:'Tainan',total:6,reward:['Title · Tainan Local','Special postcard'],got:[['Shennong Coffee',1,'West Central']]},
+  {k:'khh',name:'Kaohsiung',total:6,reward:['Title · Kaohsiung Local','Special postcard'],got:[]},
+  {k:'tyo',name:'Tokyo',total:10,reward:['Title · Tokyo Local','Special postcard'],got:[],tag:'EXPO'}];
 let xCity='tpe';
-function cityCards(c){if(c.k==='tpe'){const a=ALB(),got=a.filter(p=>p.v>0),todo=a.filter(p=>!p.v);return [...got.map(p=>({p,name:p.name,v:p.v,photo:p.photo})),...todo.map(p=>({p,name:p.name,v:0})),...c.extra.map(n=>({name:n,v:0}))]}
-  const got=c.demo.map(d=>({...d,photo:STORE_PHOTO}));return [...got,...Array.from({length:c.total-got.length},()=>({name:'Café name',v:0}))]}
-function cardHTML(d,i){if(!d.v)return `<div class="xc todo" data-i="${i}"><div class="fm">?</div><div class="nm">${d.name}</div></div>`;
-  const n=frameOf(d.v)[0],m=MET[n];let orn='';
-  if(n>=5){orn=ORN[n===10||n===20||n===50?'star':'diamond'].replace('FILL',m);if(n>=30)orn+=ORN.diamond.replace('FILL',m).replace('class="or"','class="or b"')}
-  return `<div class="xc lv${n}" data-i="${i}"><div class="fm"><img src="${d.photo}" alt=""><span class="n">×${d.v}</span>${orn}</div><div class="nm">${d.name}</div></div>`}
-function drawCities(){$('#xCities2').innerHTML=CITIES.map(c=>{const g=cityCards(c).filter(d=>d.v).length;return `<button type="button" class="city ${c.k===xCity?'on':''} ${g?'':'off'}" data-k="${c.k}"><div class="ci">${TOWER}</div><b>${c.name}</b><span>${g}/${c.total}</span></button>`}).join('');
+/* frame tier: 1 white · 3 green · 5/10 bronze · 15/20 silver · 30/50 gold; ★ on 10/20/50 */
+const TIER=v=>{const n=[50,30,20,15,10,5,3,1].find(t=>v>=t)||1;return {n,cls:'t'+({1:1,3:3,5:5,10:5,15:15,20:15,30:30,50:30})[n],name:({1:'White',3:'Green',5:'Bronze',10:'Bronze',15:'Silver',20:'Silver',30:'Gold',50:'Gold'})[n],star:n===10||n===20||n===50,sc:({10:'#C98A4E',20:'#B9C1C8',50:'#E9B53F'})[n]}};
+const STAR=c=>`<svg class="st" viewBox="3.7 3.9 17.1 16.3" aria-hidden="true"><path d="M12.27 3.91l2.38 5.72 6.18.5-4.7 4.03 1.43 6.03-5.29-3.23-5.29 3.23 1.44-6.03-4.71-4.03 6.18-.5z" fill="${c}" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" paint-order="stroke"/></svg>`;
+const LOCK='<svg width="12" height="14" viewBox="0 0 12 14" fill="none"><path d="M9 6H3a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2z" fill="var(--gray-5)"/><path d="M3 6V4a3 3 0 0 1 6 0v2" stroke="var(--gray-5)" stroke-width="1.6"/></svg>';
+const segs=(on,n)=>Array.from({length:n},(_,i)=>`<i class="${i<on?'on':''}"></i>`).join('');
+function cityCards(c){const todo=c.todo||Array.from({length:c.total-c.got.length},(_,i)=>`${(1.5+i*1.7).toFixed(1)} km`);
+  return [...c.got.map(([name,v,area,photo])=>({name,v,area,photo})),...todo.map(km=>({v:0,km}))]}
+function cardHTML(d,i){
+  if(!d.v)return `<div class="xc todo" data-i="${i}"><div class="fm"><i class="sb"></i><i class="vl"></i><i class="hl" style="top:60.8px"></i><i class="hl" style="top:74.8px"></i><i class="hl" style="top:88.8px"></i><span class="q">?</span></div><div class="cap"><div class="nm">Not collected yet</div><div class="mt">${d.km} away</div></div></div>`;
+  const t=TIER(d.v);
+  return `<div class="xc ${t.cls}" data-i="${i}"><div class="fm"><div class="art ${d.photo?'':'phx'}">${d.photo?`<img src="${d.photo}" alt="">`:''}</div>${t.star?STAR(t.sc):''}<span class="n">×${d.v}</span></div><div class="cap"><div class="nm">${d.name}</div><div class="mt"><i></i><b>${t.name}${t.star?' ★':''}</b>· ${d.area}</div></div></div>`}
+function drawCities(){$('#xCities2').innerHTML=XCITY.map(c=>{const g=c.got.length,on=c.k===xCity,lock=!g,C=2*Math.PI*30.08;
+  return `<button type="button" class="city ${on?'on':''} ${lock?'lock':''}" data-k="${c.k}"><div class="stp"><svg class="rg" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30.08" fill="none" stroke="var(--gray-3)" stroke-width="3.84"/>${g?`<circle cx="32" cy="32" r="30.08" fill="none" stroke="${on?'var(--main)':'var(--olive)'}" stroke-width="3.84" stroke-dasharray="${C*g/c.total} ${C}"/>`:''}</svg><div class="lm"><i class="phx"></i></div>${lock?`<span class="lk">${LOCK}</span>`:''}${c.tag?`<span class="tag">${c.tag}</span>`:''}</div><b>${c.name}</b><span>${g}/${c.total}</span></button>`}).join('');
   $('#xCities2').querySelectorAll('.city').forEach(b=>b.addEventListener('click',()=>{xCity=b.dataset.k;drawPostcards()}))}
-function drawPostcards(){drawCities();const c=CITIES.find(c=>c.k===xCity),cards=cityCards(c),g=cards.filter(d=>d.v).length;
-  $('#ccName').textContent=c.name;$('#ccNum').textContent=`${g} / ${c.total}`;
-  $('#ccDesc').textContent=`Collect all ${c.total} to unlock the "${c.name} Local" title or a special postcard`;
-  $('#ccBar').style.width=g/c.total*100+'%';
+function drawPostcards(){drawCities();const c=XCITY.find(c=>c.k===xCity),cards=cityCards(c),g=c.got.length;
+  $('#ccName').textContent=c.name;$('#ccNum').textContent=`${g} of ${c.total} collected`;
+  $('#ccSeg').innerHTML=segs(g,c.total);
+  $('#ccRwd').innerHTML='REWARD'+c.reward.map(r=>`<span>${r}</span>`).join('');
   $('#xGrid').innerHTML=cards.map(cardHTML).join('');
   $('#xGrid').querySelectorAll('.xc').forEach(el=>el.addEventListener('click',()=>{const d=cards[+el.dataset.i];
-    if(d.v&&d.p)viewPost(d.p);else if(d.v)toast(`${c.name} postcards are demo data`);
-    else if(d.p)toast(`Visit to collect · ${fmt(dist(ME,[d.p.lng,d.p.lat]))} away`);else toast(c.k==='tpe'?'Not on this map yet':`Visit ${c.name} to collect`)}))}
+    if(d.v)toast(`${d.name} · postcard detail coming next`);else toast(`Not collected yet · ${d.km} away`)}))}
 /* Explorer · Badges tab — café counts are live (collected map stores), the rest is demo data */
 const BI=(d,c)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const BIC={pin:'<path d="M12 21s-6-5.4-6-10.5a6 6 0 0 1 12 0C18 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/>',cup:'<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M9 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/>',
