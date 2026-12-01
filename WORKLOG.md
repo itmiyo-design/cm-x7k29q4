@@ -792,6 +792,29 @@ v1、v2 不動，只改 `v3/`。
   - 收合用 max-width 和 padding 的過渡動畫，大約 0.35 秒。
   - 卡片往左微移的動畫、只播一次、碰到卡片就收起、按 Reset 可以重看，這些都和之前一樣。
 
+### 調整：給老闆 demo，地圖上的店家減少成 5 間，換上新照片
+- **問題**：
+  - 要 demo 給老闆看，地圖上 10 個地標太擠，想減少到大約 5 個，而且都是昆陽站周邊的便利商店位置。
+  - 使用者提供 4 張照片要換上去，剩下 1 間維持超商照片。
+- **修正**：
+  - **保留 5 間**（位置都是原本昆陽站周邊的超商，分散在車站四周）：
+
+    | 店家 | 收集狀態 | 照片 |
+    |---|---|---|
+    | s1 7-Eleven · Kunyang | 還沒收集，是 demo 時要走進去收集的那間 | `photos/store.jpg`（原本的超商照） |
+    | s4 7-Eleven · Kunyang South | 30 次金框 | `photos/goro-goro.jpg`（Goro Goro Coffee） |
+    | s5 7-Eleven · Kunyang North | 10 次銅框加星 | `photos/a-demain.jpg`（À Demain Café） |
+    | s7 7-Eleven · Xiongqiang | 3 次綠框 | `photos/kunyang-station.jpg`（昆陽站） |
+    | s10 7-Eleven · Kunyang West | 15 次銀框 | `photos/japanese-house.jpg`（日式老屋） |
+
+  - **拿掉**：s2、s3、s6、s8、s9。其中 s2、s3 和 s1 擠在一起，拿掉後地圖比較清楚。
+  - **新照片**：Goro Goro 原本是 1280 寬的 webp，轉成 1000 寬的 jpg；其他三張直接使用。
+  - **連帶修正**（原本指到被拿掉的店）：
+    - Saved 頁的台北收藏改成 s1、s5、s10。
+    - 卡片愛心的預設收藏也改成這三間。
+    - Explorer 明信片詳細頁的 Open on map：Morning Ferry → s7、Corner Kettle → s5、Little Tide → s1。
+  - 店家卡片輪播會自動只從這 5 間裡挑附近的店。
+
 ### 4. 收集冊的樣子（做法 A：相簿式插頁）
 - **問題**：點頭像進去後，看到的還是 v2 的 Sticker book，是圓形咖啡貼紙的格子，不像一本明信片冊。
 - **原因**：v3 從 v2 複製過來，`drawBook()` 還是依 v2 的貼紙設計畫的。

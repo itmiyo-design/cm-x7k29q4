@@ -998,15 +998,10 @@ const ZONE_R=50;   /* check-in radius in metres (stores are 25–100 m apart, so
 const STORE_PHOTO='photos/store.jpg';   /* placeholder front for every postcard */
 const PINS=[
  {id:'s1',tag:'Light roast',hours:'9–17',lng:121.5940408,lat:25.050243,rot:-5,name:'7-Eleven · Kunyang',area:'448 Zhongxiao E Rd Sec 6',target:true},
- {id:'s2',tag:'Espresso bar',hours:'10–20',lng:121.593968,lat:25.050856,rot:4,name:'7-Eleven · Kunyang St',area:'Kunyang St · Nangang',v:20,got:'Oct 2',cup:'latte'},
- {id:'s3',tag:'Pour-over bar',hours:'8–18',lng:121.5941708,lat:25.0502456,rot:6,name:'FamilyMart · New Kunyang',area:'145 Kunyang St',v:5,got:'Nov 12',cup:'drip'},
- {id:'s4',tag:'Pour-over bar',hours:'8–18',lng:121.5941906,lat:25.0491456,rot:-3,name:'7-Eleven · Kunyang South',area:'Kunyang St · Nangang',v:30,got:'Sep 14',cup:'togo'},
- {id:'s5',tag:'Espresso bar',hours:'10–20',lng:121.5923298,lat:25.0533189,rot:5,name:'7-Eleven · Kunyang North',area:'Nangang · Taipei',v:10,got:'Nov 8',cup:'espresso'},
- {id:'s6',tag:'Light roast',hours:'9–17',lng:121.5920672,lat:25.0540037,rot:-6,name:'7-Eleven · Chenggong Rd',area:'Chenggong Rd Sec 1',v:50,got:'Aug 30',cup:'drip'},
- {id:'s7',tag:'Pour-over bar',hours:'7–19',lng:121.5890897,lat:25.0490771,rot:3,name:'7-Eleven · Xiongqiang',area:'276 Zhongxiao E Rd Sec 6',v:3,got:'Nov 18',cup:'togo'},
- {id:'s8',tag:'Light roast',hours:'9–17',lng:121.5929112,lat:25.0545154,rot:-4,name:'Hi-Life · Chenggong Rd',area:'Chenggong Rd Sec 1'},
- {id:'s9',tag:'Espresso bar',hours:'8–20',lng:121.5930695,lat:25.0545407,rot:5,name:'FamilyMart · Chenggong Rd',area:'Chenggong Rd Sec 1',v:1,got:'Nov 24',cup:'latte'},
- {id:'s10',tag:'Pour-over bar',hours:'10–18',lng:121.5897932,lat:25.0531854,rot:-5,name:'7-Eleven · Kunyang West',area:'Nangang · Taipei',v:15,got:'Nov 3',cup:'iced'}
+ {id:'s4',photo:'photos/goro-goro.jpg',tag:'Pour-over bar',hours:'8–18',lng:121.5941906,lat:25.0491456,rot:-3,name:'7-Eleven · Kunyang South',area:'Kunyang St · Nangang',v:30,got:'Sep 14',cup:'togo'},
+ {id:'s5',photo:'photos/a-demain.jpg',tag:'Espresso bar',hours:'10–20',lng:121.5923298,lat:25.0533189,rot:5,name:'7-Eleven · Kunyang North',area:'Nangang · Taipei',v:10,got:'Nov 8',cup:'espresso'},
+ {id:'s7',photo:'photos/kunyang-station.jpg',tag:'Pour-over bar',hours:'7–19',lng:121.5890897,lat:25.0490771,rot:3,name:'7-Eleven · Xiongqiang',area:'276 Zhongxiao E Rd Sec 6',v:3,got:'Nov 18',cup:'togo'},
+ {id:'s10',photo:'photos/japanese-house.jpg',tag:'Pour-over bar',hours:'10–18',lng:121.5897932,lat:25.0531854,rot:-5,name:'7-Eleven · Kunyang West',area:'Nangang · Taipei',v:15,got:'Nov 3',cup:'iced'}
 ].map(p=>({v:0,photo:STORE_PHOTO,...p})).sort((a,b)=>b.lat-a.lat);   /* north first → southern cards sit on top */
 const INIT=PINS.map(p=>({...p}));
 const stk=(c,cls='')=>`<div class="stk ${cls}">${CUPS[c]}</div>`;
@@ -1205,7 +1200,7 @@ function plHint(){let seen=false;try{seen=localStorage.getItem(HINTK)==='1'}catc
 function plHintOff(done){clearTimeout(hintT);$('#plHint').classList.remove('on');setTimeout(()=>$('#plHint').classList.remove('mini'),300);$('#pcar').classList.remove('nudge');if(done)try{localStorage.setItem(HINTK,'1')}catch(e){}}
 $('#pcar').addEventListener('touchstart',()=>plHintOff(true),{passive:true});
 $('#pcar').addEventListener('pointerdown',()=>plHintOff(true));
-const SAVEDK='v3-saved';let SVD;try{SVD=new Set(JSON.parse(localStorage.getItem(SAVEDK)||'null')||['s1','s5','s9','s2','s8'])}catch(e){SVD=new Set(['s1','s5','s9','s2','s8'])}
+const SAVEDK='v3-saved';let SVD;try{SVD=new Set(JSON.parse(localStorage.getItem(SAVEDK)||'null')||['s1','s5','s10'])}catch(e){SVD=new Set(['s1','s5','s10'])}
 const saveSVD=()=>{try{localStorage.setItem(SAVEDK,JSON.stringify([...SVD]))}catch(e){}};
 const HRT='<svg width="18" height="16" viewBox="0 0 18 16" aria-hidden="true"><path d="M9 14.4C3.88 10.88 1.8 8.48 1.8 5.44 1.8 3.2 3.4 1.6 5.48 1.6c1.44 0 2.72.8 3.52 2.08.8-1.28 2.08-2.08 3.52-2.08 2.08 0 3.68 1.6 3.68 3.84 0 3.04-2.08 5.44-7.2 8.96z"/></svg>';
 const PINI='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 14.8C4.4 10.4 3.2 8.48 3.2 6.4a4.8 4.8 0 0 1 9.6 0c0 2.08-1.2 4-4.8 8.4z" stroke="currentColor" stroke-width="1.44"/><circle cx="8" cy="6.4" r="1.76" fill="currentColor"/></svg>';
@@ -1481,7 +1476,7 @@ document.querySelectorAll('#book .seg button').forEach(b=>b.addEventListener('cl
 function xTab(k){document.querySelectorAll('#explorer .xtab button').forEach(b=>b.classList.toggle('on',b.dataset.x===k));document.querySelectorAll('#explorer .xv').forEach(v=>v.classList.toggle('on',v.dataset.x===k))}
 /* Explorer · Postcards tab — demo data following design "Try" (Taipei 7/12 …) */
 const XCITY=[{k:'tpe',name:'Taipei',total:12,reward:['Title · Taipei Local','Special postcard'],
-    got:[['i99 Coffee · Jingmei',4,'Wenshan','photos/i99-jingmei.jpg','Oct 2, 2026','Nov 27, 2026','s7'],['Lantern Roasters',33,'Da’an','','Mar 14, 2025','Nov 29, 2026','s4'],['Slow Hour Café',17,'Zhongshan','','Jun 8, 2025','Nov 21, 2026','s10'],['Paper Moon Coffee',12,'Xinyi','','Jan 19, 2026','Nov 24, 2026','s5'],['Morning Ferry',6,'Tamsui','','Jul 3, 2026','Nov 15, 2026','s3'],['Corner Kettle',2,'Songshan','','Nov 1, 2026','Nov 18, 2026','s2'],['Little Tide',1,'Beitou','','Nov 26, 2026','Nov 26, 2026','s9']],
+    got:[['i99 Coffee · Jingmei',4,'Wenshan','photos/i99-jingmei.jpg','Oct 2, 2026','Nov 27, 2026','s7'],['Lantern Roasters',33,'Da’an','','Mar 14, 2025','Nov 29, 2026','s4'],['Slow Hour Café',17,'Zhongshan','','Jun 8, 2025','Nov 21, 2026','s10'],['Paper Moon Coffee',12,'Xinyi','','Jan 19, 2026','Nov 24, 2026','s5'],['Morning Ferry',6,'Tamsui','','Jul 3, 2026','Nov 15, 2026','s7'],['Corner Kettle',2,'Songshan','','Nov 1, 2026','Nov 18, 2026','s5'],['Little Tide',1,'Beitou','','Nov 26, 2026','Nov 26, 2026','s1']],
     todo:['0.6 km','1.3 km','2.0 km','3.4 km','5.1 km']},
   {k:'txg',name:'Taichung',total:8,reward:['Title · Taichung Local','Special postcard'],got:[['Calligraphy Café',2,'West District','','Sep 20, 2026','Oct 11, 2026']]},
   {k:'tnn',name:'Tainan',total:6,reward:['Title · Tainan Local','Special postcard'],got:[['Shennong Coffee',1,'West Central','','Aug 9, 2026','Aug 9, 2026']]},
@@ -1563,7 +1558,7 @@ $('#jPrev').addEventListener('click',()=>{if(--jM<0){jM=11;jY--}jSel=null;drawJo
 $('#jNext').addEventListener('click',()=>{if(++jM>11){jM=0;jY++}jSel=null;drawJournal()});
 /* Saved page — Taipei rows are the live map stores (status + distance follow your check-ins); the rest is demo data */
 const HEART=on=>`<svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z" fill="${on?'#e5487a':'none'}" stroke="#e5487a" stroke-width="${on?0:1.8}"/></svg>`;
-const SAVED=[{pin:'s1'},{pin:'s5'},{pin:'s9'},{pin:'s2'},{pin:'s8'},
+const SAVED=[{pin:'s1'},{pin:'s5'},{pin:'s10'},
   {name:'WOC Taipei · Nangang Exhibition Center',city:'Taipei',area:'Nangang',ll:[121.6175,25.0566],ev:'Event · Bonus coupon'},
   {name:'Café · Calligraphy Greenway',city:'Taichung',area:'West District',km:'138 km',v:2},
   {name:'Café · Park Lane',city:'Taichung',area:'West District',km:'139 km',v:0},
