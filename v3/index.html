@@ -245,6 +245,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 .plc.t30 .pcf{background:linear-gradient(145.26deg,#A8761A 14.286%,#F2CF6B 46.429%,#FBE6A2 53.571%,#B8862A 85.714%)}
 .plc.new .pcf{background:#FBF1E2;box-shadow:inset 0 0 0 1.2px #D9C7AE;border:1.2px dashed #D9C7AE;box-sizing:border-box}
 .plc.new .pcf b{position:absolute;left:0;right:0;top:24px;text-align:center;font:700 26px/30px Roboto,sans-serif;color:#CDB89A}
+/* first-time hint: a round → arrow bobs over the next card's edge while the row nudges left */
+#plHint{position:absolute;right:6px;bottom:calc(40px + 122px - 20px + var(--ob));width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--white);box-shadow:0 4px 12px rgba(0,0,0,.22);opacity:0;transform:translateX(12px);transition:opacity .3s,transform .3s;pointer-events:none;z-index:2}
+#pcar.nudge .plc{animation:plRow 1.3s cubic-bezier(.3,.7,.3,1) 2}
+@keyframes plRow{0%,100%{transform:none}40%{transform:translateX(-64px)}}
+#plHint.on{opacity:1;transform:none;animation:plNudge 1.1s ease-in-out .3s infinite}
+#plHint svg{flex:none}
+@keyframes plNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
 #plDots{position:absolute;left:0;right:0;bottom:calc(20px + var(--ob));display:flex;justify-content:center;gap:6px;pointer-events:auto}
 #plDots i{width:6px;height:6px;border-radius:3px;background:var(--gray-4);transition:width .25s,background .25s}
 #plDots i.on{width:18px;background:var(--ink)}
@@ -812,7 +819,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
         <h3>Picks</h3><p class="sub">Swipe to explore collections</p>
         <div class="pkrow"><div class="pc big tap" id="pCard"></div><div class="pc big alt"></div><div class="pc big alt2"></div></div>
         <div class="d3"><i class="on"></i><i></i><i></i></div></div>
-      <div id="sPlace" class="sheet" ><div id="pcar"></div><div id="plDots"></div></div>
+      <div id="sPlace" class="sheet" ><div id="pcar"></div><div id="plDots"></div><div id="plHint" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div></div>
       <button id="demo" type="button">▶ Simulate walking in</button>
       <div id="detail" class="full"><div class="hero"><button class="bk" id="dBack" type="button" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3e7d66" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
           <span class="pill">EDITOR'S PICKS · TAIPEI</span><h2>Taipei coffee crawl</h2><p>Six Taipei classics plus your test spot, picked by the Acaia team.</p></div>
@@ -1178,12 +1185,23 @@ function enterPlace(p){closeSheets();mode='place';inZone=false;if(!RM)growT0=per
   $('#pcar').innerHTML=PL.map((q,i)=>plCard(q,i)).join('');$('#plDots').innerHTML=PL.map(()=>'<i></i>').join('');
   $('#pcar').scrollLeft=0;
   $('#sPlace').classList.add('on');HIDE.forEach(s=>$(s).style.visibility='hidden');
-  plSel(0);if(!gpsAsked)startGPS(true)}
+  plSel(0);plHint();if(!gpsAsked)startGPS(true)}
 /* first card = the store you tapped, then up to 5 similar stores within 3 km: same tag first, else nearest; not-collected first, then by distance */
 let PL=[],plI=0;
 function nearList(p){const D=q=>dist([p.lng,p.lat],[q.lng,q.lat]),c=PINS.filter(q=>q!==p&&q.photo&&D(q)<=3000);
   const pick=[...c.filter(q=>q.tag===p.tag).sort((a,b)=>D(a)-D(b)),...c.filter(q=>q.tag!==p.tag).sort((a,b)=>D(a)-D(b))].slice(0,5);
   pick.sort((a,b)=>((a.v>0)-(b.v>0))||D(a)-D(b));return [p,...pick]}
+/* first time the cards open: nudge the row left to reveal the next card + show the → arrow; shown once (remembered in localStorage; Reset clears it) */
+const HINTK='v3-swipe-hint';let hintT=null;
+function plHint(){let seen=false;try{seen=localStorage.getItem(HINTK)==='1'}catch(e){}
+  if(seen||PL.length<2)return;
+  const c=$('#pcar');clearTimeout(hintT);
+  hintT=setTimeout(()=>{if(mode!=='place')return;$('#plHint').classList.add('on');
+    c.classList.remove('nudge');void c.offsetWidth;c.classList.add('nudge');
+    hintT=setTimeout(()=>plHintOff(true),4200)},700)}
+function plHintOff(done){clearTimeout(hintT);$('#plHint').classList.remove('on');$('#pcar').classList.remove('nudge');if(done)try{localStorage.setItem(HINTK,'1')}catch(e){}}
+$('#pcar').addEventListener('touchstart',()=>plHintOff(true),{passive:true});
+$('#pcar').addEventListener('pointerdown',()=>plHintOff(true));
 const SAVEDK='v3-saved';let SVD;try{SVD=new Set(JSON.parse(localStorage.getItem(SAVEDK)||'null')||['s1','s5','s9','s2','s8'])}catch(e){SVD=new Set(['s1','s5','s9','s2','s8'])}
 const saveSVD=()=>{try{localStorage.setItem(SAVEDK,JSON.stringify([...SVD]))}catch(e){}};
 const HRT='<svg width="18" height="16" viewBox="0 0 18 16" aria-hidden="true"><path d="M9 14.4C3.88 10.88 1.8 8.48 1.8 5.44 1.8 3.2 3.4 1.6 5.48 1.6c1.44 0 2.72.8 3.52 2.08.8-1.28 2.08-2.08 3.52-2.08 2.08 0 3.68 1.6 3.68 3.84 0 3.04-2.08 5.44-7.2 8.96z"/></svg>';
@@ -1210,7 +1228,7 @@ $('#pcar').addEventListener('click',e=>{const c=e.target.closest('.plc');if(!c)r
   if(i!==plI){$('#pcar').scrollTo({left:i*342,behavior:'smooth'});return}
   if(act==='view'){if(q.v>0)viewPost(q);else toast(`Walk within ${ZONE_R} m to collect this postcard`);return}
   if(act==='ck'){if(dist(ME,[q.lng,q.lat])<=ZONE_R)openPost();else toast(`Get within ${ZONE_R} m to check in`)}});
-function exitPlace(){PINS.forEach(q=>{const e=q._el&&q._el.querySelector('.pcm');e&&e.classList.remove('near')});mode='map';markSel();$('#sPlace').classList.remove('on');showZone(false);$('#demo').style.display='none';HIDE.forEach(s=>$(s).style.visibility='')}
+function exitPlace(){if(typeof plHintOff==='function')plHintOff();PINS.forEach(q=>{const e=q._el&&q._el.querySelector('.pcm');e&&e.classList.remove('near')});mode='map';markSel();$('#sPlace').classList.remove('on');showZone(false);$('#demo').style.display='none';HIDE.forEach(s=>$(s).style.visibility='')}
 function showZone(on){
   if(zlMk){zlMk.remove();zlMk=null}
   if(!mapOK)return;
@@ -1638,7 +1656,7 @@ $('#search').addEventListener('click',()=>{/* temporary diagnostic: what iOS rep
   const cs=getComputedStyle($('#sa')),app=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
   toast(`top ${parseFloat(cs.paddingTop)||0} · bottom ${parseFloat(cs.paddingBottom)||0} · ${innerWidth}×${innerHeight} · ${app?'app':'browser'}`,true)});
 document.querySelectorAll('#tab .hit').forEach(h=>h.addEventListener('click',()=>{if(h.dataset.t!=='Explore')toast('Only the Explore tab is in this prototype')}));
-function reset(){stopJar();JLOG.length=0;zoneAt=null;$('#zAlert').classList.remove('on');PINS.forEach((p,i)=>{for(const k in p)delete p[k];Object.assign(p,INIT[i])});T=PINS.find(p=>p.target);floatOpen=true;closeSheets();closeCam();document.querySelectorAll('.full').forEach(f=>f.classList.remove('on'));$('#avatar .n').style.display='none';
+function reset(){stopJar();try{localStorage.removeItem('v3-swipe-hint')}catch(e){}JLOG.length=0;zoneAt=null;$('#zAlert').classList.remove('on');PINS.forEach((p,i)=>{for(const k in p)delete p[k];Object.assign(p,INIT[i])});T=PINS.find(p=>p.target);floatOpen=true;closeSheets();closeCam();document.querySelectorAll('.full').forEach(f=>f.classList.remove('on'));$('#avatar .n').style.display='none';
   simulated=false;ME=(gps&&!gps.far)?gps.ll:START.slice();glmap&&glmap.jumpTo({center:CENTER,zoom:Z()});phone.classList.remove('hideui');drawPins();updateZones();layoutFloat()}
 $('#reset').addEventListener('click',reset);
 function fit(){const mob=innerWidth<=500,small=innerWidth<=860;let H=874,ty=0,bb=34,gap=46,visH=874;
