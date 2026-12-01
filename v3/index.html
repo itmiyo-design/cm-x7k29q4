@@ -529,6 +529,28 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 #explorer .dr .tx span{font:400 11px/13px Roboto,sans-serif;color:var(--gray-5)}
 #explorer .dr .tx i{font-style:normal;background:var(--gray-2);border-radius:8px;padding:2px 7px;font:500 10px/12px Roboto,sans-serif;color:var(--ink)}
 #explorer .dl .none{margin:0;font:400 12px/14px Roboto,sans-serif;color:var(--gray-5)}
+/* Explorer · new explorer (empty state) — design "Try · Explorer – New explorer" (Figma 9773:27244) */
+#explorer .xempty{display:none;flex-direction:column;align-items:center;gap:16px;padding:24px 20px;text-align:center}
+#explorer.newu .xempty{display:flex}
+#explorer.newu .xgoal,#explorer.newu .xv[data-x=p] .cities,#explorer.newu .xv[data-x=p] .xcol,#explorer.newu .lb{display:none}
+#explorer.newu .xst b{color:var(--gray-4)}
+#explorer.newu .xpins .bp{background-color:var(--gray-1);border:1px dashed var(--gray-3);box-sizing:border-box}
+#explorer .xempty .bc{width:220px;height:146px;margin:7.5px 0;border-radius:10px;background-color:var(--gray-1);border:1.2px dashed var(--gray-3);box-sizing:border-box;transform:rotate(4deg)}
+#explorer .xempty h3{margin:0;font:700 20px/23px Roboto,sans-serif;color:var(--text)}
+#explorer .xempty p{margin:0;width:300px;font:400 13px/1.5 Roboto,sans-serif;color:var(--gray-5)}
+#explorer .xempty .how{align-self:stretch;display:flex;justify-content:space-between}
+#explorer .xempty .how div{display:flex;flex-direction:column;align-items:center;gap:6px;font:500 12px/14px Roboto,sans-serif;color:var(--text)}
+#explorer .xempty .how b{width:32px;height:32px;border-radius:50%;background:var(--gray-2);display:grid;place-items:center;font:700 14px/16px Roboto,sans-serif;color:var(--ink)}
+#explorer .xempty .go2{align-self:stretch;border:0;border-radius:26px;background:var(--ink);color:var(--white);padding:15px 0;font:700 15px/18px Roboto,sans-serif;cursor:pointer}
+#explorer .xempty .loc{align-self:stretch;display:flex;align-items:center;gap:8px;background:var(--gray-2);border-radius:12px;padding:10px 12px;text-align:left;font:500 12px/14px Roboto,sans-serif;color:var(--text)}
+#explorer .xempty .loc span{flex:1}
+#explorer .xempty .loc button{border:0;background:none;padding:0;font:700 12px/14px Roboto,sans-serif;color:var(--ink);cursor:pointer}
+/* demo switch: preview the page as a brand-new explorer */
+#explorer .xdemo{display:flex;align-items:center;justify-content:center;gap:10px;font:500 12px/14px Roboto,sans-serif;color:var(--gray-5)}
+#explorer .xdemo button{position:relative;width:40px;height:24px;border:0;border-radius:12px;background:var(--gray-3);cursor:pointer;padding:0;transition:background .2s}
+#explorer .xdemo button::after{content:"";position:absolute;left:2px;top:2px;width:20px;height:20px;border-radius:50%;background:var(--white);transition:transform .2s}
+#explorer .xdemo button[aria-checked=true]{background:var(--main)}
+#explorer .xdemo button[aria-checked=true]::after{transform:translateX(16px)}
 /* Saved page (heart in the Explorer header) — no design ref yet, built from the brief in the Explorer style */
 #saved{background:#f3f3f1;overflow-y:auto;color:#22262a;font-family:Inter,Roboto,"Noto Sans TC",sans-serif;z-index:32}
 #saved .xh{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:calc(55px + var(--ty)) 16px 10px;background:#f3f3f1}
@@ -790,9 +812,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
           <svg class="go" width="10" height="14" viewBox="0 0 10 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2l5 5-5 5"/></svg>
         </div>
         <div class="xtab" role="tablist"><button type="button" class="on" data-x="p">Postcards</button><button type="button" data-x="b">Badges</button><button type="button" data-x="j">Journal</button></div>
-        <div class="xv on" data-x="p"><div class="cities" id="xCities2"></div><div class="xcol"><div class="cch"><b id="ccName"></b><span id="ccNum"></span></div><div class="seg w" id="ccSeg"></div><div class="rwd" id="ccRwd"></div><div class="pg" id="xGrid"></div></div></div>
+        <div class="xv on" data-x="p"><div class="xcard xempty"><i class="bc phx"></i><h3>Your first postcard is waiting</h3><p>Check in at a partner café on the map. Its postcard lands here — visit again to upgrade its frame.</p><div class="how"><div><b>1</b>Find a café</div><div><b>2</b>Check in</div><div><b>3</b>Collect</div></div><button type="button" class="go2" id="xFind">Find cafés nearby</button><div class="loc" id="xLoc"><span>Location is off — needed to check in.</span><button type="button" id="xLocOn">Turn on</button></div></div><div class="cities" id="xCities2"></div><div class="xcol"><div class="cch"><b id="ccName"></b><span id="ccNum"></span></div><div class="seg w" id="ccSeg"></div><div class="rwd" id="ccRwd"></div><div class="pg" id="xGrid"></div></div></div>
         <div class="xv" data-x="b" id="xBadges"></div>
         <div class="xv" data-x="j"><div class="mh"><button type="button" id="jPrev" aria-label="Previous month"><svg width="10" height="14" viewBox="0 0 10 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2L2 7l5 5"/></svg></button><b id="jMon"></b><button type="button" id="jNext" aria-label="Next month"><svg width="10" height="14" viewBox="0 0 10 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2l5 5-5 5"/></svg></button></div><div class="jst"><div><b id="jCk"></b><span>Check-ins</span></div><div><b id="jBr"></b><span>Brews</span></div><div><b id="jNw"></b><span>New postcards</span></div></div><div class="cal"><div class="cw"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div><div class="cg" id="jGrid"></div></div><div class="lgd"><span><i></i>Check-in</span><span><i class="b"></i>New postcard</span><span><i class="c"></i>Brew</span></div><div class="xcard dl" id="jDay"></div></div>
+        <div class="xdemo"><span>Preview as new explorer</span><button type="button" role="switch" aria-checked="false" id="xNew" aria-label="Preview as new explorer"></button></div>
       </div>
       <div id="saved" class="full">
         <div class="xh">
@@ -1392,8 +1415,8 @@ const BADGES=[{t:'Café hopping',sub:'Earned by visiting cafés',b:[
 let lbPinned=false;
 function drawBadges(){
   const lb=`<div class="xcard lb"><div class="art">${WOCB}</div><div class="tx"><span class="k">LATEST BADGE</span><b>WOC Tokyo 2027</b><span class="s">Earned Nov 21 · World of Coffee</span><button type="button" id="lbPin" class="${lbPinned?'on':''}">${lbPinned?'Pinned':'Pin to profile'}</button></div></div>`;
-  $('#xBadges').innerHTML=lb+BADGES.map(g=>`<div class="bgs"><div class="bgh"><div><b>${g.t}</b><span>${g.sub}</span></div><span>${g.b.filter(x=>x.got).length} / ${g.b.length}</span></div><div class="bgg">${g.b.map(x=>{const ok=!!x.got;
-    return `<div class="bd ${ok?'':'todo'}" data-t="${ok?`${x.n} · earned ${x.got}`:`${x.n} · ${x.how||`${x.g-x.v} more to go`}`}"><div class="im"><i class="c ${x.woc?'woc':'phx'}">${x.woc?WOCB:''}</i>${x.pin||(x.woc&&lbPinned)?'<span class="pnd">PINNED</span>':''}</div><b>${x.n}</b>${ok?`<span>Earned · ${x.got}</span>`:`<div class="pr"><i><u style="width:${x.v/x.g*100}%"></u></i>${x.v}/${x.g}</div>`}</div>`}).join('')}</div></div>`).join('');
+  $('#xBadges').innerHTML=lb+BADGES.map(g0=>{const g=NEWU?{...g0,b:g0.b.map(x=>({n:x.n,v:0,g:x.g||1,how:x.how}))}:g0;return `<div class="bgs"><div class="bgh"><div><b>${g.t}</b><span>${g.sub}</span></div><span>${g.b.filter(x=>x.got).length} / ${g.b.length}</span></div><div class="bgg">${g.b.map(x=>{const ok=!!x.got;
+    return `<div class="bd ${ok?'':'todo'}" data-t="${ok?`${x.n} · earned ${x.got}`:`${x.n} · ${x.how||`${x.g-x.v} more to go`}`}"><div class="im"><i class="c ${x.woc?'woc':'phx'}">${x.woc?WOCB:''}</i>${x.pin||(x.woc&&lbPinned)?'<span class="pnd">PINNED</span>':''}</div><b>${x.n}</b>${ok?`<span>Earned · ${x.got}</span>`:`<div class="pr"><i><u style="width:${x.v/x.g*100}%"></u></i>${x.v}/${x.g}</div>`}</div>`}).join('')}</div></div>`}).join('');
   $('#xBadges').querySelectorAll('.bd').forEach(e=>e.addEventListener('click',()=>toast(e.dataset.t)));
   $('#lbPin').addEventListener('click',()=>{lbPinned=!lbPinned;drawBadges();toast(lbPinned?'WOC Tokyo 2027 pinned to your profile':'Unpinned')})}
 /* Explorer · Journal tab — demo data following design "Try" (Nov 2026; "today" is Nov 30, 2026); other months are seeded; check-ins made on the map land on today */
@@ -1404,7 +1427,7 @@ const JT=new Date(2026,10,30);   /* demo "today" */
 const BREWS=[['Pour-over · V60','15 g · 250 g · 2:45'],['Espresso','18 g · 36 g · 0:28'],['AeroPress','14 g · 200 g · 1:50'],['Cold brew','60 g · 600 ml · 12 h']];
 let jY,jM,jSel;
 const toNext=v=>{const i=STEPS.indexOf(TIER(v).n),nx=STEPS[i+1];return nx?`${nx-v} visit${nx-v>1?'s':''} to ${TIER(nx).name}${TIER(nx).star?' ★':''}`:'Top frame'};
-function monthData(y,m){const last=new Date(y,m+1,0).getDate(),E={},pool=cityCards(XCITY[0]).filter(d=>d.v);
+function monthData(y,m){if(NEWU)return {};const last=new Date(y,m+1,0).getDate(),E={},pool=cityCards(XCITY[0]).filter(d=>d.v);
   const add=(d,e)=>(E[d]=E[d]||{ck:[],br:[]})[e.kind].push(e);
   let ck,nw,br;
   if(y===2026&&m===10){ck=[2,5,8,12,15,19,21,22,24,26,27,29];nw=[8,19,24];br=[1,3,5,9,13,17,20,26,28]}
@@ -1421,7 +1444,7 @@ function drawJournal(){const E=monthData(jY,jM),first=new Date(jY,jM,1).getDay()
   const isNow=jY===JT.getFullYear()&&jM===JT.getMonth();
   $('#jMon').textContent=`${MONTHS[jM]} ${jY}`;$('#jNext').disabled=isNow;
   const all=Object.values(E);$('#jCk').textContent=all.reduce((a,e)=>a+e.ck.length,0);$('#jBr').textContent=all.reduce((a,e)=>a+e.br.length,0);$('#jNw').textContent=all.reduce((a,e)=>a+e.ck.filter(c=>c.nw).length,0);
-  if(jSel==null||jSel>last){const ds=Object.keys(E).map(Number).sort((a,b)=>a-b);jSel=isNow&&jY===2026&&jM===10?27:ds.length?ds[ds.length-1]:1}
+  if(jSel==null||jSel>last){const ds=Object.keys(E).map(Number).sort((a,b)=>a-b);jSel=NEWU?JT.getDate():isNow&&jY===2026&&jM===10?27:ds.length?ds[ds.length-1]:1}
   let h='';for(let i=0;i<first;i++)h+='<div class="cd blank"></div>';
   for(let d=1;d<=last;d++){const e=E[d],fut=new Date(jY,jM,d)>JT,c=e&&e.ck[0];
     h+=`<div class="cd ${isNow&&d===JT.getDate()?'today':''} ${d===jSel?'sel':''} ${fut?'fut':''}" data-d="${d}"><span class="nm">${d}</span>${c?`<div class="th ${c.c.photo?'':'phx'} ${e.ck.some(x=>x.nw)?'nw':''}">${jThumb(c.c)}</div>`:''}${e&&e.br.length?'<i class="bw"></i>':''}</div>`}
@@ -1465,7 +1488,7 @@ $('#sMap').addEventListener('click',()=>{const pts=SAVED.filter(x=>x.on).map(sRo
   if(glmap){if(pts.length===1)glmap.easeTo({center:pts[0].ll,zoom:ZP(),duration:700});
     else{const b=new maplibregl.LngLatBounds(pts[0].ll,pts[0].ll);pts.forEach(r=>b.extend(r.ll));glmap.fitBounds(b,{padding:{top:150*scale,bottom:300*scale,left:50*scale,right:50*scale},duration:700})}}
   toast(`${pts.length} saved place${pts.length>1?'s':''} on the map`)});
-function openExplorer(){xCity='tpe';drawPostcards();drawBadges();{jY=JT.getFullYear();jM=JT.getMonth();jSel=null}drawJournal();xTab('p');$('#explorer').scrollTop=0;$('#explorer').classList.add('on');$('#avatar .n').style.display='none'}
+function openExplorer(){applyNewU();xCity='tpe';drawPostcards();drawBadges();{jY=JT.getFullYear();jM=JT.getMonth();jSel=null}drawJournal();xTab('p');$('#explorer').scrollTop=0;$('#explorer').classList.add('on');$('#avatar .n').style.display='none'}
 document.querySelectorAll('#explorer .xtab button').forEach(b=>b.addEventListener('click',()=>xTab(b.dataset.x)));
 $('#avatar').addEventListener('click',openExplorer);
 $('#xClose').addEventListener('click',()=>$('#explorer').classList.remove('on'));
@@ -1473,6 +1496,15 @@ $('#xSaved').addEventListener('click',()=>{sF='all';sC='All';$('#sFilter').query
 $('#xChange').addEventListener('click',()=>toast('Change avatar · coming soon'));
 $('#xTitle').addEventListener('click',()=>toast('Choose a title · coming soon'));
 $('#xGoal').addEventListener('click',()=>openPcd(cityCards(XCITY[0])[0]));
+/* new-explorer preview: zero stats, no goal card, empty postcards / badges / journal */
+let NEWU=false;
+function applyNewU(){const n=NEWU;$('#explorer').classList.toggle('newu',n);$('#xNew').setAttribute('aria-checked',n);
+  $('#xRing').setAttribute('stroke-dasharray',n?'0 100':'62 100');$('#xLv').textContent=n?'Lv 1':'Lv 3';
+  $('#xTitle').firstChild.textContent=n?'New Explorer':'Café Wanderer';$('#xToNext').textContent=n?'Brew or visit to earn XP':'380 XP to Lv 4';
+  [['#xCities',3],['#xCards',9],['#xChecks',77],['#xBadgeN',6]].forEach(([k,v])=>$(k).textContent=n?0:v)}
+$('#xNew').addEventListener('click',()=>{NEWU=!NEWU;applyNewU();drawPostcards();drawBadges();jSel=null;drawJournal()});
+$('#xFind').addEventListener('click',()=>{$('#explorer').classList.remove('on');if(glmap)glmap.easeTo({center:[121.5925,25.0515],zoom:Z(),duration:700});toast('Partner cafés near you')});
+$('#xLocOn').addEventListener('click',()=>{$('#xLoc').style.display='none';toast('Location on')});
 /* Postcard detail sheet: slides up over Explorer; tap the card to flip; Open on map → back to the map at that store */
 const STEPS=[1,3,5,10,15,20,30,50],TC={1:'var(--gray-3)',3:'var(--main)',5:'#C98A4E',10:'#C98A4E',15:'#9AA3AB',20:'#9AA3AB',30:'#E9B53F',50:'#E9B53F'},TTXT={5:'#8C5A2B',10:'#8C5A2B',15:'#5F6872',20:'#5F6872',30:'#A8761A',50:'#A8761A',3:'var(--main)',1:'var(--gray-5)'};
 let pcdD=null;
