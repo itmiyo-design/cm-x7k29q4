@@ -602,7 +602,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 #explorer .xdemo button[aria-checked=true]{background:var(--main)}
 #explorer .xdemo button[aria-checked=true]::after{transform:translateX(16px)}
 /* Saved page (heart in the Explorer header) — no design ref yet, built from the brief in the Explorer style */
-#saved{background:#f3f3f1;overflow-y:auto;color:#22262a;font-family:Inter,Roboto,"Noto Sans TC",sans-serif;z-index:32}
+#saved{background:#f3f3f1;overflow-y:auto;scrollbar-width:none;color:#22262a;font-family:Inter,Roboto,"Noto Sans TC",sans-serif;z-index:32}
 #saved .xh{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:calc(55px + var(--ty)) 16px 10px;background:#f3f3f1}
 #saved .xh h2{margin:0;font:700 18px Inter,Roboto,sans-serif}
 #saved .xb{width:36px;height:36px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;padding:0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1)}
@@ -611,6 +611,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 #saved .sf button{flex:1;border:0;background:none;border-radius:9px;padding:8px 0;font:400 13px Inter,Roboto,sans-serif;color:#7d8184;cursor:pointer}
 #saved .sf button.on{background:#fff;color:#22262a;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 #saved .sc{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 2px;scrollbar-width:none}#saved .sc::-webkit-scrollbar{display:none}
+#saved::-webkit-scrollbar,#saved *::-webkit-scrollbar{display:none}#saved *{scrollbar-width:none}   /* no scrollbars anywhere on Saved */
 #saved .sc button{flex:none;border:1px solid #d6d6d2;background:#fff;border-radius:16px;padding:6px 13px;font:500 12px Inter,Roboto,sans-serif;color:#5d6265;cursor:pointer}
 #saved .sc button.on{background:#22282b;border-color:#22282b;color:#fff}
 #saved .sl{margin:12px 16px 0;padding-bottom:20px;min-height:calc(100% - 260px)}
@@ -868,7 +869,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
       <div id="saved" class="full">
         <div class="xh">
           <button class="xb" id="sBack" type="button" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22282b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <h2>Saved</h2><span id="sCount"></span>
+          <h2>Saved</h2><i style="width:36px;flex:none" aria-hidden="true"></i>
         </div>
         <div class="sf" id="sFilter"><button type="button" class="on" data-f="all">All</button><button type="button" data-f="nv">Not visited</button><button type="button" data-f="v">Visited</button></div>
         <div class="sc" id="sCity"></div>
@@ -1591,7 +1592,6 @@ function drawSaved(){const rows=SAVED.map(sRow);
   $('#sCity').innerHTML=cities.map(c=>`<button type="button" class="${c===sC?'on':''}" data-c="${c}">${c}</button>`).join('');
   $('#sCity').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{sC=b.dataset.c;drawSaved()}));
   const list=rows.filter(r=>(sC==='All'||r.city===sC)&&(sF==='all'||(sF==='v'?r.v>0:r.v===0&&!r.ev)));
-  $('#sCount').textContent=SAVED.filter(x=>x.on).length;
   $('#sList').innerHTML=list.length?list.map(r=>{const i=SAVED.indexOf(r.x);
     const tag=r.ev?`<span class="tg e">${r.ev}</span>`:r.v>0?`<span class="tg v">Visited ×${r.v}</span>`:'<span class="tg n">Not visited</span>';
     return `<div class="sr ${r.x.on?'':'un'}"><div class="ph ${r.ev?'ev':''}">${r.photo?`<img src="${r.photo}" alt="">`:'WOC'}</div><div class="tx"><b>${r.name}</b><span class="ar">${r.area} · ${r.dst}</span>${tag}</div><button class="hb" type="button" data-i="${i}" aria-label="${r.x.on?'Remove from saved':'Save'}">${HEART(r.x.on)}</button></div>`}).join('')
