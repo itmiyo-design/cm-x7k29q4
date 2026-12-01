@@ -293,33 +293,52 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 .conf{position:absolute;z-index:46;width:8px;height:8px;border-radius:2px;pointer-events:none;animation:conf .8s ease-out forwards}
 @keyframes conf{to{transform:translate(var(--x),var(--y)) rotate(220deg);opacity:0}}
 /* sticker book */
-/* ---- v3 Explorer (personal page, replaces the postcard album) — ref: design-ref/B3·B4·B5 ---- */
-#explorer{background:#f3f3f1;overflow-y:auto;color:#22262a;font-family:Inter,Roboto,"Noto Sans TC",sans-serif}
-#explorer .xh{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:calc(55px + var(--ty)) 16px 10px;background:#f3f3f1}
-#explorer .xh h2{margin:0;font:700 18px Inter,Roboto,sans-serif;letter-spacing:-.2px}
-#explorer .xb{width:36px;height:36px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;padding:0}
-#xClose{background:#22282b}
-#xSaved{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1)}
-#explorer .xpc{margin:10px 16px 0;background:#fff;border-radius:16px;padding:14px;display:flex;gap:14px}
-#explorer .pav{position:relative;flex:none;width:112px;height:152px;border-radius:10px;background:#ECAC44;display:grid;place-items:center;overflow:hidden}
-#explorer .pav img{width:78px;height:auto;margin-top:-18px}
-#explorer .pav button{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);border:0;border-radius:11px;background:#fff;font:500 12px Inter,Roboto,sans-serif;color:#22262a;padding:4px 13px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12)}
-#explorer .pin2{flex:1;min-width:0}
-#explorer .pnm{font:700 22px Inter,Roboto,sans-serif;letter-spacing:-.3px;margin:2px 0 8px}
-#explorer .prow{display:flex;align-items:center;gap:6px}
-#explorer .ttl{background:#eeeeea;border-radius:11px;font:500 12px Inter,Roboto,sans-serif;padding:4px 9px;margin-right:2px;white-space:nowrap}
-#explorer .pb{width:22px;height:22px;border-radius:50%;background:#d8d8d3;display:grid;place-items:center;font-size:12px}
-#explorer .pb.on{background:var(--g);color:#fff}
-#explorer .lvl{display:flex;align-items:center;gap:8px;margin-top:10px;font:700 11px Inter,Roboto,sans-serif}
-#explorer .xp{width:66px;height:5px;border-radius:3px;background:#e2e2de;overflow:hidden}#explorer .xp i{display:block;height:100%;background:var(--g);border-radius:3px}
-#explorer .lvl span{font-weight:400;color:#8a8e90;font-size:10px}
-#explorer .xsts{display:flex;gap:6px;margin-top:14px}
-#explorer .xst{flex:1;border:1px solid #dcdcd8;border-radius:8px;padding:7px 8px 6px}
-#explorer .xst b{display:block;font:700 16px Inter,Roboto,sans-serif}#explorer .xst span{font-size:10px;color:#8a8e90}
-#explorer .xtab{display:flex;margin:20px 16px 0;padding:4px;background:#e6e6e2;border-radius:12px}
-#explorer .xtab button{flex:1;border:0;background:none;border-radius:9px;padding:8px 0;font:400 14px Inter,Roboto,sans-serif;color:#7d8184;cursor:pointer;transition:background .2s,color .2s}
-#explorer .xtab button.on{background:#fff;color:#22262a;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.06)}
-#explorer .xv{display:none;padding:16px 16px 120px}#explorer .xv.on{display:block}
+/* ---- v3 Explorer (personal page) — design "Try" (Figma 9759:68089 …), colours = Try palette only ---- */
+#explorer{--main:#3E7D66;--ink:#3A3A3A;--olive:#949285;--text:#1A1A1A;--white:#FFFFFF;--gray-1:#F7F7F5;--gray-2:#EBE8E3;--gray-3:#DEDBD5;--gray-4:#C1BDB0;--gray-5:#75736E}
+#explorer{background:var(--gray-1);overflow-y:auto;color:var(--text);font-family:Roboto,sans-serif}
+#explorer .xh{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:calc(56px + var(--ty)) 16px 20px;background:var(--gray-1)}
+#explorer .xh h2{margin:0;font:700 20px Roboto,sans-serif;letter-spacing:-.2px;color:var(--ink)}
+#explorer .xb{width:38px;height:38px;border-radius:12px;border:0;background:var(--white);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+#explorer .xcard{margin:0 16px;background:var(--white);border-radius:20px;padding:16px}
+#explorer .xcard+.xcard{margin-top:20px}
+/* passport (profile) card */
+#explorer .xid{display:flex;justify-content:space-between;font:500 10px Roboto,sans-serif;color:var(--gray-5);letter-spacing:1.2px}
+#explorer .xid span{font-weight:400;letter-spacing:.6px}
+#explorer .xme{display:flex;align-items:center;gap:14px;margin-top:14px}
+#explorer .xav{position:relative;flex:none;width:88px;height:96px}
+#explorer .xav svg{position:absolute;left:0;top:0;width:88px;height:88px;transform:rotate(-90deg)}
+#explorer .xav .ph{position:absolute;left:6px;top:6px;width:76px;height:76px;border-radius:50%;background:#ECAC44;overflow:hidden}
+#explorer .xav .ph img{position:absolute;left:1px;top:11px;width:67px;height:auto}
+#explorer .xav .lv{position:absolute;left:50%;top:76px;transform:translateX(-50%);background:var(--ink);color:var(--white);border:2px solid var(--white);border-radius:12px;padding:3px 9px;font:700 11px/1.2 Roboto,sans-serif;white-space:nowrap}
+#explorer .xinfo{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+#explorer .xname{font:700 30px/1.17 Roboto,sans-serif;letter-spacing:-.3px;color:var(--text)}
+#explorer .xttl{display:flex;align-items:center;gap:12px;border:0;background:var(--gray-2);border-radius:12px;padding:4px 16px;font:500 12px/14px Roboto,sans-serif;color:var(--text);cursor:pointer}
+#explorer .xpins{display:flex;align-items:center;gap:8px}
+#explorer .xpins .bp{width:28px;height:28px;border-radius:50%;flex:none}
+#explorer .xpins span{font:500 11px Roboto,sans-serif;color:var(--gray-5);white-space:nowrap}
+#explorer .xhr{height:1px;background:var(--gray-3);margin:14px 0}
+#explorer .xsts{display:flex;justify-content:space-between;padding:0 12px}
+#explorer .xst{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+#explorer .xst b{font:700 20px/23px Roboto,sans-serif;letter-spacing:-.2px;color:var(--text)}
+#explorer .xst span{font:500 10px/12px Roboto,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:var(--gray-5)}
+/* grey box with an X — placeholder for art we don't have yet */
+#explorer .phx{background:var(--gray-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' preserveAspectRatio='none'%3E%3Cpath d='M0 0L10 10M10 0L0 10' stroke='%23C1BDB0' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+/* next goal card */
+#explorer .xgoal{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer}
+#explorer .xgoal .th{flex:none;width:64px;height:44px;border-radius:6px;background:var(--white);box-shadow:inset 0 0 0 1px var(--gray-3);padding:3px;box-sizing:border-box}
+#explorer .xgoal .th img{display:block;width:100%;height:100%;object-fit:cover;border-radius:2px}
+#explorer .xgoal .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+#explorer .xgoal .k{font:500 10px/12px Roboto,sans-serif;letter-spacing:1px;color:var(--gray-5)}
+#explorer .xgoal .t{font:700 14px/16px Roboto,sans-serif;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#explorer .seg{display:flex;gap:3px;padding-top:4px}
+#explorer .seg i{display:block;width:18px;height:6px;border-radius:3px;background:var(--gray-2)}
+#explorer .seg i.on{background:var(--olive)}
+#explorer .xgoal .go{flex:none;color:var(--ink)}
+/* underline tabs */
+#explorer .xtab{display:flex;margin:20px 16px 0;border-bottom:1px solid var(--gray-3)}
+#explorer .xtab button{flex:1;border:0;background:none;padding:12px 0 10px;margin-bottom:-1px;border-bottom:2px solid transparent;font:500 13px/15px Roboto,sans-serif;color:var(--gray-4);cursor:pointer;transition:color .2s,border-color .2s}
+#explorer .xtab button.on{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
+#explorer .xv{display:none;padding:20px 16px 120px}#explorer .xv.on{display:block}
 #explorer .soon{margin-top:10px;border:1.5px dashed #d2d2cd;border-radius:16px;padding:40px 20px;text-align:center;color:#9a9ea0;font-size:13px}
 /* Explorer · Postcards tab */
 #explorer .cities{display:flex;gap:14px;overflow-x:auto;margin:0 -16px;padding:2px 16px 4px;scrollbar-width:none}#explorer .cities::-webkit-scrollbar{display:none}
@@ -630,18 +649,31 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
         <div id="dList"></div><button class="cta" id="dMap" type="button">Show on map</button></div>
       <div id="explorer" class="full">
         <div class="xh">
-          <button class="xb" id="xClose" type="button" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          <button class="xb" id="xClose" type="button" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
           <h2>Explorer</h2>
-          <button class="xb" id="xSaved" type="button" aria-label="Saved places"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z" fill="#e5487a"/></svg></button>
+          <button class="xb" id="xSaved" type="button" aria-label="Saved places"><svg width="18" height="16" viewBox="0 0 18 16"><path d="M9 15.36C3.88 11.68 1 8.96 1 5.28 1 2.8 2.92.8 5.32.8 6.92.8 8.2 1.68 9 2.96 9.8 1.68 11.08.8 12.68.8 15.08.8 17 2.8 17 5.28c0 3.68-2.88 6.4-8 10.08z" fill="currentColor"/></svg></button>
         </div>
-        <div class="xpc">
-          <div class="pav"><img src="mug.png" alt=""><button type="button" id="xChange">Change</button></div>
-          <div class="pin2">
-            <div class="pnm">June</div>
-            <div class="prow"><span class="ttl">Café Wanderer</span><i class="pb on">★</i><i class="pb on">☕</i><i class="pb"></i></div>
-            <div class="lvl">Lv.4 <div class="xp"><i style="width:62%"></i></div><span>620/1000 XP</span></div>
-            <div class="xsts"><div class="xst"><b id="xCities">3</b><span>Cities</span></div><div class="xst"><b id="xCafes">7</b><span>Cafés</span></div><div class="xst"><b id="xCards">7</b><span>Postcards</span></div></div>
+        <div class="xcard xpass">
+          <div class="xid">EXPLORER PASS<span>No. 0427</span></div>
+          <div class="xme">
+            <button class="xav" id="xChange" type="button" aria-label="Change avatar" style="border:0;background:none;padding:0;cursor:pointer">
+              <svg viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="41.8" fill="none" stroke="var(--gray-3)" stroke-width="4.4"/><circle id="xRing" cx="44" cy="44" r="41.8" fill="none" stroke="var(--main)" stroke-width="4.4" pathLength="100" stroke-dasharray="62 100"/></svg>
+              <div class="ph"><img src="mug.png" alt=""></div>
+              <span class="lv" id="xLv">Lv 3</span>
+            </button>
+            <div class="xinfo">
+              <div class="xname">June</div>
+              <button class="xttl" id="xTitle" type="button">Café Wanderer<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3.5l3 3 3-3"/></svg></button>
+              <div class="xpins"><i class="bp phx"></i><i class="bp phx"></i><i class="bp phx"></i><span id="xToNext">380 XP to Lv 4</span></div>
+            </div>
           </div>
+          <div class="xhr"></div>
+          <div class="xsts"><div class="xst"><b id="xCities">3</b><span>Cities</span></div><div class="xst"><b id="xCards">9</b><span>Postcards</span></div><div class="xst"><b id="xChecks">77</b><span>Check-ins</span></div><div class="xst"><b id="xBadgeN">6</b><span>Badges</span></div></div>
+        </div>
+        <div class="xcard xgoal" id="xGoal" role="button" tabindex="0">
+          <div class="th"><img src="photos/i99-jingmei.jpg" alt=""></div>
+          <div class="tx"><span class="k">ALMOST BRONZE</span><span class="t">1 more visit to i99 Coffee</span><div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+          <svg class="go" width="10" height="14" viewBox="0 0 10 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2l5 5-5 5"/></svg>
         </div>
         <div class="xtab" role="tablist"><button type="button" class="on" data-x="p">Postcards</button><button type="button" data-x="b">Badges</button><button type="button" data-x="j">Journal</button></div>
         <div class="xv on" data-x="p"><div class="cities" id="xCities2"></div><div class="cc"><div class="cch"><b id="ccName"></b><span id="ccNum"></span></div><p class="ccd" id="ccDesc"></p><div class="ccb"><i id="ccBar"></i></div><div class="pg" id="xGrid"></div></div></div>
@@ -1301,12 +1333,14 @@ $('#sMap').addEventListener('click',()=>{const pts=SAVED.filter(x=>x.on).map(sRo
   if(glmap){if(pts.length===1)glmap.easeTo({center:pts[0].ll,zoom:ZP(),duration:700});
     else{const b=new maplibregl.LngLatBounds(pts[0].ll,pts[0].ll);pts.forEach(r=>b.extend(r.ll));glmap.fitBounds(b,{padding:{top:150*scale,bottom:300*scale,left:50*scale,right:50*scale},duration:700})}}
   toast(`${pts.length} saved place${pts.length>1?'s':''} on the map`)});
-function openExplorer(){const n=PINS.filter(p=>p.v>0).length;$('#xCafes').textContent=n;$('#xCards').textContent=n;xCity='tpe';drawPostcards();drawBadges();{const d=new Date();jY=d.getFullYear();jM=d.getMonth();jSel=null}drawJournal();xTab('p');$('#explorer').scrollTop=0;$('#explorer').classList.add('on');$('#avatar .n').style.display='none'}
+function openExplorer(){xCity='tpe';drawPostcards();drawBadges();{const d=new Date();jY=d.getFullYear();jM=d.getMonth();jSel=null}drawJournal();xTab('p');$('#explorer').scrollTop=0;$('#explorer').classList.add('on');$('#avatar .n').style.display='none'}
 document.querySelectorAll('#explorer .xtab button').forEach(b=>b.addEventListener('click',()=>xTab(b.dataset.x)));
 $('#avatar').addEventListener('click',openExplorer);
 $('#xClose').addEventListener('click',()=>$('#explorer').classList.remove('on'));
 $('#xSaved').addEventListener('click',()=>{sF='all';sC='All';$('#sFilter').querySelectorAll('button').forEach(o=>o.classList.toggle('on',o.dataset.f==='all'));drawSaved();$('#saved').scrollTop=0;$('#saved').classList.add('on')});
 $('#xChange').addEventListener('click',()=>toast('Change avatar · coming soon'));
+$('#xTitle').addEventListener('click',()=>toast('Choose a title · coming soon'));
+$('#xGoal').addEventListener('click',()=>toast('Postcard detail · coming next'));
 $('#bBack').addEventListener('click',()=>{$('#book').classList.remove('on');stopJar()});
 /* map gestures are handled by MapLibre (see initMap) */
 let hideT;
