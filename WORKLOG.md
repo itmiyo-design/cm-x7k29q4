@@ -960,6 +960,15 @@ v1、v2 不動，只改 `v3/`。
   - WOC 徽章：指定的 9698:24405 是寫著「WOC Tokyo 2027」的松鼠，在 Figma 是隱藏狀態，匯出是空白圖。Rewards 設計稿（9884:29579）用的是寫「WOC 2027」的杯子，所以照設計稿匯出（9889:81505，SVG）。
   - Onyx 開機畫面的圖本身寫著「WOC TOKYO 2027」，原樣匯出沒有改。
 
+### WOC 步驟 3：可領取狀態（9884:29720）＋測試開關
+- **問題**：展場 3/3 或咖啡廳 5/5 達成時，Rewards 頁還是顯示鎖住。
+- **原因**：步驟 2 只做進行中。
+- **修正**：
+  - **Rewards**：達成的那一欄氣泡變綠底「Ready to open」、包裹換成 Ready、進度條換成「Claim」；另一欄維持鎖住。Claim 先跳提示（步驟 4 做開包裹）。
+  - **活動面板 8 / 8**：照附圖改成 COMPLETED、「All 8 places stamped!」。按鈕維持「View event detail」，否則沒有入口進 Rewards 領獎。
+  - **測試開關**：定位權限沒有獨立的測試開關，所以放在 Explorer 最下面「Preview as new explorer」的下方：Off／Tier 1 ready／Tier 2 ready／Both ready。只影響 WOC 進度，不會改地圖的收集狀態；按「重新開始」回到 Off。
+  - **照片**：Nangang Station、Riverside Plaza 收集後的照片照附圖（À Demain、富士山，都是示意）。
+
 ### 4. 收集冊的樣子（做法 A：相簿式插頁）
 - **問題**：點頭像進去後，看到的還是 v2 的 Sticker book，是圓形咖啡貼紙的格子，不像一本明信片冊。
 - **原因**：v3 從 v2 複製過來，`drawBook()` 還是依 v2 的貼紙設計畫的。

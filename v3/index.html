@@ -131,13 +131,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 #sEvent h3{padding:0;font:700 22px/26px Roboto,sans-serif;color:var(--text)}
 #sEvent .live{display:flex;align-items:center;gap:5px;height:18px;padding:0 9px 0 8px;border-radius:10px;background:rgba(62,125,102,.12);color:var(--main);font:700 10px/12px Roboto,sans-serif;letter-spacing:.6px}
 #sEvent .live i{width:6px;height:6px;border-radius:50%;background:var(--main)}
+#sEvent.done .live{background:var(--gray-2);color:var(--ink);padding:0 9px}#sEvent.done .live i{display:none}
 #sEvent .wh p{margin:3px 0 0;font:400 11px/13px Roboto,sans-serif;color:var(--gray-5)}
 #sEvent .hero{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:18px;background:var(--gray-1);overflow:hidden}
 #sEvent .hero .sw{position:relative;flex:none;width:52px;height:60px}
 #sEvent .hero .sw img{position:absolute;left:-7.85px;top:0;width:62px;height:69px}
 #sEvent .hero .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
 #sEvent .hero .r{display:flex;align-items:center;justify-content:space-between;font:700 14px/16px Roboto,sans-serif;color:var(--text)}
-#sEvent .hero .r span{font-size:13px;color:var(--main)}
+#sEvent .hero .r b{font:inherit}#sEvent .hero .r span{font-size:13px;color:var(--main)}
 #sEvent .hero p{margin:0;font:400 11px/13px Roboto,sans-serif;color:var(--gray-5);white-space:nowrap}
 #sEvent .wseg{display:flex;gap:8px}
 #sEvent .wseg div{display:flex;gap:3px}
@@ -182,6 +183,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 #rewards .tb2{width:121px;margin-top:16px}
 #rewards .tsg{display:flex;gap:4px}#rewards .tsg i{flex:1;height:6px;border-radius:3px;background:var(--gray-2)}#rewards .tsg i.on{background:var(--olive)}
 #rewards .tb2 span{display:block;margin-top:8px;text-align:right;font:700 13px/15px Roboto,sans-serif}
+#rewards .tier.rdy .bub{background:var(--main);color:#fff}
+#rewards .clm{width:121px;height:38px;margin-top:12px;border:0;border-radius:19px;background:var(--main);color:#fff;font:700 15px/18px Roboto,sans-serif;cursor:pointer}
 #rewards .rin{height:206px;box-sizing:border-box;padding:20px 20px 0}
 #rewards .rin h3{margin:0 0 16px;font:700 16px/19px Roboto,sans-serif}
 #rewards .rw{display:flex;align-items:center;gap:12px;height:45px;margin-bottom:16px}
@@ -655,6 +658,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 .lsh .sec{align-self:stretch;border:0;border-radius:26px;background:none;color:var(--gray-5);padding:15px 0;font:500 14px/16px Roboto,sans-serif;cursor:pointer}
 /* demo switch: preview the page as a brand-new explorer */
 #explorer .xdemo{display:flex;align-items:center;justify-content:center;gap:10px;font:500 12px/14px Roboto,sans-serif;color:var(--gray-5)}
+#explorer .xwoc{text-align:center;font:500 12px/14px Roboto,sans-serif;color:var(--gray-5)}
+#explorer .xwoc div{display:flex;justify-content:center;gap:6px;margin-top:8px}
+#explorer .xwoc button{border:0;border-radius:14px;padding:7px 10px;background:var(--gray-2);color:var(--ink);font:500 12px/14px Roboto,sans-serif;cursor:pointer}
+#explorer .xwoc button[aria-pressed=true]{background:var(--ink);color:#fff}
 #explorer .xdemo button{position:relative;width:40px;height:24px;border:0;border-radius:12px;background:var(--gray-3);cursor:pointer;padding:0;transition:background .2s}
 #explorer .xdemo button::after{content:"";position:absolute;left:2px;top:2px;width:20px;height:20px;border-radius:50%;background:var(--white);transition:transform .2s}
 #explorer .xdemo button[aria-checked=true]{background:var(--main)}
@@ -994,8 +1001,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
       </div>
       <div id="scrim"></div>
       <div id="sEvent" class="sheet" role="dialog" aria-modal="true" aria-labelledby="evT" tabindex="-1" inert><button class="gb" id="evClose" type="button" aria-label="Close"></button>
-        <div class="wh"><div class="r"><h3 id="evT">WOC Taipei 2027</h3><span class="live"><i></i>LIVE NOW</span></div><p>Nangang Exhibition Center · Apr 28 – May 1</p></div>
-        <div class="hero"><div class="sw"><img src="woc/stamp.svg" alt=""></div><div class="tx"><div class="r">Your WOC stamp<span id="evFrac"></span></div><p>Added to every postcard you collect at WOC</p><div class="wseg" id="evSeg" aria-hidden="true"></div></div></div>
+        <div class="wh"><div class="r"><h3 id="evT">WOC Taipei 2027</h3><span class="live"><i></i><span id="evLive">LIVE NOW</span></span></div><p>Nangang Exhibition Center · Apr 28 – May 1</p></div>
+        <div class="hero"><div class="sw"><img src="woc/stamp.svg" alt=""></div><div class="tx"><div class="r"><b id="evHero"></b><span id="evFrac"></span></div><p id="evHeroP"></p><div class="wseg" id="evSeg" aria-hidden="true"></div></div></div>
         <div><div class="chips" id="evChips"></div><div class="wrow" id="evRow"></div></div>
         <button class="go" id="evMore" type="button">View event detail</button></div>
       <div id="sPicks" class="sheet pk" ><i class="grab c"></i><button class="x" id="xPicks" type="button" aria-label="Close">×</button>
@@ -1040,6 +1047,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
         <div class="xv" data-x="b" id="xBadges"></div>
         <div class="xv" data-x="j"><div class="mh"><button type="button" id="jPrev" aria-label="Previous month"><svg width="10" height="14" viewBox="0 0 10 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2L2 7l5 5"/></svg></button><b id="jMon"></b><button type="button" id="jNext" aria-label="Next month"><svg width="10" height="14" viewBox="0 0 10 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2l5 5-5 5"/></svg></button></div><div class="jst"><div><b id="jCk"></b><span>Check-ins</span></div><div><b id="jBr"></b><span>Brews</span></div><div><b id="jNw"></b><span>New postcards</span></div></div><div class="cal"><div class="cw"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div><div class="cg" id="jGrid"></div></div><div class="lgd"><span><i></i>Check-in</span><span><i class="b"></i>New postcard</span><span><i class="c"></i>Brew</span></div><div class="xcard dl" id="jDay"></div></div>
         <div class="xdemo"><span>Preview as new explorer</span><button type="button" role="switch" aria-checked="false" id="xNew" aria-label="Preview as new explorer"></button></div>
+        <div class="xwoc" id="xWoc" role="group" aria-label="Test WOC progress"><span>Test WOC progress</span><div><button type="button" data-v="off" aria-pressed="true">Off</button><button type="button" data-v="t1" aria-pressed="false">Tier 1 ready</button><button type="button" data-v="t2" aria-pressed="false">Tier 2 ready</button><button type="button" data-v="both" aria-pressed="false">Both ready</button></div></div>
       </div>
       <div id="rewards" class="full" role="dialog" aria-modal="true" aria-labelledby="rwT" inert>
         <div class="rh"><button id="rwBack" type="button" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18L9 12L15 6"/></svg></button><h2 id="rwT">Rewards</h2></div>
@@ -1356,18 +1364,23 @@ const isGot=x=>x.pin?PINS.find(p=>p.id===x.pin).v>0:!!x.got;
    woc:true = already stamped in the demo data; a place with a pin follows the map's own check-in state. */
 const WOC_MAX=5,WOC_LM=[
  {n:'Exhibition Hall',ll:[121.6175,25.0566],woc:true,photo:'photos/goro-goro.jpg'},
- {n:'Nangang Station',ll:[121.6066,25.0521]},
- {n:'Riverside Plaza',ll:[121.6212,25.0512]}];
+ {n:'Nangang Station',ll:[121.6066,25.0521],photo:'photos/a-demain.jpg'},
+ {n:'Riverside Plaza',ll:[121.6212,25.0512],photo:'home/fuji.jpg'}];
 const WOC_LL={'Simple Kaffa':[121.5294,25.0441],'Fika Fika Cafe':[121.5346,25.0524],'VWI by CHADWANG':[121.5207,25.0553],'Rufous Coffee':[121.5436,25.0256],'The Normal':[121.5487,25.0337],'GABEE.':[121.5459,25.0584],'i99 Coffee · Jingmei':[121.5413,24.9925]};
 const WOC_CF=[...TP.map(x=>({n:x.n,ll:WOC_LL[x.n],woc:x.n==='Rufous Coffee'})),{pin:'s1'}];
 const wocPin=x=>x.pin&&PINS.find(p=>p.id===x.pin);
-const wocGot=x=>{const p=wocPin(x);return p?p.v>0:!!x.woc};
+/* test switch (Explorer, under "Preview as new explorer"): pretend a mission is finished. 'off' | 't1' | 't2' | 'both' */
+let WOCT='off';
+const wocForced=x=>(/t1|both/.test(WOCT)&&WOC_LM.includes(x))||(/t2|both/.test(WOCT)&&WOC_CF.indexOf(x)>=0&&WOC_CF.indexOf(x)<WOC_MAX);
+const wocGot=x=>{const p=wocPin(x);return wocForced(x)||(p?p.v>0:!!x.woc)};
 function wocParts(){const n=l=>l.filter(wocGot).length,lm=n(WOC_LM),cf=Math.min(WOC_MAX,n(WOC_CF));return{lm,cf,got:lm+cf,all:WOC_LM.length+WOC_MAX}}
 let evTab='lm';
 /* the ring around the WOC button shows the same progress as the event sheet */
 function drawEvRing(){const{got,all}=wocParts();$('#evRing').setAttribute('stroke-dasharray',`${got/all*182.2} 183`)}
 function renderEvent(){
   const{lm,cf,got,all}=wocParts(),seg=(n,t)=>`<div>${Array.from({length:t},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div>`;
+  const done=got>=all;$('#sEvent').classList.toggle('done',done);$('#evLive').textContent=done?'COMPLETED':'LIVE NOW';
+  $('#evHero').textContent=done?`All ${all} places stamped!`:'Your WOC stamp';$('#evHeroP').textContent=done?`On all ${all} postcards in your collection`:'Added to every postcard you collect at WOC';
   $('#evFrac').textContent=`${got} / ${all}`;$('#evSeg').innerHTML=seg(lm,WOC_LM.length)+seg(cf,WOC_MAX);
   $('#evChips').innerHTML=[['lm',`Expo landmarks · ${lm}/${WOC_LM.length}`],['cf',`Cafés · ${cf}/${WOC_MAX} of ${WOC_CF.length}`]].map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k===evTab}">${t}</button>`).join('');
   const L=evTab==='lm'?WOC_LM:WOC_CF,row=L.map((x,i)=>{const p=wocPin(x),g=wocGot(x),ll=p?[p.lng,p.lat]:x.ll;return{i,g,m:dist(ME,ll),n:p?p.name:x.n,photo:p?p.photo:x.photo}});
@@ -1408,7 +1421,11 @@ $('#dList').addEventListener('click',e=>{const t=e.target.closest('.pi');if(!t)r
 function drawRewards(){const{lm,cf,got,all}=wocParts();
   $('#rwPl').textContent=`Apr 28 – May 1 · ${got} of ${all} places`;
   $('#rwTiers').innerHTML=[['Tier 1',`${WOC_LM.length} expo landmarks`,lm,WOC_LM.length],['Tier 2',`${WOC_MAX} of ${WOC_CF.length} cafés`,cf,WOC_MAX]].map(([t,n,v,m])=>
-    `<div class="tier"><span class="bub">${t}</span><img src="woc/parcel-locked.svg" alt="Locked parcel"><b>${n}</b><div class="tb2"><div class="tsg" aria-hidden="true">${Array.from({length:m},(_,i)=>`<i class="${i<v?'on':''}"></i>`).join('')}</div><span>${v} / ${m}</span></div></div>`).join('')}
+    v>=m?`<div class="tier rdy"><span class="bub">Ready to open</span><img src="woc/parcel-ready.svg" alt="Parcel ready to open"><b>${n}</b><button class="clm" type="button" data-t="${t}" aria-label="Claim ${t}">Claim</button></div>`
+    :`<div class="tier"><span class="bub">${t}</span><img src="woc/parcel-locked.svg" alt="Locked parcel"><b>${n}</b><div class="tb2"><div class="tsg" aria-hidden="true">${Array.from({length:m},(_,i)=>`<i class="${i<v?'on':''}"></i>`).join('')}</div><span>${v} / ${m}</span></div></div>`).join('')}
+$('#rwTiers').addEventListener('click',e=>{if(e.target.closest('.clm'))toast('Opening the parcel: coming in step 4')});
+function setWocT(v){WOCT=v;$('#xWoc').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));drawEvRing()}
+$('#xWoc').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setWocT(b.dataset.v)});
 function openRewards(){drawRewards();const r=$('#rewards');r.scrollTop=0;r.inert=false;r.classList.add('on');$('#sEvent').inert=true;$('#rwBack').focus({preventScroll:true})}
 function closeRewards(){const r=$('#rewards');r.classList.remove('on');r.inert=true;if($('#sEvent').classList.contains('on')){$('#sEvent').inert=false;$('#evMore').focus({preventScroll:true})}}
 $('#evMore').addEventListener('click',openRewards);
@@ -1933,7 +1950,7 @@ $('#hMap').addEventListener('click',()=>$('#home').classList.remove('on'));
 $('#hTop').addEventListener('click',()=>$('#home .hs').scrollTo({top:0,behavior:'smooth'}));
 $('#home').addEventListener('click',e=>{const b=e.target.closest('[data-soon]');if(b)toast(`${b.dataset.soon} · not in this prototype`)});
 document.querySelectorAll('#tab .hit').forEach(h=>h.addEventListener('click',()=>{const t=h.dataset.t;if(t==='Home')openHome();else if(t!=='Explore')toast('Only Home and Explore are in this prototype')}));
-function reset(){stopJar();closeRewards();try{localStorage.removeItem('v3-swipe-hint')}catch(e){}JLOG.length=0;zoneAt=null;$('#zAlert').classList.remove('on');PINS.forEach((p,i)=>{for(const k in p)delete p[k];Object.assign(p,INIT[i])});T=PINS.find(p=>p.target);floatOpen=true;closeSheets();closeCam();document.querySelectorAll('.full').forEach(f=>f.classList.remove('on'));$('#avatar .n').style.display='none';
+function reset(){stopJar();closeRewards();setWocT('off');try{localStorage.removeItem('v3-swipe-hint')}catch(e){}JLOG.length=0;zoneAt=null;$('#zAlert').classList.remove('on');PINS.forEach((p,i)=>{for(const k in p)delete p[k];Object.assign(p,INIT[i])});T=PINS.find(p=>p.target);floatOpen=true;closeSheets();closeCam();document.querySelectorAll('.full').forEach(f=>f.classList.remove('on'));$('#avatar .n').style.display='none';
   simulated=false;ME=(gps&&!gps.far)?gps.ll:START.slice();glmap&&glmap.jumpTo({center:CENTER,zoom:Z()});phone.classList.remove('hideui');drawPins();updateZones();layoutFloat()}
 $('#reset').addEventListener('click',reset);
 function fit(){const mob=innerWidth<=500,small=innerWidth<=860;let H=874,ty=0,bb=34,gap=46,visH=874;
