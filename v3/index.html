@@ -194,6 +194,38 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 #rewards .rw b{display:block;margin-top:4px;font:700 15px/18px Roboto,sans-serif}
 #rewards .rin p{margin:-1px 0 0;font:400 12px/14px Roboto,sans-serif;color:var(--gray-5)}
 #rewards .rul{display:block;margin:0 auto;border:0;background:none;padding:6px 16px;font:500 14px/16px Roboto,sans-serif;color:var(--ink);cursor:pointer}
+/* WOC claim flow — designs "Parcel (tap to open)" 9885:29654, "Reveal (Tier 1)" 9885:29770, "Reveal (Tier 2)" 9885:29893 */
+#claim{position:absolute;inset:0;z-index:40;background:rgba(26,26,26,.85);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;font-family:Roboto,sans-serif}
+#claim.on{opacity:1;visibility:visible}
+#claim .sg{position:absolute;left:0;top:calc(50% - 437px);width:402px;height:874px}
+#claim .pa{position:absolute;inset:0}
+#claim .pgl{position:absolute;left:51px;top:230px;width:300px;height:300px}
+#claim .par{position:absolute;left:69px;top:262px;width:264px;height:220px;border:0;padding:0;background:none;cursor:pointer;transform-origin:50% 92%}
+#claim .par img{position:absolute;left:0;top:0;width:264px;height:220px}
+#claim .par .lid{clip-path:inset(-20% -20% 54% -20%)}#claim .par .bod{clip-path:inset(45.4% 0 0 0)}
+#claim .par.wig{animation:wigp 2.6s .4s infinite}
+@keyframes wigp{0%,23%,100%{transform:none}4%{transform:rotate(-4deg)}9%{transform:rotate(4deg)}14%{transform:rotate(-3deg)}19%{transform:rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){#claim .par.wig{animation:none}}
+#claim .pa h3{position:absolute;left:0;right:0;top:530px;margin:0;text-align:center;color:#fff;font:700 24px/28px Roboto,sans-serif}
+#claim .pa p{position:absolute;left:0;right:0;top:566px;margin:0;text-align:center;color:rgba(255,255,255,.7);font:400 14px/16px Roboto,sans-serif}
+#claim .tap{position:absolute;left:131px;top:618px;width:140px;height:36px;border:0;border-radius:18px;background:rgba(255,255,255,.16);color:#fff;font:500 14px/36px Roboto,sans-serif;padding:0;cursor:pointer}
+#claim .rcd{position:absolute;left:24px;top:180px;width:354px;height:514px}
+#claim .rcd.t2{top:160px;height:560px}
+#claim .rcd .bg{position:absolute;inset:0;border-radius:28px;background:#fff}
+#claim .rcd .box{position:absolute;left:97px;top:178px;width:160px;height:90px;transform-origin:50% 97.8%}
+#claim .rcd .box img{position:absolute;inset:0;width:160px;height:90px}
+#claim .rcd .box .flp{clip-path:inset(0 0 66.7% 0);transform-origin:50% 33.3%}#claim .rcd .box .bdy{clip-path:inset(33.3% 0 0 0)}
+#claim .rcd .rwd{position:absolute;left:0;top:0;width:354px;height:210px;transform-origin:177px 190px}
+#claim .rwd img{position:absolute}
+#claim .rwd .bw{left:108px;top:29px;width:138px;height:auto}
+#claim .rwd .ox{left:67px;top:44px;width:220px;height:128px}#claim .rwd .bc{left:256px;top:122px;width:80px;height:80px}
+#claim .ct{position:absolute;left:24px;right:24px;top:290px;text-align:center}
+#claim .ct small{display:block;font:700 13px/15px Roboto,sans-serif;color:var(--main)}
+#claim .ct h3{margin:10px 0 0;font:700 22px/27.5px Roboto,sans-serif;color:var(--text)}
+#claim .ct p{margin:8.5px 8px 0;font:400 14px/19.6px Roboto,sans-serif;color:var(--gray-5)}
+#claim .ct .pri{display:block;width:306px;height:50px;margin-top:27px;border:0;border-radius:25px;background:var(--main);color:#fff;font:700 16px/20px Roboto,sans-serif;cursor:pointer}
+#claim .t2 .ct .pri{margin-top:22px}
+#claim .ct .sec{border:0;background:none;margin-top:9px;padding:9px 24px;font:500 15px/18px Roboto,sans-serif;color:var(--gray-5);cursor:pointer}
 #scrim.clear{background:none}   /* event sheet: the map stays bright, a tap outside still closes */
 .st{width:64px;text-align:center;cursor:pointer}
 .st small{display:block;margin-top:4px;font:11px/1.2 Roboto,sans-serif;color:#6b6b6b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -374,7 +406,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 @keyframes conf{to{transform:translate(var(--x),var(--y)) rotate(220deg);opacity:0}}
 /* sticker book */
 /* ---- v3 Explorer (personal page) — design "Try" (Figma 9759:68089 …), colours = Try palette only ---- */
-#explorer,#pcd,.lsh,#sEvent,#rewards{--main:#3E7D66;--ink:#3A3A3A;--olive:#949285;--text:#1A1A1A;--white:#FFFFFF;--gray-1:#F7F7F5;--gray-2:#EBE8E3;--gray-3:#DEDBD5;--gray-4:#C1BDB0;--gray-5:#75736E;--ph:#E3E3E3}
+#explorer,#pcd,.lsh,#sEvent,#rewards,#claim{--main:#3E7D66;--ink:#3A3A3A;--olive:#949285;--text:#1A1A1A;--white:#FFFFFF;--gray-1:#F7F7F5;--gray-2:#EBE8E3;--gray-3:#DEDBD5;--gray-4:#C1BDB0;--gray-5:#75736E;--ph:#E3E3E3}
 #explorer{background:var(--gray-1);overflow-y:auto;color:var(--text);font-family:Roboto,sans-serif;display:flex;flex-direction:column;gap:20px;padding:0 16px 40px;box-sizing:border-box}
 #explorer>*{flex:none}
 #explorer{scrollbar-width:none}#explorer::-webkit-scrollbar{display:none}
@@ -1059,6 +1091,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
           <p>Rewards are not final and may change before the event.</p></div>
         <button class="rul" id="rwRules" type="button">View event rules</button>
       </div>
+      <div id="claim" role="dialog" aria-modal="true" aria-label="Reward parcel" inert><div class="sg" id="clSg"></div></div>
       <div id="saved" class="full">
         <div class="xh">
           <button class="xb" id="sBack" type="button" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22282b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -1399,7 +1432,7 @@ $('#evRow').addEventListener('click',e=>{const b=e.target.closest('.wp');if(!b)r
    sh.style.transform='';if(e.type==='pointerup'&&(dy>90||(dy>30&&v>.5)))closeSheets();
    const g=c=>{c.stopPropagation();c.preventDefault()};addEventListener('click',g,{capture:true,once:true});setTimeout(()=>removeEventListener('click',g,true),50)};
  sh.addEventListener('pointerup',up);sh.addEventListener('pointercancel',up);
- addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#rewards').classList.contains('on'))closeRewards();else if(sh.classList.contains('on'))closeSheets()})}
+ addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#claim').classList.contains('on'))closeClaim();else if($('#rewards').classList.contains('on'))closeRewards();else if(sh.classList.contains('on'))closeSheets()})}
 const pcHTML=(tag,tt,ts,cup)=>`<div class="art">${CUPS[cup]}</div><span class="tag">${tag}</span><div class="tt">${tt}</div><div class="ts">${ts}</div>`;
 $('#card1').innerHTML=pcHTML("EDITOR'S PICKS",'Taipei coffee crawl','Picked by the Acaia team','latte');
 $('#card2').innerHTML=pcHTML('SEASONAL','Winter warmers','Spiced lattes around Taipei','togo');
@@ -1423,7 +1456,36 @@ function drawRewards(){const{lm,cf,got,all}=wocParts();
   $('#rwTiers').innerHTML=[['Tier 1',`${WOC_LM.length} expo landmarks`,lm,WOC_LM.length],['Tier 2',`${WOC_MAX} of ${WOC_CF.length} cafés`,cf,WOC_MAX]].map(([t,n,v,m])=>
     v>=m?`<div class="tier rdy"><span class="bub">Ready to open</span><img src="woc/parcel-ready.svg" alt="Parcel ready to open"><b>${n}</b><button class="clm" type="button" data-t="${t}" aria-label="Claim ${t}">Claim</button></div>`
     :`<div class="tier"><span class="bub">${t}</span><img src="woc/parcel-locked.svg" alt="Locked parcel"><b>${n}</b><div class="tb2"><div class="tsg" aria-hidden="true">${Array.from({length:m},(_,i)=>`<i class="${i<v?'on':''}"></i>`).join('')}</div><span>${v} / ${m}</span></div></div>`).join('')}
-$('#rwTiers').addEventListener('click',e=>{if(e.target.closest('.clm'))toast('Opening the parcel: coming in step 4')});
+/* claim flow: parcel (wiggles every 2.6 s) → tap → squash, lid flies off, flaps fold out, reward rises, white card fades in */
+const CLAIM={'Tier 1':{sub:`Tier 1 · ${WOC_LM.length} expo landmarks`,art:'<img class="bw" src="woc/badge-woc-l.svg" alt="">',t:'WOC Taipei 2027 badge',p:'Added to Badges in your profile.',pri:'View my badges',sec:'Done'},
+  'Tier 2':{sub:`Tier 2 · ${WOC_MAX} of ${WOC_CF.length} cafés`,art:'<img class="ox" src="woc/onyx-boot.svg" alt=""><img class="bc" src="woc/badge-cafes.svg" alt="">',t:'Onyx boot screen<br>+ Taipei Cafés badge',p:'No Onyx yet? It stays in your account until you connect one.',pri:'Apply to my Onyx',sec:'Later'}};
+let clT=null,clBusy=false,clRun=0;
+function openClaim(t){clT=t;clBusy=false;clRun++;const c=CLAIM[t];
+  $('#clSg').innerHTML=`<div class="pa"><img class="pgl" src="woc/glow.svg" alt=""><button class="par wig" type="button" aria-label="Open parcel"><img class="bod" src="woc/parcel-ready.svg" alt=""><img class="lid" src="woc/parcel-ready.svg" alt=""></button><h3>Your parcel has arrived!</h3><p>${c.sub}</p><button class="tap" type="button">Tap to open</button></div>
+    <div class="rcd ${t==='Tier 2'?'t2':''}" hidden><div class="bg"></div><div class="rwd">${c.art}</div><div class="box"><img class="flp" src="woc/parcel-open.svg" alt=""><img class="bdy" src="woc/parcel-open.svg" alt=""></div>
+      <div class="ct"><small>${t.toUpperCase()} UNLOCKED</small><h3>${c.t}</h3><p>${c.p}</p><button class="pri" type="button">${c.pri}</button><button class="sec" type="button">${c.sec}</button></div></div>`;
+  $('#rewards').inert=true;$('#claim').inert=false;$('#claim').classList.add('on');$('#clSg .par').focus({preventScroll:true})}
+function closeClaim(){clRun++;$('#claim').classList.remove('on');$('#claim').inert=true;if($('#rewards').classList.contains('on')){$('#rewards').inert=false;drawRewards();$('#rwBack').focus({preventScroll:true})}}
+async function openParcel(){if(clBusy)return;clBusy=true;const run=clRun,q=k=>$('#clSg '+k),pa=q('.pa'),rc=q('.rcd');
+  const A=(e,k,o)=>e.animate(k,{fill:'both',easing:'ease-out',...o});
+  q('.par').classList.remove('wig');rc.hidden=false;
+  if(RM){A(rc,[{opacity:0},{opacity:1}],{duration:250});await A(pa,[{opacity:1},{opacity:0}],{duration:250}).finished}
+  else{const bot=rc.offsetTop+178+88,dy=464-bot,S=1.69;   /* opened box starts where the closed one stands */
+    ['.pa h3','.pa p','.pa .tap','.pa .pgl'].forEach(k=>A(q(k),[{opacity:1},{opacity:0}],{duration:200}));
+    A(q('.par'),[{transform:'none'},{transform:'scale(1.07,.86)',offset:.6},{transform:'none'}],{duration:260});
+    A(q('.lid'),[{transform:'none',opacity:1},{transform:'translate(-10px,-60px) rotate(-8deg)',opacity:1,offset:.4},{transform:'translate(40px,-190px) rotate(24deg)',opacity:0}],{duration:460,delay:200});
+    A(q('.bod'),[{opacity:1},{opacity:0}],{duration:90,delay:280});
+    A(q('.box'),[{opacity:0,transform:`translateY(${dy}px) scale(${S})`},{opacity:1,transform:`translateY(${dy}px) scale(${S})`,offset:.15},{opacity:1,transform:`translateY(${dy}px) scale(${S})`,offset:.45},{opacity:1,transform:'none'}],{duration:640,delay:260,easing:'ease-in-out'});
+    A(q('.flp'),[{transform:'scaleY(0)'},{transform:'scaleY(1.2)',offset:.7},{transform:'none'}],{duration:260,delay:330});
+    A(q('.rwd'),[{opacity:0,transform:'translateY(90px) scale(.2)'},{opacity:1,transform:'translateY(30px) scale(.6)',offset:.35},{opacity:1,transform:'translateY(-10px) scale(1.06)',offset:.75},{opacity:1,transform:'none'}],{duration:620,delay:520});
+    A(q('.bg'),[{opacity:0},{opacity:1}],{duration:260,delay:800});
+    await A(q('.ct'),[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:260,delay:940}).finished}
+  if(run!==clRun)return;pa.hidden=true;q('.pri').focus({preventScroll:true})}
+$('#clSg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.matches('.par,.tap'))openParcel();
+  else if(b.matches('.sec'))closeClaim();
+  else if(b.matches('.pri')){if(clT==='Tier 1'){closeClaim();closeRewards();closeSheets();openExplorer();xTab('b')}else{closeClaim();toast('Sent to your Onyx')}}});
+$('#rwTiers').addEventListener('click',e=>{const b=e.target.closest('.clm');if(b)openClaim(b.dataset.t)});
 function setWocT(v){WOCT=v;$('#xWoc').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));drawEvRing()}
 $('#xWoc').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setWocT(b.dataset.v)});
 function openRewards(){drawRewards();const r=$('#rewards');r.scrollTop=0;r.inert=false;r.classList.add('on');$('#sEvent').inert=true;$('#rwBack').focus({preventScroll:true})}
@@ -1950,7 +2012,7 @@ $('#hMap').addEventListener('click',()=>$('#home').classList.remove('on'));
 $('#hTop').addEventListener('click',()=>$('#home .hs').scrollTo({top:0,behavior:'smooth'}));
 $('#home').addEventListener('click',e=>{const b=e.target.closest('[data-soon]');if(b)toast(`${b.dataset.soon} · not in this prototype`)});
 document.querySelectorAll('#tab .hit').forEach(h=>h.addEventListener('click',()=>{const t=h.dataset.t;if(t==='Home')openHome();else if(t!=='Explore')toast('Only Home and Explore are in this prototype')}));
-function reset(){stopJar();closeRewards();setWocT('off');try{localStorage.removeItem('v3-swipe-hint')}catch(e){}JLOG.length=0;zoneAt=null;$('#zAlert').classList.remove('on');PINS.forEach((p,i)=>{for(const k in p)delete p[k];Object.assign(p,INIT[i])});T=PINS.find(p=>p.target);floatOpen=true;closeSheets();closeCam();document.querySelectorAll('.full').forEach(f=>f.classList.remove('on'));$('#avatar .n').style.display='none';
+function reset(){stopJar();closeClaim();closeRewards();setWocT('off');try{localStorage.removeItem('v3-swipe-hint')}catch(e){}JLOG.length=0;zoneAt=null;$('#zAlert').classList.remove('on');PINS.forEach((p,i)=>{for(const k in p)delete p[k];Object.assign(p,INIT[i])});T=PINS.find(p=>p.target);floatOpen=true;closeSheets();closeCam();document.querySelectorAll('.full').forEach(f=>f.classList.remove('on'));$('#avatar .n').style.display='none';
   simulated=false;ME=(gps&&!gps.far)?gps.ll:START.slice();glmap&&glmap.jumpTo({center:CENTER,zoom:Z()});phone.classList.remove('hideui');drawPins();updateZones();layoutFloat()}
 $('#reset').addEventListener('click',reset);
 function fit(){const mob=innerWidth<=500,small=innerWidth<=860;let H=874,ty=0,bb=34,gap=46,visH=874;

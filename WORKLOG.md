@@ -969,6 +969,21 @@ v1、v2 不動，只改 `v3/`。
   - **測試開關**：定位權限沒有獨立的測試開關，所以放在 Explorer 最下面「Preview as new explorer」的下方：Off／Tier 1 ready／Tier 2 ready／Both ready。只影響 WOC 進度，不會改地圖的收集狀態；按「重新開始」回到 Off。
   - **照片**：Nangang Station、Riverside Plaza 收集後的照片照附圖（À Demain、富士山，都是示意）。
 
+### WOC 步驟 4：開包裹流程（9885:29654、9885:29770、9885:29893）
+- **問題**：點 Claim 只跳提示。
+- **原因**：步驟 3 先留空；動畫等你選（選 A1＋B1）。
+- **修正**：
+  - **等待點擊（A1）**：畫面變暗 85%，包裹放大，每 2.6 秒左右輕晃 0.6 秒（±4°）。點包裹或「Tap to open」都可以。
+  - **開箱（B1，約 1.2 秒）**：壓扁一下 → 蓋子飛走 → 左右紙片翻開 → 獎勵從箱內冒出 → 白色獎勵卡和文字淡入。系統設定「減少動態效果」時直接淡入。
+  - **Tier 1**：View my badges 開 Explorer 的 Badges 頁籤；Done 回 Rewards。
+  - **Tier 2**：Apply to my Onyx 跳「Sent to your Onyx」並回 Rewards；Later 回 Rewards。
+  - **關閉**：Escape 可以離開；按「重新開始」會一起關掉。
+  - **素材**（`v3/woc/`）：`parcel-open.svg`、`glow.svg`、`badge-woc-l.svg`、`badge-cafes.svg`、`onyx-boot.svg`。蓋子和箱身是同一張 Ready 包裹用裁切分開。
+- **和設計稿的差異**：
+  - 文字用 WOC Taipei 2027 和 Taipei Cafés；Onyx 圖和咖啡廳徽章圖本身寫 TOKYO，原樣使用。
+  - Tier 2 設計稿的兩個小色塊被 Onyx 圖蓋住看不到，所以不放。
+- **還沒做**：領取後的 Claimed 狀態（步驟 5）。
+
 ### 4. 收集冊的樣子（做法 A：相簿式插頁）
 - **問題**：點頭像進去後，看到的還是 v2 的 Sticker book，是圓形咖啡貼紙的格子，不像一本明信片冊。
 - **原因**：v3 從 v2 複製過來，`drawBook()` 還是依 v2 的貼紙設計畫的。
