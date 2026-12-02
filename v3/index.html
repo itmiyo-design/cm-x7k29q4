@@ -159,6 +159,38 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 #sEvent .wp small{font:400 10px/12px Roboto,sans-serif;color:var(--gray-5)}
 #sEvent .wp.got b{font-weight:700;color:var(--text)}#sEvent .wp.got small{color:var(--main)}
 #sEvent .go{border:0;width:100%;height:48px;border-radius:26px;background:var(--ink);color:#fff;font:700 15px/18px Roboto,sans-serif;cursor:pointer}
+/* WOC Rewards — design "WOC Rewards · In progress" (9884:29579); opens over the event sheet, which stays open underneath */
+#rewards{background:var(--gray-1);overflow-y:auto;scrollbar-width:none;box-sizing:border-box;padding:calc(108px + var(--ty)) 20px calc(max(34px,var(--bb)) + 10px);color:var(--text);font-family:Roboto,sans-serif;z-index:32}
+#rewards::-webkit-scrollbar{display:none}
+#rewards .rh{position:absolute;left:0;right:0;top:calc(52px + var(--ty));height:44px}
+#rewards .rh button{position:absolute;left:6px;top:0;width:44px;height:44px;border:0;padding:0;background:none;display:grid;place-items:center;cursor:pointer;color:var(--text)}
+#rewards .rh h2{margin:0;text-align:center;font:700 17px/44px Roboto,sans-serif}
+#rewards .rc{background:#fff;border-radius:20px;margin-bottom:16px}
+#rewards .rev{position:relative;height:84px;border-radius:18px}
+#rewards .rev img{position:absolute;left:6.15px;top:12px;width:62px;height:69px}
+#rewards .rev b{position:absolute;left:80px;top:20px;font:700 16px/19px Roboto,sans-serif}
+#rewards .rev span{position:absolute;left:80px;top:46px;font:400 13px/15px Roboto,sans-serif;color:var(--gray-5)}
+#rewards .rms{padding:22px 20px 10px}
+#rewards .rms h3{margin:0;font:700 22px/28.6px Roboto,sans-serif}
+#rewards .rms>p{margin:4.8px 0 20px;font:400 14px/16px Roboto,sans-serif;color:var(--gray-5)}
+#rewards .tiers{display:flex}
+#rewards .tier{flex:1;height:216px;padding-top:4px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center}
+#rewards .bub{position:relative;height:24px;padding:0 12px;border-radius:12px;background:var(--gray-2);color:var(--gray-5);font:700 12px/24px Roboto,sans-serif}
+#rewards .bub::after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;width:10px;height:6px;background:inherit;clip-path:polygon(0 0,100% 0,50% 100%)}
+#rewards .tier>img{margin-top:12px;width:120px;height:100px}
+#rewards .tier>b{margin-top:6px;font:500 14px/16px Roboto,sans-serif}
+#rewards .tb2{width:121px;margin-top:16px}
+#rewards .tsg{display:flex;gap:4px}#rewards .tsg i{flex:1;height:6px;border-radius:3px;background:var(--gray-2)}#rewards .tsg i.on{background:var(--olive)}
+#rewards .tb2 span{display:block;margin-top:8px;text-align:right;font:700 13px/15px Roboto,sans-serif}
+#rewards .rin{height:206px;box-sizing:border-box;padding:20px 20px 0}
+#rewards .rin h3{margin:0 0 16px;font:700 16px/19px Roboto,sans-serif}
+#rewards .rw{display:flex;align-items:center;gap:12px;height:45px;margin-bottom:16px}
+#rewards .rw .ic{flex:none;width:44px;height:45px}
+#rewards .rw .ic.ob{height:44px;border-radius:12px;background:#0e0e0e;display:grid;place-items:center}#rewards .rw .ic.ob img{width:40px;height:23.27px}
+#rewards .rw small{display:block;font:500 12px/14px Roboto,sans-serif;color:var(--gray-5)}
+#rewards .rw b{display:block;margin-top:4px;font:700 15px/18px Roboto,sans-serif}
+#rewards .rin p{margin:-1px 0 0;font:400 12px/14px Roboto,sans-serif;color:var(--gray-5)}
+#rewards .rul{display:block;margin:0 auto;border:0;background:none;padding:6px 16px;font:500 14px/16px Roboto,sans-serif;color:var(--ink);cursor:pointer}
 #scrim.clear{background:none}   /* event sheet: the map stays bright, a tap outside still closes */
 .st{width:64px;text-align:center;cursor:pointer}
 .st small{display:block;margin-top:4px;font:11px/1.2 Roboto,sans-serif;color:#6b6b6b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -339,7 +371,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 @keyframes conf{to{transform:translate(var(--x),var(--y)) rotate(220deg);opacity:0}}
 /* sticker book */
 /* ---- v3 Explorer (personal page) — design "Try" (Figma 9759:68089 …), colours = Try palette only ---- */
-#explorer,#pcd,.lsh,#sEvent{--main:#3E7D66;--ink:#3A3A3A;--olive:#949285;--text:#1A1A1A;--white:#FFFFFF;--gray-1:#F7F7F5;--gray-2:#EBE8E3;--gray-3:#DEDBD5;--gray-4:#C1BDB0;--gray-5:#75736E;--ph:#E3E3E3}
+#explorer,#pcd,.lsh,#sEvent,#rewards{--main:#3E7D66;--ink:#3A3A3A;--olive:#949285;--text:#1A1A1A;--white:#FFFFFF;--gray-1:#F7F7F5;--gray-2:#EBE8E3;--gray-3:#DEDBD5;--gray-4:#C1BDB0;--gray-5:#75736E;--ph:#E3E3E3}
 #explorer{background:var(--gray-1);overflow-y:auto;color:var(--text);font-family:Roboto,sans-serif;display:flex;flex-direction:column;gap:20px;padding:0 16px 40px;box-sizing:border-box}
 #explorer>*{flex:none}
 #explorer{scrollbar-width:none}#explorer::-webkit-scrollbar{display:none}
@@ -1009,6 +1041,16 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
         <div class="xv" data-x="j"><div class="mh"><button type="button" id="jPrev" aria-label="Previous month"><svg width="10" height="14" viewBox="0 0 10 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2L2 7l5 5"/></svg></button><b id="jMon"></b><button type="button" id="jNext" aria-label="Next month"><svg width="10" height="14" viewBox="0 0 10 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2l5 5-5 5"/></svg></button></div><div class="jst"><div><b id="jCk"></b><span>Check-ins</span></div><div><b id="jBr"></b><span>Brews</span></div><div><b id="jNw"></b><span>New postcards</span></div></div><div class="cal"><div class="cw"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div><div class="cg" id="jGrid"></div></div><div class="lgd"><span><i></i>Check-in</span><span><i class="b"></i>New postcard</span><span><i class="c"></i>Brew</span></div><div class="xcard dl" id="jDay"></div></div>
         <div class="xdemo"><span>Preview as new explorer</span><button type="button" role="switch" aria-checked="false" id="xNew" aria-label="Preview as new explorer"></button></div>
       </div>
+      <div id="rewards" class="full" role="dialog" aria-modal="true" aria-labelledby="rwT" inert>
+        <div class="rh"><button id="rwBack" type="button" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18L9 12L15 6"/></svg></button><h2 id="rwT">Rewards</h2></div>
+        <div class="rc rev"><img src="woc/stamp.svg" alt=""><b>WOC Taipei 2027</b><span id="rwPl"></span></div>
+        <div class="rc rms"><h3>Finish a mission,<br>open a parcel</h3><p>Two parcels, one for each mission.</p><div class="tiers" id="rwTiers"></div></div>
+        <div class="rc rin"><h3>What's inside</h3>
+          <div class="rw"><img class="ic" src="woc/badge-woc.svg" alt=""><div><small>Tier 1 · Expo</small><b>WOC Taipei 2027 badge</b></div></div>
+          <div class="rw"><div class="ic ob"><img src="woc/onyx-boot.svg" alt=""></div><div><small>Tier 2 · Cafés</small><b>Onyx boot screen + badge</b></div></div>
+          <p>Rewards are not final and may change before the event.</p></div>
+        <button class="rul" id="rwRules" type="button">View event rules</button>
+      </div>
       <div id="saved" class="full">
         <div class="xh">
           <button class="xb" id="sBack" type="button" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22282b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -1344,7 +1386,7 @@ $('#evRow').addEventListener('click',e=>{const b=e.target.closest('.wp');if(!b)r
    sh.style.transform='';if(e.type==='pointerup'&&(dy>90||(dy>30&&v>.5)))closeSheets();
    const g=c=>{c.stopPropagation();c.preventDefault()};addEventListener('click',g,{capture:true,once:true});setTimeout(()=>removeEventListener('click',g,true),50)};
  sh.addEventListener('pointerup',up);sh.addEventListener('pointercancel',up);
- addEventListener('keydown',e=>{if(e.key==='Escape'&&sh.classList.contains('on'))closeSheets()})}
+ addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#rewards').classList.contains('on'))closeRewards();else if(sh.classList.contains('on'))closeSheets()})}
 const pcHTML=(tag,tt,ts,cup)=>`<div class="art">${CUPS[cup]}</div><span class="tag">${tag}</span><div class="tt">${tt}</div><div class="ts">${ts}</div>`;
 $('#card1').innerHTML=pcHTML("EDITOR'S PICKS",'Taipei coffee crawl','Picked by the Acaia team','latte');
 $('#card2').innerHTML=pcHTML('SEASONAL','Winter warmers','Spiced lattes around Taipei','togo');
@@ -1362,7 +1404,16 @@ function openDetail(){
     return `<div class="pi ${g?'got':''}" data-n="${x.n}"><span class="no">${i+1}</span><div class="th">${p&&p.photo?`<img src="${p.photo}" alt="">`:CUPS[x.c]}</div><div class="tx"><b>${x.n}</b><span class="ds">${x.d}</span><span class="mt">${x.area}${x.booth?' · Booth '+x.booth:''} · ${g?'Visited':'Not lit up yet'}</span></div></div>`}).join('');
   $('#detail').scrollTop=0;$('#detail').classList.add('on')}
 $('#dList').addEventListener('click',e=>{const t=e.target.closest('.pi');if(!t)return;const x=TP.find(q=>q.n===t.dataset.n);toast(`${x.n} · ${x.area} · not on the test map yet`)});
-$('#evMore').addEventListener('click',()=>toast('Rewards: coming in step 2'));
+/* WOC Rewards: same progress as the event sheet; Back returns to the map with the sheet still open */
+function drawRewards(){const{lm,cf,got,all}=wocParts();
+  $('#rwPl').textContent=`Apr 28 – May 1 · ${got} of ${all} places`;
+  $('#rwTiers').innerHTML=[['Tier 1',`${WOC_LM.length} expo landmarks`,lm,WOC_LM.length],['Tier 2',`${WOC_MAX} of ${WOC_CF.length} cafés`,cf,WOC_MAX]].map(([t,n,v,m])=>
+    `<div class="tier"><span class="bub">${t}</span><img src="woc/parcel-locked.svg" alt="Locked parcel"><b>${n}</b><div class="tb2"><div class="tsg" aria-hidden="true">${Array.from({length:m},(_,i)=>`<i class="${i<v?'on':''}"></i>`).join('')}</div><span>${v} / ${m}</span></div></div>`).join('')}
+function openRewards(){drawRewards();const r=$('#rewards');r.scrollTop=0;r.inert=false;r.classList.add('on');$('#sEvent').inert=true;$('#rwBack').focus({preventScroll:true})}
+function closeRewards(){const r=$('#rewards');r.classList.remove('on');r.inert=true;if($('#sEvent').classList.contains('on')){$('#sEvent').inert=false;$('#evMore').focus({preventScroll:true})}}
+$('#evMore').addEventListener('click',openRewards);
+$('#rwBack').addEventListener('click',closeRewards);
+$('#rwRules').addEventListener('click',()=>toast('Coming soon'));
 $('#pCard').addEventListener('click',openDetail);
 $('#dBack').addEventListener('click',()=>$('#detail').classList.remove('on'));
 $('#dMap').addEventListener('click',()=>{$('#detail').classList.remove('on');closeSheets();glmap&&glmap.easeTo({center:CENTER,zoom:Z(),duration:700})});
@@ -1882,7 +1933,7 @@ $('#hMap').addEventListener('click',()=>$('#home').classList.remove('on'));
 $('#hTop').addEventListener('click',()=>$('#home .hs').scrollTo({top:0,behavior:'smooth'}));
 $('#home').addEventListener('click',e=>{const b=e.target.closest('[data-soon]');if(b)toast(`${b.dataset.soon} · not in this prototype`)});
 document.querySelectorAll('#tab .hit').forEach(h=>h.addEventListener('click',()=>{const t=h.dataset.t;if(t==='Home')openHome();else if(t!=='Explore')toast('Only Home and Explore are in this prototype')}));
-function reset(){stopJar();try{localStorage.removeItem('v3-swipe-hint')}catch(e){}JLOG.length=0;zoneAt=null;$('#zAlert').classList.remove('on');PINS.forEach((p,i)=>{for(const k in p)delete p[k];Object.assign(p,INIT[i])});T=PINS.find(p=>p.target);floatOpen=true;closeSheets();closeCam();document.querySelectorAll('.full').forEach(f=>f.classList.remove('on'));$('#avatar .n').style.display='none';
+function reset(){stopJar();closeRewards();try{localStorage.removeItem('v3-swipe-hint')}catch(e){}JLOG.length=0;zoneAt=null;$('#zAlert').classList.remove('on');PINS.forEach((p,i)=>{for(const k in p)delete p[k];Object.assign(p,INIT[i])});T=PINS.find(p=>p.target);floatOpen=true;closeSheets();closeCam();document.querySelectorAll('.full').forEach(f=>f.classList.remove('on'));$('#avatar .n').style.display='none';
   simulated=false;ME=(gps&&!gps.far)?gps.ll:START.slice();glmap&&glmap.jumpTo({center:CENTER,zoom:Z()});phone.classList.remove('hideui');drawPins();updateZones();layoutFloat()}
 $('#reset').addEventListener('click',reset);
 function fit(){const mob=innerWidth<=500,small=innerWidth<=860;let H=874,ty=0,bb=34,gap=46,visH=874;

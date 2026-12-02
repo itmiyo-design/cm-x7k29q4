@@ -947,6 +947,19 @@ v1、v2 不動，只改 `v3/`。
   - 設計稿的灰色換成 Try 配色的灰。
   - Rufous Coffee 沒有照片，用灰底佔位。
 
+### WOC 步驟 2：Rewards 頁（9884:29579）
+- **問題**：活動面板的「View event detail」還沒有頁面。
+- **原因**：步驟 1 先跳提示。
+- **修正**：
+  - **新頁面 `#rewards`**：從右邊滑入，蓋在活動面板上。返回鍵或 Escape 回到地圖，面板保持開啟；焦點移到返回鍵，回來時回到「View event detail」。按 Reset 會一起關掉。
+  - **內容**：活動卡、Missions 卡（兩個鎖住的包裹、3 格和 5 格進度）、What's inside 卡、View event rules（跳「Coming soon」）。沒有滑動條。
+  - **進度**：和活動面板共用 `wocParts()`，從收集狀態計算。
+  - **名稱**：頁面文字都用 WOC Taipei 2027。
+  - **素材**（`v3/woc/`）：`parcel-locked.svg`、`parcel-ready.svg`（步驟 3 用）、`badge-woc.svg`、`onyx-boot.svg`；匯出時帶到的底色已移除，文字都是路徑。
+- **和指定素材的差異**：
+  - WOC 徽章：指定的 9698:24405 是寫著「WOC Tokyo 2027」的松鼠，在 Figma 是隱藏狀態，匯出是空白圖。Rewards 設計稿（9884:29579）用的是寫「WOC 2027」的杯子，所以照設計稿匯出（9889:81505，SVG）。
+  - Onyx 開機畫面的圖本身寫著「WOC TOKYO 2027」，原樣匯出沒有改。
+
 ### 4. 收集冊的樣子（做法 A：相簿式插頁）
 - **問題**：點頭像進去後，看到的還是 v2 的 Sticker book，是圓形咖啡貼紙的格子，不像一本明信片冊。
 - **原因**：v3 從 v2 複製過來，`drawBook()` 還是依 v2 的貼紙設計畫的。
