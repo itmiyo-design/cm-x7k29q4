@@ -214,9 +214,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 #claim .rcd{position:absolute;left:24px;top:180px;width:354px;height:514px}
 #claim .rcd.t2{top:160px;height:560px}
 #claim .rcd .bg{position:absolute;inset:0;border-radius:28px;background:#fff}
-#claim .rcd .box{position:absolute;left:97px;top:178px;width:160px;height:90px;transform-origin:50% 97.8%}
+#claim{overflow:hidden}
+#claim .bgb{position:absolute;left:121px;top:376px;width:160px;height:90px;transform:scale(1.69);transform-origin:50% 97.8%;pointer-events:none;will-change:transform}
+#claim .bgb img{position:absolute;inset:0;width:160px;height:90px}
+#claim .bgb .flp{clip-path:inset(0 0 66.7% 0);transform-origin:50% 33.3%}#claim .bgb .bdy{clip-path:inset(33.3% 0 0 0)}
+#claim .cf{position:absolute;inset:0;pointer-events:none}#claim .cf i{position:absolute;opacity:0;will-change:transform}
+#claim .rcd{transform-origin:50% 100%}
+#claim .rcd .box{position:absolute;left:97px;top:178px;width:160px;height:90px}
 #claim .rcd .box img{position:absolute;inset:0;width:160px;height:90px}
-#claim .rcd .box .flp{clip-path:inset(0 0 66.7% 0);transform-origin:50% 33.3%}#claim .rcd .box .bdy{clip-path:inset(33.3% 0 0 0)}
 #claim .rcd .rwd{position:absolute;left:0;top:0;width:354px;height:210px;transform-origin:177px 190px}
 #claim .rwd img{position:absolute}
 #claim .rwd .bw{left:108px;top:29px;width:138px;height:auto}
@@ -1465,30 +1470,42 @@ function drawRewards(){const{lm,cf,got,all}=wocParts();
     CLMD[t]?`<div class="tier"><span class="bub">Claimed</span><img class="opn" src="woc/parcel-open.svg" alt="Opened parcel"><b>${n}</b><div class="tb2"><div class="tsg" aria-hidden="true">${'<i class="on"></i>'.repeat(m)}</div><span>${m} / ${m}</span></div></div>`
     :v>=m?`<div class="tier rdy"><span class="bub">Ready to open</span><img src="woc/parcel-ready.svg" alt="Parcel ready to open"><b>${n}</b><button class="clm" type="button" data-t="${t}" aria-label="Claim ${t}">Claim</button></div>`
     :`<div class="tier"><span class="bub">${t}</span><img src="woc/parcel-locked.svg" alt="Locked parcel"><b>${n}</b><div class="tb2"><div class="tsg" aria-hidden="true">${Array.from({length:m},(_,i)=>`<i class="${i<v?'on':''}"></i>`).join('')}</div><span>${v} / ${m}</span></div></div>`).join('')}
-/* claim flow: parcel (wiggles every 2.6 s) → tap → squash, lid flies off, flaps fold out, reward rises, white card fades in */
+/* claim flow: parcel (wiggles every 2.6 s) → tap → squash, lid flies off, flaps fold out, box zooms in and sinks, card jumps out with confetti */
 const CLAIM={'Tier 1':{sub:`Tier 1 · ${WOC_LM.length} expo landmarks`,art:'<img class="bw" src="woc/badge-woc-l.svg" alt="">',t:'WOC Taipei 2027 badge',p:'Added to Badges in your profile.',pri:'View my badges',sec:'Done'},
   'Tier 2':{sub:`Tier 2 · ${WOC_MAX} of ${WOC_CF.length} cafés`,art:'<img class="ox" src="woc/onyx-boot.svg" alt=""><img class="bc" src="woc/badge-cafes.svg" alt="">',t:'Onyx boot screen<br>+ Taipei Cafés badge',p:'No Onyx yet? It stays in your account until you connect one.',pri:'Apply to my Onyx',sec:'Later'}};
 let clT=null,clBusy=false,clRun=0;
 function openClaim(t){clT=t;clBusy=false;clRun++;const c=CLAIM[t];
   $('#clSg').innerHTML=`<div class="pa"><img class="pgl" src="woc/glow.svg" alt=""><button class="par wig" type="button" aria-label="Open parcel"><img class="bod" src="woc/parcel-ready.svg" alt=""><img class="lid" src="woc/parcel-ready.svg" alt=""></button><h3>Your parcel has arrived!</h3><p>${c.sub}</p><button class="tap" type="button">Tap to open</button></div>
-    <div class="rcd ${t==='Tier 2'?'t2':''}" hidden><div class="bg"></div><div class="rwd">${c.art}</div><div class="box"><img class="flp" src="woc/parcel-open.svg" alt=""><img class="bdy" src="woc/parcel-open.svg" alt=""></div>
-      <div class="ct"><small>${t.toUpperCase()} UNLOCKED</small><h3>${c.t}</h3><p>${c.p}</p><button class="pri" type="button">${c.pri}</button><button class="sec" type="button">${c.sec}</button></div></div>`;
+    <div class="rcd ${t==='Tier 2'?'t2':''}" hidden><div class="bg"></div><div class="rwd">${c.art}</div><div class="box"><img src="woc/parcel-open.svg" alt=""></div>
+      <div class="ct"><small>${t.toUpperCase()} UNLOCKED</small><h3>${c.t}</h3><p>${c.p}</p><button class="pri" type="button">${c.pri}</button><button class="sec" type="button">${c.sec}</button></div></div>
+    <div class="bgb" hidden><img class="flp" src="woc/parcel-open.svg" alt=""><img class="bdy" src="woc/parcel-open.svg" alt=""></div><div class="cf" aria-hidden="true"></div>`;
   $('#rewards').inert=true;$('#claim').inert=false;$('#claim').classList.add('on');$('#clSg .par').focus({preventScroll:true})}
 function closeClaim(){clRun++;$('#claim').classList.remove('on');$('#claim').inert=true;if($('#rewards').classList.contains('on')){$('#rewards').inert=false;drawRewards();$('#rwBack').focus({preventScroll:true})}}
+/* confetti: a burst out of the box, then a lighter fall from the top */
+function clConfetti(box,t0){const C=['#3E7D66','#71E3B9','#DDBF92','#E9B53F','#FFFFFF','#BC463A'],R=(a,b)=>a+Math.random()*(b-a);
+  for(let i=0;i<90;i++){const burst=i<56,e=document.createElement('i'),w=R(6,10),round=i%4===0;
+    e.style.cssText=`left:${burst?201-w/2:R(-10,402)}px;top:${burst?520:-20}px;width:${w}px;height:${round?w:R(8,14)}px;border-radius:${round?'50%':'2px'};background:${C[i%C.length]}`;box.appendChild(e);
+    const r=R(360,1080)*(i%2?1:-1),x=burst?R(-215,215):R(-40,40);
+    const k=burst?[{opacity:1,transform:'none',easing:'cubic-bezier(.1,.7,.4,1)'},{opacity:1,transform:`translate(${x}px,${R(-520,-180)}px) rotate(${r*.5}deg) rotateX(${r}deg)`,offset:.3,easing:'cubic-bezier(.5,0,.8,.7)'},{opacity:1,transform:`translate(${x*1.2}px,${R(200,330)}px) rotate(${r}deg) rotateX(${r*2}deg)`,offset:.9},{opacity:0,transform:`translate(${x*1.25}px,${R(340,420)}px) rotate(${r*1.1}deg) rotateX(${r*2.2}deg)`}]
+      :[{opacity:1,transform:'none'},{opacity:1,offset:.85},{opacity:0,transform:`translate(${x}px,${R(700,940)}px) rotate(${r}deg) rotateX(${r*2}deg)`}];
+    e.animate(k,{duration:burst?R(1900,2800):R(2200,3400),delay:t0+(burst?R(0,120):R(300,1300)),fill:'none',easing:burst?'linear':'ease-in'}).finished.then(()=>e.remove(),()=>{})}}
 async function openParcel(){if(clBusy)return;clBusy=true;setClaimed(clT);drawRewards();const run=clRun,q=k=>$('#clSg '+k),pa=q('.pa'),rc=q('.rcd');
   const A=(e,k,o)=>e.animate(k,{fill:'both',easing:'ease-out',...o});
   q('.par').classList.remove('wig');rc.hidden=false;
   if(RM){A(rc,[{opacity:0},{opacity:1}],{duration:250});await A(pa,[{opacity:1},{opacity:0}],{duration:250}).finished}
-  else{const bot=rc.offsetTop+178+88,dy=464-bot,S=1.69;   /* opened box starts where the closed one stands */
+  else{const bb=q('.bgb');bb.hidden=false;
     ['.pa h3','.pa p','.pa .tap','.pa .pgl'].forEach(k=>A(q(k),[{opacity:1},{opacity:0}],{duration:200}));
     A(q('.par'),[{transform:'none'},{transform:'scale(1.07,.86)',offset:.6},{transform:'none'}],{duration:260});
     A(q('.lid'),[{transform:'none',opacity:1},{transform:'translate(-10px,-60px) rotate(-8deg)',opacity:1,offset:.4},{transform:'translate(40px,-190px) rotate(24deg)',opacity:0}],{duration:460,delay:200});
     A(q('.bod'),[{opacity:1},{opacity:0}],{duration:90,delay:280});
-    A(q('.box'),[{opacity:0,transform:`translateY(${dy}px) scale(${S})`},{opacity:1,transform:`translateY(${dy}px) scale(${S})`,offset:.15},{opacity:1,transform:`translateY(${dy}px) scale(${S})`,offset:.45},{opacity:1,transform:'none'}],{duration:640,delay:260,easing:'ease-in-out'});
-    A(q('.flp'),[{transform:'scaleY(0)'},{transform:'scaleY(1.2)',offset:.7},{transform:'none'}],{duration:260,delay:330});
-    A(q('.rwd'),[{opacity:0,transform:'translateY(90px) scale(.2)'},{opacity:1,transform:'translateY(30px) scale(.6)',offset:.35},{opacity:1,transform:'translateY(-10px) scale(1.06)',offset:.75},{opacity:1,transform:'none'}],{duration:620,delay:520});
-    A(q('.bg'),[{opacity:0},{opacity:1}],{duration:260,delay:800});
-    await A(q('.ct'),[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:260,delay:940}).finished}
+    A(q('.bgb .flp'),[{transform:'scaleY(0)'},{transform:'scaleY(1.2)',offset:.7},{transform:'none'}],{duration:260,delay:330});
+    /* the open box grows toward you and sinks, then drops off the bottom as the card jumps out of it */
+    A(bb,[{opacity:0,transform:'scale(1.69)'},{opacity:1,transform:'scale(1.69)',offset:.06},{opacity:1,transform:'scale(1.69)',offset:.25,easing:'cubic-bezier(.5,0,.3,1)'},{opacity:1,transform:'translateY(270px) scale(2.9)',offset:.64,easing:'cubic-bezier(.2,0,.4,1)'},{opacity:1,transform:'translateY(285px) scale(2.95,2.75)',offset:.72,easing:'cubic-bezier(.5,0,.8,.6)'},{opacity:1,transform:'translateY(760px) scale(3.1)'}],{duration:1400,delay:260,easing:'linear'});
+    const y=735-rc.offsetTop-rc.offsetHeight;   /* card starts inside the box */
+    A(rc,[{opacity:0,transform:`translateY(${y}px) scale(.18)`},{opacity:1,transform:`translateY(${y}px) scale(.2)`,offset:.08},{opacity:1,transform:'translateY(-34px) scale(1.04)',offset:.58,easing:'ease-in-out'},{opacity:1,transform:'translateY(8px) scale(.985)',offset:.8,easing:'ease-in-out'},{opacity:1,transform:'none'}],{duration:760,delay:1180,easing:'cubic-bezier(.2,.7,.3,1)'});
+    A(q('.rwd'),[{transform:'scale(.7)'},{transform:'scale(1.1)',offset:.6},{transform:'none'}],{duration:460,delay:1480,easing:'ease-in-out'});
+    clConfetti(q('.cf'),1260);
+    await A(q('.ct'),[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:260,delay:1640}).finished}
   if(run!==clRun)return;pa.hidden=true;q('.pri').focus({preventScroll:true})}
 $('#clSg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.matches('.par,.tap'))openParcel();
