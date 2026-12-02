@@ -993,6 +993,11 @@ v1、v2 不動，只改 `v3/`。
   - **Badges**：改名為 WOC Taipei 2027。領取 Tier 1 前是灰色並顯示展場進度（例如 1/3），領取後顯示獲得日期，也成為 LATEST BADGE；領取前 LATEST BADGE 是 3 Cities（Nov 8）。Explorer 的徽章數跟著算（5 → 6）。
 - **沒做**：Tier 2 的 Taipei Cafés 徽章沒有放進 Badges 頁。
 
+### 新增：Rewards 頁的快速跳轉按鈕
+- **問題**：要測領獎，得先到 Explorer 最下面切換測試開關，再回 Rewards。
+- **原因**：測試開關離 Rewards 頁很遠。
+- **修正**：Rewards 頁最下面加虛線按鈕「▶ Skip to both rewards ready」。點了兩個任務都完成、都可以 Claim；之前領過的也會還原成可領取，方便重複示範。
+
 ### 4. 收集冊的樣子（做法 A：相簿式插頁）
 - **問題**：點頭像進去後，看到的還是 v2 的 Sticker book，是圓形咖啡貼紙的格子，不像一本明信片冊。
 - **原因**：v3 從 v2 複製過來，`drawBook()` 還是依 v2 的貼紙設計畫的。
