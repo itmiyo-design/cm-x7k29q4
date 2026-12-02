@@ -932,6 +932,21 @@ v1、v2 不動，只改 `v3/`。
   - 點 Explore 回到地圖；點 Home 捲回最上面；其他三格跳提示。
   - 拿掉「點 WOC 倒數卡回到地圖」，並刪掉不再使用的 4 個導航圖示檔。
 
+### WOC 步驟 1：活動面板對齊 Figma（9805:30416）
+- **問題**：活動面板是舊版（圓形進度、圓形店家頭像、右上 X），和新的 Figma 不同；進度環只在載入時算一次。
+- **原因**：舊面板照早期設計做；`drawEvRing()` 沒有跟著收集狀態重畫。
+- **修正**：
+  - **版面**：標題＋LIVE NOW、郵票卡（2 / 8、3 格＋5 格進度）、兩個膠囊切換、可橫向滑動的明信片、深色「View event detail」。面板打開時地圖不再變暗。
+  - **郵票**：從 Figma 匯出 SVG（`v3/woc/stamp.svg`、`stamp-s.svg`，文字已是路徑），拿掉匯出時帶到的底色。
+  - **資料**：展場 3 個（Exhibition Hall 已收集、Nangang Station、Riverside Plaza）；咖啡廳 8 家＝原有 7 家示意咖啡廳＋地圖上的 7-Eleven · Kunyang。任 5 家算完成。
+  - **進度**：全部由收集狀態計算。在地圖收集 7-Eleven 後，面板和 WOC 按鈕的進度環都會加一格。咖啡廳已收集的排前面，其他由近到遠。
+  - **關閉**：往下滑、點面板外、Escape；上方橫條是真的按鈕（VoiceOver 讀作 Close）。關閉時面板設成 `inert`，VoiceOver 讀不到；焦點回到 WOC 按鈕。
+  - **View event detail**：Rewards 頁是步驟 2，先跳提示。
+- **和設計稿的差異**：
+  - 距離由目前位置計算（Nangang Station 1.4 km、Riverside Plaza 2.8 km），不是設計稿的 0.6／0.4 km。咖啡廳座標是大概位置，Riverside Plaza 是示意位置。
+  - 設計稿的灰色換成 Try 配色的灰。
+  - Rufous Coffee 沒有照片，用灰底佔位。
+
 ### 4. 收集冊的樣子（做法 A：相簿式插頁）
 - **問題**：點頭像進去後，看到的還是 v2 的 Sticker book，是圓形咖啡貼紙的格子，不像一本明信片冊。
 - **原因**：v3 從 v2 複製過來，`drawBook()` 還是依 v2 的貼紙設計畫的。
