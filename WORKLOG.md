@@ -984,6 +984,15 @@ v1、v2 不動，只改 `v3/`。
   - Tier 2 設計稿的兩個小色塊被 Onyx 圖蓋住看不到，所以不放。
 - **還沒做**：領取後的 Claimed 狀態（步驟 5）。
 
+### WOC 步驟 5：已領取狀態
+- **問題**：領取後還會顯示 Claim，可以重複開；重新整理後也不會記得。Badges 頁的 WOC 徽章叫「WOC Tokyo 2027」，而且一開始就已獲得。
+- **原因**：步驟 4 沒有記錄領取狀態；Badges 是照 Try 設計稿的假資料。
+- **修正**：
+  - **Rewards**：點開包裹就算領取。該欄顯示灰底「Claimed」＋打開的包裹＋滿格進度，沒有 Claim 按鈕。
+  - **儲存**：localStorage `v3-woc-claimed`，重新整理後保留。「重新開始」不會清掉，只有測試開關的「Reset rewards」會清。
+  - **Badges**：改名為 WOC Taipei 2027。領取 Tier 1 前是灰色並顯示展場進度（例如 1/3），領取後顯示獲得日期，也成為 LATEST BADGE；領取前 LATEST BADGE 是 3 Cities（Nov 8）。Explorer 的徽章數跟著算（5 → 6）。
+- **沒做**：Tier 2 的 Taipei Cafés 徽章沒有放進 Badges 頁。
+
 ### 4. 收集冊的樣子（做法 A：相簿式插頁）
 - **問題**：點頭像進去後，看到的還是 v2 的 Sticker book，是圓形咖啡貼紙的格子，不像一本明信片冊。
 - **原因**：v3 從 v2 複製過來，`drawBook()` 還是依 v2 的貼紙設計畫的。

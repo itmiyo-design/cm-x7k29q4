@@ -184,6 +184,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 #rewards .tsg{display:flex;gap:4px}#rewards .tsg i{flex:1;height:6px;border-radius:3px;background:var(--gray-2)}#rewards .tsg i.on{background:var(--olive)}
 #rewards .tb2 span{display:block;margin-top:8px;text-align:right;font:700 13px/15px Roboto,sans-serif}
 #rewards .tier.rdy .bub{background:var(--main);color:#fff}
+#rewards .tier img.opn{width:120px;height:67.5px;margin:34px 0 10.5px}
 #rewards .clm{width:121px;height:38px;margin-top:12px;border:0;border-radius:19px;background:var(--main);color:#fff;font:700 15px/18px Roboto,sans-serif;cursor:pointer}
 #rewards .rin{height:206px;box-sizing:border-box;padding:20px 20px 0}
 #rewards .rin h3{margin:0 0 16px;font:700 16px/19px Roboto,sans-serif}
@@ -571,6 +572,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
 #explorer .wocb{position:absolute;left:-1.5px;top:-12.9px;width:99.8px;height:auto;pointer-events:none}
 #explorer .wocl{position:absolute;left:50%;top:76px;transform:translateX(-50%);width:64.35px;height:20.04px;border-radius:21px;background:#BC463A;color:#fff;display:grid;place-items:center;font:900 8.25px/1 Roboto,sans-serif;white-space:nowrap}
 #explorer .bd .wocl{top:66.5px;width:56.3px;height:17.5px;font-size:7.2px}
+#explorer .lb .art.sk{background:none}#explorer .lb .art.sk .stk{position:absolute;left:-4px;top:-4px;width:104px;height:104px}
+#explorer .bd.todo .im .c.woc{filter:grayscale(1);opacity:.45;border:0;background:#6993BC}
 #explorer .lb .tx{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 #explorer .lb .k{font:500 10px/12px Roboto,sans-serif;letter-spacing:1px;color:var(--gray-5)}
 #explorer .lb b{font:700 18px/21px Roboto,sans-serif;color:var(--text)}
@@ -1079,7 +1082,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,"Noto 
         <div class="xv" data-x="b" id="xBadges"></div>
         <div class="xv" data-x="j"><div class="mh"><button type="button" id="jPrev" aria-label="Previous month"><svg width="10" height="14" viewBox="0 0 10 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2L2 7l5 5"/></svg></button><b id="jMon"></b><button type="button" id="jNext" aria-label="Next month"><svg width="10" height="14" viewBox="0 0 10 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2l5 5-5 5"/></svg></button></div><div class="jst"><div><b id="jCk"></b><span>Check-ins</span></div><div><b id="jBr"></b><span>Brews</span></div><div><b id="jNw"></b><span>New postcards</span></div></div><div class="cal"><div class="cw"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div><div class="cg" id="jGrid"></div></div><div class="lgd"><span><i></i>Check-in</span><span><i class="b"></i>New postcard</span><span><i class="c"></i>Brew</span></div><div class="xcard dl" id="jDay"></div></div>
         <div class="xdemo"><span>Preview as new explorer</span><button type="button" role="switch" aria-checked="false" id="xNew" aria-label="Preview as new explorer"></button></div>
-        <div class="xwoc" id="xWoc" role="group" aria-label="Test WOC progress"><span>Test WOC progress</span><div><button type="button" data-v="off" aria-pressed="true">Off</button><button type="button" data-v="t1" aria-pressed="false">Tier 1 ready</button><button type="button" data-v="t2" aria-pressed="false">Tier 2 ready</button><button type="button" data-v="both" aria-pressed="false">Both ready</button></div></div>
+        <div class="xwoc" id="xWoc" role="group" aria-label="Test WOC progress"><span>Test WOC progress</span><div><button type="button" data-v="off" aria-pressed="true">Off</button><button type="button" data-v="t1" aria-pressed="false">Tier 1 ready</button><button type="button" data-v="t2" aria-pressed="false">Tier 2 ready</button><button type="button" data-v="both" aria-pressed="false">Both ready</button></div><div><button type="button" id="xRwReset">Reset rewards</button></div></div>
       </div>
       <div id="rewards" class="full" role="dialog" aria-modal="true" aria-labelledby="rwT" inert>
         <div class="rh"><button id="rwBack" type="button" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18L9 12L15 6"/></svg></button><h2 id="rwT">Rewards</h2></div>
@@ -1450,11 +1453,15 @@ function openDetail(){
     return `<div class="pi ${g?'got':''}" data-n="${x.n}"><span class="no">${i+1}</span><div class="th">${p&&p.photo?`<img src="${p.photo}" alt="">`:CUPS[x.c]}</div><div class="tx"><b>${x.n}</b><span class="ds">${x.d}</span><span class="mt">${x.area}${x.booth?' · Booth '+x.booth:''} · ${g?'Visited':'Not lit up yet'}</span></div></div>`}).join('');
   $('#detail').scrollTop=0;$('#detail').classList.add('on')}
 $('#dList').addEventListener('click',e=>{const t=e.target.closest('.pi');if(!t)return;const x=TP.find(q=>q.n===t.dataset.n);toast(`${x.n} · ${x.area} · not on the test map yet`)});
+/* claimed rewards: {'Tier 1': claim time, …} in localStorage; cleared only by "Reset rewards" */
+const CLMK='v3-woc-claimed';let CLMD={};try{CLMD=JSON.parse(localStorage.getItem(CLMK))||{}}catch(e){}
+function setClaimed(t){if(t){if(CLMD[t])return;CLMD[t]=Date.now()}else CLMD={};try{t?localStorage.setItem(CLMK,JSON.stringify(CLMD)):localStorage.removeItem(CLMK)}catch(e){}}
 /* WOC Rewards: same progress as the event sheet; Back returns to the map with the sheet still open */
 function drawRewards(){const{lm,cf,got,all}=wocParts();
   $('#rwPl').textContent=`Apr 28 – May 1 · ${got} of ${all} places`;
   $('#rwTiers').innerHTML=[['Tier 1',`${WOC_LM.length} expo landmarks`,lm,WOC_LM.length],['Tier 2',`${WOC_MAX} of ${WOC_CF.length} cafés`,cf,WOC_MAX]].map(([t,n,v,m])=>
-    v>=m?`<div class="tier rdy"><span class="bub">Ready to open</span><img src="woc/parcel-ready.svg" alt="Parcel ready to open"><b>${n}</b><button class="clm" type="button" data-t="${t}" aria-label="Claim ${t}">Claim</button></div>`
+    CLMD[t]?`<div class="tier"><span class="bub">Claimed</span><img class="opn" src="woc/parcel-open.svg" alt="Opened parcel"><b>${n}</b><div class="tb2"><div class="tsg" aria-hidden="true">${'<i class="on"></i>'.repeat(m)}</div><span>${m} / ${m}</span></div></div>`
+    :v>=m?`<div class="tier rdy"><span class="bub">Ready to open</span><img src="woc/parcel-ready.svg" alt="Parcel ready to open"><b>${n}</b><button class="clm" type="button" data-t="${t}" aria-label="Claim ${t}">Claim</button></div>`
     :`<div class="tier"><span class="bub">${t}</span><img src="woc/parcel-locked.svg" alt="Locked parcel"><b>${n}</b><div class="tb2"><div class="tsg" aria-hidden="true">${Array.from({length:m},(_,i)=>`<i class="${i<v?'on':''}"></i>`).join('')}</div><span>${v} / ${m}</span></div></div>`).join('')}
 /* claim flow: parcel (wiggles every 2.6 s) → tap → squash, lid flies off, flaps fold out, reward rises, white card fades in */
 const CLAIM={'Tier 1':{sub:`Tier 1 · ${WOC_LM.length} expo landmarks`,art:'<img class="bw" src="woc/badge-woc-l.svg" alt="">',t:'WOC Taipei 2027 badge',p:'Added to Badges in your profile.',pri:'View my badges',sec:'Done'},
@@ -1466,7 +1473,7 @@ function openClaim(t){clT=t;clBusy=false;clRun++;const c=CLAIM[t];
       <div class="ct"><small>${t.toUpperCase()} UNLOCKED</small><h3>${c.t}</h3><p>${c.p}</p><button class="pri" type="button">${c.pri}</button><button class="sec" type="button">${c.sec}</button></div></div>`;
   $('#rewards').inert=true;$('#claim').inert=false;$('#claim').classList.add('on');$('#clSg .par').focus({preventScroll:true})}
 function closeClaim(){clRun++;$('#claim').classList.remove('on');$('#claim').inert=true;if($('#rewards').classList.contains('on')){$('#rewards').inert=false;drawRewards();$('#rwBack').focus({preventScroll:true})}}
-async function openParcel(){if(clBusy)return;clBusy=true;const run=clRun,q=k=>$('#clSg '+k),pa=q('.pa'),rc=q('.rcd');
+async function openParcel(){if(clBusy)return;clBusy=true;setClaimed(clT);drawRewards();const run=clRun,q=k=>$('#clSg '+k),pa=q('.pa'),rc=q('.rcd');
   const A=(e,k,o)=>e.animate(k,{fill:'both',easing:'ease-out',...o});
   q('.par').classList.remove('wig');rc.hidden=false;
   if(RM){A(rc,[{opacity:0},{opacity:1}],{duration:250});await A(pa,[{opacity:1},{opacity:0}],{duration:250}).finished}
@@ -1486,8 +1493,9 @@ $('#clSg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   else if(b.matches('.sec'))closeClaim();
   else if(b.matches('.pri')){if(clT==='Tier 1'){closeClaim();closeRewards();closeSheets();openExplorer();xTab('b')}else{closeClaim();toast('Sent to your Onyx')}}});
 $('#rwTiers').addEventListener('click',e=>{const b=e.target.closest('.clm');if(b)openClaim(b.dataset.t)});
-function setWocT(v){WOCT=v;$('#xWoc').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));drawEvRing()}
-$('#xWoc').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setWocT(b.dataset.v)});
+function setWocT(v){WOCT=v;$('#xWoc').querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));drawEvRing()}
+$('#xWoc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='xRwReset'){setClaimed(null);applyNewU();drawBadges();toast('Rewards reset')}else{setWocT(b.dataset.v);drawBadges()}});
 function openRewards(){drawRewards();const r=$('#rewards');r.scrollTop=0;r.inert=false;r.classList.add('on');$('#sEvent').inert=true;$('#rwBack').focus({preventScroll:true})}
 function closeRewards(){const r=$('#rewards');r.classList.remove('on');r.inert=true;if($('#sEvent').classList.contains('on')){$('#sEvent').inert=false;$('#evMore').focus({preventScroll:true})}}
 $('#evMore').addEventListener('click',openRewards);
@@ -1842,17 +1850,22 @@ const bslug=n=>n.toLowerCase().replace(/é/g,'e').replace(/ /g,'-');
 const bimg=(n,ok)=>BSTK.has(bslug(n))?`<img class="stk" src="badges/${bslug(n)}-${ok?'earned':'locked'}.svg" alt="">`:'';
 const WOCB='<img class="wocb" src="woccup.svg" alt=""><span class="wocl">WOC 2027</span>';
 const BADGES=[{t:'Café hopping',sub:'Earned by visiting cafés',b:[
-    {n:'First Visit',got:'Oct 2',pin:1},{n:'5 Cafés',got:'Oct 19'},{n:'3 Cities',got:'Nov 8'},{n:'WOC Tokyo 2027',got:'Nov 21',woc:1},
+    {n:'First Visit',got:'Oct 2',pin:1},{n:'5 Cafés',got:'Oct 19'},{n:'3 Cities',got:'Nov 8'},{n:'WOC Taipei 2027',woc:1,how:'Finish the 3 WOC expo landmarks'},
     {n:'Regular',v:3,g:5,how:'5 visits at 5 cafés'},{n:'10 Cafés',v:7,g:10},{n:'Night Owl',v:1,g:3,how:'Check in after 9 pm'},{n:'Island Hopper',v:1,g:3,how:'Visit 3 islands'}]},
   {t:'Brewing',sub:'Earned by brewing with your scale',b:[
     {n:'First Brew',got:'Sep 28',pin:1},{n:'7-day Streak',got:'Nov 3',pin:1},{n:'50 Brews',v:32,g:50},{n:'Pour-over Pro',v:4,g:10,how:'Log 10 pour-overs'},{n:'Early Bird',v:2,g:7,how:'Brew before 7 am on 7 days'}]}];
-let lbPinned=false;
+/* the WOC badge is earned by claiming Tier 1 in Rewards; until then it is locked and shows the expo progress */
+function wocBadge(x){const at=CLMD['Tier 1'];if(!at)return{...x,v:wocParts().lm,g:WOC_LM.length};
+  const d=new Date(at);return{...x,got:`${d.toLocaleString('en-US',{month:'short'})} ${d.getDate()}`}}
+const badgeList=()=>BADGES.map(g=>({...g,b:g.b.map(x=>x.woc?wocBadge(x):x)}));
+const lbPins=new Set();
 function drawBadges(){
-  const lb=`<div class="xcard lb"><div class="art">${WOCB}</div><div class="tx"><span class="k">LATEST BADGE</span><b>WOC Tokyo 2027</b><span class="s">Earned Nov 21 · World of Coffee</span><button type="button" id="lbPin" class="${lbPinned?'on':''}">${lbPinned?'Pinned':'Pin to profile'}</button></div></div>`;
-  $('#xBadges').innerHTML=lb+BADGES.map(g0=>{const g=NEWU?{...g0,b:g0.b.map(x=>({n:x.n,v:0,g:x.g||1,how:x.how}))}:g0;return `<div class="bgs"><div class="bgh"><div><b>${g.t}</b><span>${g.sub}</span></div><span>${g.b.filter(x=>x.got).length} / ${g.b.length}</span></div><div class="bgg">${g.b.map(x=>{const ok=!!x.got;
-    return `<div class="bd ${ok?'':'todo'}" data-t="${ok?`${x.n} · earned ${x.got}`:`${x.n} · ${x.how||`${x.g-x.v} more to go`}`}"><div class="im">${x.woc?`<i class="c woc">${WOCB}</i>`:bimg(x.n,ok)||'<i class="c phx"></i>'}${x.pin||(x.woc&&lbPinned)?'<span class="pnd">PINNED</span>':''}</div><b>${x.n}</b>${ok?`<span>Earned · ${x.got}</span>`:`<div class="pr"><i><u style="width:${x.v/x.g*100}%"></u></i>${x.v}/${x.g}</div>`}</div>`}).join('')}</div></div>`}).join('');
+  const L=badgeList(),all=L.flatMap(g=>g.b),woc=all.find(x=>x.woc),lt=woc.got?woc:all.find(x=>x.n==='3 Cities'),pn=lbPins.has(lt.n);   /* latest badge: WOC once claimed, else 3 Cities (Nov 8) */
+  const lb=`<div class="xcard lb"><div class="art ${lt.woc?'':'sk'}">${lt.woc?WOCB:bimg(lt.n,true)}</div><div class="tx"><span class="k">LATEST BADGE</span><b>${lt.n}</b><span class="s">Earned ${lt.got} · ${lt.woc?'World of Coffee':'Café hopping'}</span><button type="button" id="lbPin" class="${pn?'on':''}">${pn?'Pinned':'Pin to profile'}</button></div></div>`;
+  $('#xBadges').innerHTML=lb+L.map(g0=>{const g=NEWU?{...g0,b:g0.b.map(x=>({n:x.n,v:0,g:x.g||1,how:x.how}))}:g0;return `<div class="bgs"><div class="bgh"><div><b>${g.t}</b><span>${g.sub}</span></div><span>${g.b.filter(x=>x.got).length} / ${g.b.length}</span></div><div class="bgg">${g.b.map(x=>{const ok=!!x.got;
+    return `<div class="bd ${ok?'':'todo'}" data-t="${ok?`${x.n} · earned ${x.got}`:`${x.n} · ${x.how||`${x.g-x.v} more to go`}`}"><div class="im">${x.woc?`<i class="c woc">${WOCB}</i>`:bimg(x.n,ok)||'<i class="c phx"></i>'}${x.pin||lbPins.has(x.n)?'<span class="pnd">PINNED</span>':''}</div><b>${x.n}</b>${ok?`<span>Earned · ${x.got}</span>`:`<div class="pr"><i><u style="width:${x.v/x.g*100}%"></u></i>${x.v}/${x.g}</div>`}</div>`}).join('')}</div></div>`}).join('');
   $('#xBadges').querySelectorAll('.bd').forEach(e=>e.addEventListener('click',()=>toast(e.dataset.t)));
-  $('#lbPin').addEventListener('click',()=>{lbPinned=!lbPinned;drawBadges();toast(lbPinned?'WOC Tokyo 2027 pinned to your profile':'Unpinned')})}
+  $('#lbPin').addEventListener('click',()=>{pn?lbPins.delete(lt.n):lbPins.add(lt.n);drawBadges();toast(pn?'Unpinned':`${lt.n} pinned to your profile`)})}
 /* Explorer · Journal tab — demo data following design "Try" (Nov 2026; "today" is Nov 30, 2026); other months are seeded; check-ins made on the map land on today */
 const JLOG=[];   /* live check-ins: {t:'14:02',p,n,nw} */
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'],WDL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -1934,7 +1947,7 @@ let NEWU=false;
 function applyNewU(){const n=NEWU;$('#explorer').classList.toggle('newu',n);$('#xNew').setAttribute('aria-checked',n);
   $('#xRing').setAttribute('stroke-dasharray',n?'0 100':'62 100');$('#xLv').textContent=n?'Lv 1':'Lv 3';
   $('#xTitle').firstChild.textContent=n?'New Explorer':'Café Wanderer';$('#xToNext').textContent=n?'Brew or visit to earn XP':'380 XP to Lv 4';
-  [['#xCities',3],['#xCards',9],['#xChecks',77],['#xBadgeN',6]].forEach(([k,v])=>$(k).textContent=n?0:v)}
+  [['#xCities',3],['#xCards',9],['#xChecks',77],['#xBadgeN',badgeList().flatMap(g=>g.b).filter(x=>x.got).length]].forEach(([k,v])=>$(k).textContent=n?0:v)}
 $('#xNew').addEventListener('click',()=>{NEWU=!NEWU;applyNewU();drawPostcards();drawBadges();jSel=null;drawJournal()});
 $('#xFind').addEventListener('click',()=>{$('#explorer').classList.remove('on');if(glmap)glmap.easeTo({center:[121.5925,25.0515],zoom:Z(),duration:700});toast('Partner cafés near you')});
 /* location permission: card in the empty state (hidden once allowed) → pre-permission sheet → browser prompt; if denied → Settings guide */
