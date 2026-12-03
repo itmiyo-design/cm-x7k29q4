@@ -1471,7 +1471,7 @@ function drawRewards(){const{lm,cf,got,all}=wocParts();
     :v>=m?`<div class="tier rdy"><span class="bub">Ready to open</span><img src="woc/parcel-ready.svg" alt="Parcel ready to open"><b>${n}</b><button class="clm" type="button" data-t="${t}" aria-label="Claim ${t}">Claim</button></div>`
     :`<div class="tier"><span class="bub">${t}</span><img src="woc/parcel-locked.svg" alt="Locked parcel"><b>${n}</b><div class="tb2"><div class="tsg" aria-hidden="true">${Array.from({length:m},(_,i)=>`<i class="${i<v?'on':''}"></i>`).join('')}</div><span>${v} / ${m}</span></div></div>`).join('')}
 /* claim flow: parcel (wiggles every 2.6 s) → tap → squash, lid flies off, flaps fold out, box zooms in and sinks, card jumps out with confetti */
-const CLAIM={'Tier 1':{sub:`Tier 1 · ${WOC_LM.length} expo landmarks`,art:'<img class="bw" src="woc/badge-woc-l.svg" alt="">',t:'WOC Taipei 2027 badge',p:'Added to Badges in your profile.',pri:'View my badges',sec:'Done'},
+const CLAIM={'Tier 1':{sub:`Tier 1 · ${WOC_LM.length} expo landmarks`,art:'<img class="bw" src="woc/badge-woc-l.png" alt="">',t:'WOC Taipei 2027 badge',p:'Added to Badges in your profile.',pri:'View my badges',sec:'Done'},
   'Tier 2':{sub:`Tier 2 · ${WOC_MAX} of ${WOC_CF.length} cafés`,art:'<img class="ox" src="woc/onyx-boot.svg" alt=""><img class="bc" src="woc/badge-cafes.svg" alt="">',t:'Onyx boot screen<br>+ Taipei Cafés badge',p:'No Onyx yet? It stays in your account until you connect one.',pri:'Apply to my Onyx',sec:'Later'}};
 let clT=null,clBusy=false,clRun=0;
 function openClaim(t){clT=t;clBusy=false;clRun++;const c=CLAIM[t];
